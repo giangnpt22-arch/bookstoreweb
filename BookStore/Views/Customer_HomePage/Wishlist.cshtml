@@ -1,0 +1,73 @@
+﻿@model List<BookStore.Models.WishlistItem>
+
+@{
+    ViewBag.Title = "Wishlist";
+    Layout = "~/Views/Shared/CustomerLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center text-white">
+    <h1 class="display-5 fw-bold text-white animated slideInRight" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6); letter-spacing:0.5px;">
+        ❤️ Wishlist
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        Save and manage your favorite books for later
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Body Start -->
+<div class="container mt-4">
+    <h3>❤️ Wishlist (@Model.Count)</h3>
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <p>No books have been added to your wishlist yet.</p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                var book = item.Book;
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <!-- Book image -->
+                        <img src="@Url.Content("~/img/anhsach/" + book.CoverImage)"
+                             class="card-img-top"
+                             alt="@book.BookTitle" />
+
+                        <div class="card-body text-center">
+                            <!-- Book title -->
+                            <h5 class="card-title" style="min-height: 3em;">@book.BookTitle</h5>
+
+                            <!-- Price -->
+                            <p class="card-text text-danger fw-bold">
+                                @((book.BookPrice ?? 0).ToString("N0")) VND
+                            </p>
+
+                            <!-- Action buttons -->
+                            <div class="d-flex justify-content-center flex-wrap gap-2">
+                                <a href="@Url.Action("Customer_BookDetails", "Customer_HomePage", new { id = book.ISBN })"
+                                   class="btn btn-primary btn-sm">
+                                    View Details
+                                </a>
+
+                                <a href="@Url.Action("MoveToCart", "Customer_HomePage", new { id = book.ISBN })"
+                                   class="btn btn-success btn-sm">
+                                    🛒 Add to Cart
+                                </a>
+
+                                <a href="@Url.Action("RemoveFromWishlist", "Customer_HomePage", new { id = book.ISBN })"
+                                   class="btn btn-outline-danger btn-sm">
+                                    Remove
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

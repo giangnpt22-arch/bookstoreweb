@@ -1,0 +1,140 @@
+﻿@model IEnumerable<BookStore.Models.RefundOrderViewModel>
+
+@{
+    ViewBag.Title = "Customer_Refund";
+    Layout = "~/Views/Shared/CustomerLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center">
+    <h1 class="display-3 fw-bold text-white animated slideInLeft"
+        style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+        💳 Refund Request
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        Submit a request to refund an order or item here ^^
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Body Start -->
+<div class="container mt-4">
+    <h2 class="mb-4">💳 Refund Requests (Cancelled Orders)</h2>
+
+    @* --- Display messages from Controller --- *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @* --- Display the list of orders --- *@
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">You don’t have any orders waiting for a refund request.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>Total Amount</th>
+                    <th>Order Receipt Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.OrderReceiptID</td>
+                        <td>@item.OrderDate.ToString("dd/MM/yyyy")</td>
+                        <td class="fw-bold text-danger">@string.Format("{0:N0}", item.TotalAmount) VND</td>
+                        <td><span class="badge bg-warning text-dark">@item.OrderReceiptStatus</span></td>
+                        <td>
+                            <button type="button"
+                                    class="btn btn-sm btn-primary request-refund-btn"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#refundModal"
+                                    data-order-id="@item.OrderReceiptID"
+                                    data-bank-name="@item.BankName"
+                                    data-account-number="@item.AccountNumber"
+                                    data-beneficiary-name="@item.BeneficiaryName">
+                                Enter Refund Bank Info
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@* ------------------- MODAL FOR ENTERING BANK INFORMATION ------------------- *@
+<div class="modal fade" id="refundModal" tabindex="-1" aria-labelledby="refundModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="refundModalLabel">Refund Bank Information</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            @* ⚠️ FIX CS1513/HTML ERROR: Ensure correct use of @using and proper form closure *@
+            @using (Html.BeginForm("SubmitBankInfo", "Customer_HomePage", FormMethod.Post, new { id = "bankInfoForm" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <input type="hidden" id="modalOrderId" name="OrderReceiptID" />
+
+                    <p class="text-danger">Please enter accurate information so the refund process goes smoothly.</p>
+
+                    <div class="mb-3">
+                        <label for="BankName" class="form-label">Bank Name (*)</label>
+                        <input type="text" class="form-control" id="BankName" name="BankName" required placeholder="e.g., Vietcombank, Techcombank, ..." maxlength="100">
+                    </div>
+                    <div class="mb-3">
+                        <label for="AccountNumber" class="form-label">Account Number (*)</label>
+                        <input type="text" class="form-control" id="AccountNumber" name="AccountNumber" required placeholder="Numbers only, no special characters" maxlength="50">
+                    </div>
+                    <div class="mb-3">
+                        <label for="BeneficiaryName" class="form-label">Beneficiary Name (*)</label>
+                        <input type="text" class="form-control" id="BeneficiaryName" name="BeneficiaryName" required placeholder="Account holder name" maxlength="100">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </div>
+            } @* <--- Closing tag for @using block *@
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Listen for the refund request button click
+            $('.request-refund-btn').on('click', function () {
+                // Get data from button attributes
+                var orderId = $(this).data('order-id');
+                var bankName = $(this).data('bank-name');
+                var accountNumber = $(this).data('account-number');
+                var beneficiaryName = $(this).data('beneficiary-name');
+
+                // Set hidden field value for OrderReceiptID
+                $('#modalOrderId').val(orderId);
+
+                // Pre-fill bank info if available
+                $('#BankName').val(bankName || '');
+                $('#AccountNumber').val(accountNumber || '');
+                $('#BeneficiaryName').val(beneficiaryName || '');
+            });
+        });
+    </script>
+}
+<!-- Body End -->

@@ -1,0 +1,686 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|c:\\users\\acer\\onedrive\\desktop\\bookstore\\bookstore\\bookstore\\views\\admin_homepage\\admin_customerdeatails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_customerdeatails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\models\\admin_customerviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\models\\admin_customerviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_managecustomeraccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_managecustomeraccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_managereceiptorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_managereceiptorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\controllers\\admin_homepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\controllers\\admin_homepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\models\\admin_orderprocessingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\models\\admin_orderprocessingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\models\\admin_orderreceiptdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\models\\admin_orderreceiptdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\models\\admin_dashboardviewallmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\models\\admin_dashboardviewallmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_managereceiptorderdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_managereceiptorderdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_manageinventory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_manageinventory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_managecategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_managecategory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_account.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_account.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\models\\viewcustomerprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\models\\viewcustomerprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\models\\viewadminprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\models\\viewadminprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\models\\orderreceiptdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\models\\orderreceiptdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\shared\\adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\shared\\adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\shared\\guestlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\shared\\guestlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\customer_homepage\\customer_shoppingcart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\customer_homepage\\customer_shoppingcart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\scripts\\modernizr-2.8.3.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\scripts\\modernizr-2.8.3.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\customer_homepage\\customer_account.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\customer_homepage\\customer_account.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\guest_homepage\\guest_login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\guest_homepage\\guest_login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\guest_homepage\\guest_register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\guest_homepage\\guest_register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\guest_homepage\\guest_shoppingcart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\guest_homepage\\guest_shoppingcart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\guest_homepage\\guest_category.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\guest_homepage\\guest_category.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\customer_homepage\\customer_category.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\customer_homepage\\customer_category.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\admin_homepage\\admin_category.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\admin_homepage\\admin_category.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\shared\\customerlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\shared\\customerlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\customer_homepage\\customer_about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\customer_homepage\\customer_about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\guest_homepage\\guest_about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\guest_homepage\\guest_about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\js\\main.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\js\\main.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\guest_homepage\\guest_home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\guest_homepage\\guest_home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\views\\customer_homepage\\customer_home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\views\\customer_homepage\\customer_home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\controllers\\customer_homepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\controllers\\customer_homepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\controllers\\guest_homepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\controllers\\guest_homepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\content\\bootstrap-reboot.css.map||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\content\\bootstrap-reboot.css.map||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\bookstore\\models\\bookstoreentities.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{523FB173-9957-4BEF-9AF0-38976D832BD6}|BookStore\\BookStore.csproj|solutionrelative:bookstore\\models\\bookstoreentities.context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 214,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Customer_Home.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_Home.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Customer_HomePage\\Customer_Home.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_Home.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Customer_HomePage\\Customer_Home.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAhwE4AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T09:42:54.749Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Admin_Home.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_Home.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_Home.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_Home.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_Home.cshtml",
+              "ViewState": "AgIAAAgCAAAAAAAAAAAMwBcCAABgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T13:49:45.672Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Guest_Home.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_Home.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Guest_HomePage\\Guest_Home.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_Home.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Guest_HomePage\\Guest_Home.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAYwBkAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T09:41:16.878Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Admin_CustomerDeatails.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_CustomerDeatails.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_CustomerDeatails.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_CustomerDeatails.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_CustomerDeatails.cshtml",
+              "ViewState": "AgIAACsAAAAAAAAAAADwvzYAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-28T06:07:32.983Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Admin_CustomerViewModels.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\Admin_CustomerViewModels.cs",
+              "RelativeDocumentMoniker": "BookStore\\Models\\Admin_CustomerViewModels.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\Admin_CustomerViewModels.cs",
+              "RelativeToolTip": "BookStore\\Models\\Admin_CustomerViewModels.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAA4wB8AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-28T05:59:00.276Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Admin_ManageCustomerAccount.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageCustomerAccount.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_ManageCustomerAccount.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageCustomerAccount.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_ManageCustomerAccount.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:13.892Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "BookStore\\App_Start\\RouteConfig.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "BookStore\\App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAABEAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-28T06:54:20.533Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Admin_Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_Dashboard.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_Dashboard.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-28T06:08:13.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Admin_HomePageController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Controllers\\Admin_HomePageController.cs",
+              "RelativeDocumentMoniker": "BookStore\\Controllers\\Admin_HomePageController.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Controllers\\Admin_HomePageController.cs",
+              "RelativeToolTip": "BookStore\\Controllers\\Admin_HomePageController.cs",
+              "ViewState": "AgIAAOMAAAAAAAAAAAAAAPIAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T07:01:15.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Admin_ManageReceiptOrders.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageReceiptOrders.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_ManageReceiptOrders.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageReceiptOrders.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_ManageReceiptOrders.cshtml",
+              "ViewState": "AgIAABAAAAAAAAAAAAAUwCEAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-28T06:10:42.121Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Admin_OrderProcessingViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\Admin_OrderProcessingViewModel.cs",
+              "RelativeDocumentMoniker": "BookStore\\Models\\Admin_OrderProcessingViewModel.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\Admin_OrderProcessingViewModel.cs",
+              "RelativeToolTip": "BookStore\\Models\\Admin_OrderProcessingViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-28T06:03:48.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Admin_OrderReceiptDetails.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\Admin_OrderReceiptDetails.cs",
+              "RelativeDocumentMoniker": "BookStore\\Models\\Admin_OrderReceiptDetails.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\Admin_OrderReceiptDetails.cs",
+              "RelativeToolTip": "BookStore\\Models\\Admin_OrderReceiptDetails.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-28T06:04:13.237Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Admin_DashboardViewAllModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\Admin_DashboardViewAllModel.cs",
+              "RelativeDocumentMoniker": "BookStore\\Models\\Admin_DashboardViewAllModel.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\Admin_DashboardViewAllModel.cs",
+              "RelativeToolTip": "BookStore\\Models\\Admin_DashboardViewAllModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-28T06:01:15.72Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Admin_ManageReceiptOrderDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageReceiptOrderDetails.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_ManageReceiptOrderDetails.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageReceiptOrderDetails.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_ManageReceiptOrderDetails.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:17.159Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Admin_ManageInventory.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageInventory.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_ManageInventory.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageInventory.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_ManageInventory.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:15.853Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Admin_ManageCategory.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageCategory.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_ManageCategory.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_ManageCategory.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_ManageCategory.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABgAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:10.507Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Admin_Account.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_Account.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_Account.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_Account.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_Account.cshtml",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAAAEcAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T08:33:36.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Admin_About.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_About.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_About.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_About.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_About.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0BAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T13:45:10.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ViewCustomerProfile.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\ViewCustomerProfile.cs",
+              "RelativeDocumentMoniker": "BookStore\\Models\\ViewCustomerProfile.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\ViewCustomerProfile.cs",
+              "RelativeToolTip": "BookStore\\Models\\ViewCustomerProfile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-27T08:19:50.309Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ViewAdminProfile.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\ViewAdminProfile.cs",
+              "RelativeDocumentMoniker": "BookStore\\Models\\ViewAdminProfile.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\ViewAdminProfile.cs",
+              "RelativeToolTip": "BookStore\\Models\\ViewAdminProfile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-27T08:30:09.303Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "OrderReceiptDetails.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\OrderReceiptDetails.cs",
+              "RelativeDocumentMoniker": "BookStore\\Models\\OrderReceiptDetails.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\OrderReceiptDetails.cs",
+              "RelativeToolTip": "BookStore\\Models\\OrderReceiptDetails.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-28T06:20:14.704Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Shared\\AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Shared\\AdminLayout.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Shared\\AdminLayout.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Shared\\AdminLayout.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAD8AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T09:39:40.374Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "GuestLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Shared\\GuestLayout.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Shared\\GuestLayout.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Shared\\GuestLayout.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Shared\\GuestLayout.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACsAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-25T07:57:42.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Customer_ShoppingCart.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_ShoppingCart.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Customer_HomePage\\Customer_ShoppingCart.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_ShoppingCart.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Customer_HomePage\\Customer_ShoppingCart.cshtml",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAmwGUAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:23.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "modernizr-2.8.3.js",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Scripts\\modernizr-2.8.3.js",
+              "RelativeDocumentMoniker": "BookStore\\Scripts\\modernizr-2.8.3.js",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Scripts\\modernizr-2.8.3.js",
+              "RelativeToolTip": "BookStore\\Scripts\\modernizr-2.8.3.js",
+              "ViewState": "AgIAAMECAAAAAAAAAAAuwNICAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-27T14:54:36.931Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Customer_Account.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_Account.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Customer_HomePage\\Customer_Account.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_Account.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Customer_HomePage\\Customer_Account.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAmwDQAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T08:00:07.984Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Guest_Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_Login.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Guest_HomePage\\Guest_Login.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_Login.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Guest_HomePage\\Guest_Login.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAmwDsAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:27.094Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Guest_Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_Register.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Guest_HomePage\\Guest_Register.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_Register.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Guest_HomePage\\Guest_Register.cshtml",
+              "ViewState": "AgIAACUAAAAAAAAAAAAmwDMAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:29.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Guest_ShoppingCart.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_ShoppingCart.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Guest_HomePage\\Guest_ShoppingCart.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_ShoppingCart.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Guest_HomePage\\Guest_ShoppingCart.cshtml",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAmwGkAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:30.806Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Guest_Category.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_Category.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Guest_HomePage\\Guest_Category.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_Category.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Guest_HomePage\\Guest_Category.cshtml",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAEwBgAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:25.778Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Customer_Category.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_Category.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Customer_HomePage\\Customer_Category.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_Category.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Customer_HomePage\\Customer_Category.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAABgAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:19.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Admin_Category.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_Category.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Admin_HomePage\\Admin_Category.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Admin_HomePage\\Admin_Category.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Admin_HomePage\\Admin_Category.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAABgAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T14:57:07.329Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "CustomerLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Shared\\CustomerLayout.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Shared\\CustomerLayout.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Shared\\CustomerLayout.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Shared\\CustomerLayout.cshtml",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAmwGUAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T10:22:53.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Customer_About.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_About.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Customer_HomePage\\Customer_About.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Customer_HomePage\\Customer_About.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Customer_HomePage\\Customer_About.cshtml",
+              "ViewState": "AgIAAA0BAAAAAAAAAAAAAA0BAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T13:47:05.742Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Guest_About.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_About.cshtml",
+              "RelativeDocumentMoniker": "BookStore\\Views\\Guest_HomePage\\Guest_About.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Views\\Guest_HomePage\\Guest_About.cshtml",
+              "RelativeToolTip": "BookStore\\Views\\Guest_HomePage\\Guest_About.cshtml",
+              "ViewState": "AgIAAA0BAAAAAAAAAAAAAA0BAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-27T13:47:40.088Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "main.js",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\js\\main.js",
+              "RelativeDocumentMoniker": "BookStore\\js\\main.js",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\js\\main.js",
+              "RelativeToolTip": "BookStore\\js\\main.js",
+              "ViewState": "AgIAACwAAAAAAAAAAAAYwDIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-27T14:45:51.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Customer_HomePageController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Controllers\\Customer_HomePageController.cs",
+              "RelativeDocumentMoniker": "BookStore\\Controllers\\Customer_HomePageController.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Controllers\\Customer_HomePageController.cs",
+              "RelativeToolTip": "BookStore\\Controllers\\Customer_HomePageController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-27T06:50:28.018Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Guest_HomePageController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Controllers\\Guest_HomePageController.cs",
+              "RelativeDocumentMoniker": "BookStore\\Controllers\\Guest_HomePageController.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Controllers\\Guest_HomePageController.cs",
+              "RelativeToolTip": "BookStore\\Controllers\\Guest_HomePageController.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAowEIAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-27T10:10:24.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "bootstrap-reboot.css.map",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Content\\bootstrap-reboot.css.map",
+              "RelativeDocumentMoniker": "BookStore\\Content\\bootstrap-reboot.css.map",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Content\\bootstrap-reboot.css.map",
+              "RelativeToolTip": "BookStore\\Content\\bootstrap-reboot.css.map",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAnkAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-09-27T07:04:54.747Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "BookStoreEntities.Context.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\BookStoreEntities.Context.cs",
+              "RelativeDocumentMoniker": "BookStore\\Models\\BookStoreEntities.Context.cs",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Models\\BookStoreEntities.Context.cs",
+              "RelativeToolTip": "BookStore\\Models\\BookStoreEntities.Context.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T07:17:26.44Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Web.config",
+              "RelativeDocumentMoniker": "BookStore\\Web.config",
+              "ToolTip": "C:\\Users\\ACER\\OneDrive\\Desktop\\Bookstore\\BookStore\\BookStore\\Web.config",
+              "RelativeToolTip": "BookStore\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEkAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-09-25T07:01:47.314Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+﻿@model IEnumerable<BookStore.Models.Admin_OrderProcessingViewModel>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>📦 Quản lý đơn hàng</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Mã đơn hàng</th>
+            <th>Mã chi tiết</th>
+            <th>Khách hàng</th>
+            <th>Sách</th>
+            <th>Số lượng</th>
+            <th>Giá</th>
+            <th>Ngày đặt</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OrderReceiptID</td>
+                <td>@item.OrderReceiptDetailsID</td>
+                <td>@item.CustomerName</td>
+                <td>@item.BookTitle</td>
+                <td>@item.Quantity</td>
+                <td>@String.Format("{0:0,0} ₫", item.Price)</td>
+                <td>@item.OrderDate</td>
+                <td>@item.Status</td>
+                <td>
+                    <!-- Cập nhật trạng thái -->
+                    @using (Html.BeginForm("UpdateOrderStatus", "Admin_HomePage", FormMethod.Post))
+                    {
+                        @Html.Hidden("id", item.OrderReceiptDetailsID)
+                        <select name="newStatus" class="form-control">
+                            <option value="Pending" @(item.Status == "Pending" ? "selected" : "")>Pending</option>
+                            <option value="Delieveried" @(item.Status == "Delieveried" ? "selected" : "")>Delivered</option>
+                            <option value="Canceled" @(item.Status == "Canceled" ? "selected" : "")>Canceled</option>
+                            <option value="Refunded" @(item.Status == "Refunded" ? "selected" : "")>Refunded</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary mt-1">Cập nhật</button>
+                    }
+
+                    <!-- Hoàn tiền -->
+                    @using (Html.BeginForm("RefundOrder", "Admin_HomePage", FormMethod.Post))
+                    {
+                        @Html.Hidden("id", item.OrderReceiptDetailsID)
+                        <button type="submit" class="btn btn-sm btn-danger mt-1">Hoàn tiền</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

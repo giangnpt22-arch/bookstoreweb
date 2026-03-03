@@ -1,0 +1,147 @@
+﻿@model IEnumerable<BookStore.Models.Admin_CustomerManagementViewModel>
+@{
+    ViewBag.Title = "Manage Customer Account";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<html>
+<body>
+    <!-- Hero Start -->
+    <div class="container-fluid pb-5 bg-primary hero-header text-center">
+        <h1 class="display-3 fw-bold text-white animated slideInLeft"
+            style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+            👥 Manage Customer Account
+        </h1>
+        <p class="lead text-white"
+           style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+            Monitor customer
+        </p>
+    </div>
+    <!-- Hero End -->
+    <!-- Body Start -->
+    <div class="container-fluid px-2 mt-4">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-danger text-white fw-bold">
+                <i class="bi bi-list-ul"></i> Customer List
+            </div>
+            <div class="card-body px-1">
+                <div class="table-responsive">
+                    <table id="customerTable" class="table table-hover align-middle text-center mb-0">
+                        <thead class="table-dark text-white">
+                            <tr>
+                                <th>Customer ID <button class="btn-sort" data-column="0"><i class="bi bi-arrow-down-up"></i></button></th>
+                                <th>Full name <button class="btn-sort" data-column="1"><i class="bi bi-arrow-down-up"></i></button></th>
+                                <th>Email <button class="btn-sort" data-column="2"><i class="bi bi-arrow-down-up"></i></button></th>
+                                <th>Phone number <button class="btn-sort" data-column="3"><i class="bi bi-arrow-down-up"></i></button></th>
+                                <th>Account Status <button class="btn-sort" data-column="4"><i class="bi bi-arrow-down-up"></i></button></th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var c in Model)
+                            {
+                                <tr>
+                                    <td>@c.CustomerID</td>
+                                    <td>@c.CustomerName</td>
+                                    <td>@c.CustomerEmail</td>
+                                    <td>@c.CustomerPhoneNumber</td>
+
+                                    <td>
+                                        @using (Html.BeginForm("UpdateCustomerStatus", "Admin_HomePage", FormMethod.Post, new { @class = "d-inline" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            @Html.Hidden("id", c.CustomerID)
+                                            <select name="newStatus"
+                                                    class="form-select form-select-sm text-center fw-bold border-dark"
+                                                    onchange="this.form.submit()"
+                                                    style="min-width: 100px;">
+                                                <option value="Valid" @(c.AccountStatus == "Valid" ? "selected" : "")>Valid</option>
+                                                <option value="Invalid" @(c.AccountStatus == "Invalid" ? "selected" : "")>Invalid</option>
+                                            </select>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <a class="btn btn-sm btn-info"
+                                           href="@Url.Action("Admin_CustomerDetails", "Admin_HomePage", new { id = c.CustomerID })">View</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            document.querySelectorAll('.btn-sort').forEach(button => {
+                button.addEventListener('click', function () {
+                    const table = document.getElementById('customerTable');
+                    const tbody = table.querySelector('tbody');
+                    const column = parseInt(this.dataset.column);
+                    const rows = Array.from(tbody.querySelectorAll('tr'));
+                    const ascending = this.dataset.order !== 'asc';
+
+                    rows.sort((a, b) => {
+                        const cellA = a.children[column].innerText.trim().toLowerCase();
+                        const cellB = b.children[column].innerText.trim().toLowerCase();
+                        if (cellA < cellB) return ascending ? -1 : 1;
+                        if (cellA > cellB) return ascending ? 1 : -1;
+                        return 0;
+                    });
+
+                    // Clear tbody và thêm lại theo thứ tự
+                    tbody.innerHTML = '';
+                    rows.forEach(r => tbody.appendChild(r));
+
+                    // Cập nhật trạng thái sắp xếp
+                    document.querySelectorAll('.btn-sort').forEach(btn => btn.dataset.order = '');
+                    this.dataset.order = ascending ? 'asc' : 'desc';
+                    this.innerHTML = ascending
+                        ? '<i class="bi bi-arrow-down"></i>'
+                        : '<i class="bi bi-arrow-up"></i>';
+                });
+            });
+        </script>
+    }
+
+    @section Styles{
+        <style>
+            .btn-sort {
+                border: none;
+                background: transparent;
+                color: white;
+                margin-left: 4px;
+                cursor: pointer;
+                transition: transform 0.2s;
+            }
+
+                .btn-sort:hover {
+                    color: #ffc107;
+                    transform: scale(1.2);
+                }
+        </style>
+    }
+    <!-- Body End -->
+    <!-- Back to Top -->
+    <a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top" style="display: none;"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+
+    <span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span>
+</body>
+</html>
+

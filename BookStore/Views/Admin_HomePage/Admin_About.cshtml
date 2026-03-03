@@ -1,0 +1,160 @@
+﻿@{
+    ViewBag.Title = "Admin Account";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center text-white">
+    <h1 class="display-5 fw-bold text-white animated slideInRight" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6); letter-spacing:0.5px;">
+        About Us
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        <a class="text-light" href="@Url.Action("Guest_Home", "Guest_HomePage")">Home |</a>
+        <a class="text-light" href="@Url.Action("Guest_About", "Guest_HomePage")">| About</a>
+    </p>
+</div>
+<!-- Hero End -->
+<!-- About Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="row">
+                    <div class="col-6 wow fadeIn" data-wow-delay="0.1s">
+                        <img class="img-fluid" src="~/img/about-1.jpg" alt="Bookshelves">
+                    </div>
+                    <div class="col-6 wow fadeIn" data-wow-delay="0.3s">
+                        <img class="img-fluid h-75" src="~/img/about-2.jpg" alt="Reading">
+                        <div class="h-25 d-flex align-items-center text-center bg-primary px-4">
+                            <h4 class="text-white lh-base mb-0">Bringing Books to Readers Since 2025</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                <h1 class="mb-5">
+                    <span class="text-uppercase text-primary bg-light px-2">The Story</span> of F4 Book Store
+                </h1>
+                <p class="mb-4">
+                    Founded in 2025, <strong>F4 Book Store</strong> began with a simple mission — to make books more
+                    accessible and to inspire a love of reading in everyone. From humble beginnings as a small local shop,
+                    we have grown into a trusted online platform for book lovers across the country.
+                </p>
+                <p class="mb-5">
+                    Whether you enjoy classic novels, modern bestsellers, or educational materials,
+                    our goal is to bring the joy of books to your hands — one page at a time.
+                </p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <h6 class="mb-3"><i class="fa fa-check text-primary me-2"></i>Wide Range of Books</h6>
+                        <h6 class="mb-0"><i class="fa fa-check text-primary me-2"></i>Trusted by Thousands of Readers</h6>
+                    </div>
+                    <div class="col-sm-6">
+                        <h6 class="mb-3"><i class="fa fa-check text-primary me-2"></i>Fast Delivery</h6>
+                        <h6 class="mb-0"><i class="fa fa-check text-primary me-2"></i>Excellent Customer Support</h6>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mt-5">
+                    <a class="btn btn-primary px-4 me-2" href="@Url.Action("Guest_Category", "Guest_HomePage")">Browse Books</a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2" href="https://linkedin.com"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+<!-- Team Start -->
+<div class="container-fluid bg-light py-5">
+    <div class="container py-5">
+        <h1 class="mb-5 text-center">
+            Meet Our <span class="text-uppercase text-primary bg-light px-2">Team</span>
+        </h1>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                <div class="team-item position-relative overflow-hidden text-center">
+                    <img class="img-fluid w-100" src="~/img/team-1.jpg" alt="Founder">
+                    <div class="team-overlay">
+                        <small class="mb-2">Founder & CEO</small>
+                        <h4 class="lh-base text-light">Tran Vi Kiet</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                <div class="team-item position-relative overflow-hidden text-center">
+                    <img class="img-fluid w-100" src="~/img/team-2.jpg" alt="Manager">
+                    <div class="team-overlay">
+                        <small class="mb-2">Customer Service Manager</small>
+                        <h4 class="lh-base text-light">Pham Cat Loc</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+                <div class="team-item position-relative overflow-hidden text-center">
+                    <img class="img-fluid w-100" src="~/img/team-3.jpg" alt="Marketing">
+                    <div class="team-overlay">
+                        <small class="mb-2">Marketing Lead</small>
+                        <h4 class="lh-base text-light">Nguyen Huu Hiep</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
+                <div class="team-item position-relative overflow-hidden text-center">
+                    <img class="img-fluid w-100" src="~/img/team-4.jpg" alt="Editor">
+                    <div class="team-overlay">
+                        <small class="mb-2">Content Editor</small>
+                        <h4 class="lh-base text-light">Nguyen Pham Truong Giang</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Team End -->
+<!-- Feature Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5 text-center">
+        <h1 class="mb-5">
+            Why Readers <span class="text-uppercase text-primary bg-light px-2">Choose Us</span>
+        </h1>
+        <div class="row g-5 align-items-center">
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                <i class="fa fa-book-open fa-5x text-primary mb-4"></i>
+                <h4>Thousands of Titles</h4>
+                <p>From classic literature to modern bestsellers, we offer a wide selection for every reader.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <i class="fa fa-truck fa-5x text-primary mb-4"></i>
+                <h4>Fast & Reliable Delivery</h4>
+                <p>Nationwide shipping with trusted logistics partners ensures your books arrive safely and quickly.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <i class="fa fa-heart fa-5x text-primary mb-4"></i>
+                <h4>Passion for Reading</h4>
+                <p>Our team shares the same passion for books as our customers — we read, recommend, and care.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                <i class="fa fa-user-friends fa-5x text-primary mb-4"></i>
+                <h4>Community Driven</h4>
+                <p>We connect readers through events, book clubs, and shared experiences.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <i class="fa fa-wallet fa-5x text-primary mb-4"></i>
+                <h4>Affordable Prices</h4>
+                <p>Enjoy competitive prices and special offers every season.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <i class="fa fa-star fa-5x text-primary mb-4"></i>
+                <h4>Trusted Quality</h4>
+                <p>Every book is carefully curated and sourced from reliable publishers.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Feature End -->

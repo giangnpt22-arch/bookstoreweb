@@ -1,0 +1,175 @@
+﻿@using System.Linq
+@using BookStore.Models
+@model BookStore.Models.OrderDetailsViewModel
+
+@{
+    decimal totalAmount = (decimal)Model.Details.Sum(d => (decimal)((d.Price ?? 0) * (d.Quantity ?? 0)));
+
+    ViewBag.Title = "Order Details #" + Model.Order.OrderReceiptID;
+    Layout = "~/Views/Shared/CustomerLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center">
+    <h1 class="display-3 fw-bold text-white animated slideInLeft"
+        style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+        📚 Order Detail
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        View detailed information about your specific order ^^
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Body Start -->
+<div class="container mt-5 mb-5">
+    <div class="card shadow-lg p-4">
+        <h2 class="mb-4">Your Order Detail</h2>
+        <h4 class="mb-4">Order ID: <span class="text-danger">@Model.Order.OrderReceiptID</span></h4>
+        <hr />
+
+        @* Display success/error messages *@
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+        }
+
+        @{
+            var firstDetail = Model.Details.FirstOrDefault();
+        }
+
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <h5>Shipping Information</h5>
+                <ul class="list-unstyled detail-list">
+                    @if (firstDetail != null)
+                    {
+                        <li><strong>Customer Name:</strong> @firstDetail.CustomerName</li>
+                        <li><strong>Phone Number:</strong> @firstDetail.CustomerPhoneNumber</li>
+                        <li><strong>Customer Address:</strong> @firstDetail.CustomerAddress</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="col-md-6">
+                <h5>Order Information</h5>
+                <ul class="list-unstyled detail-list">
+                    <li><strong>Order Date:</strong> @(Model.Order.OrderDate?.ToString("MM/dd/yyyy HH:mm") ?? "N/A")</li>
+                    <li><strong>Payment Method:</strong> @Model.Order.PaymentMethod</li>
+                    <li><strong>Processed By:</strong> @(Model.AdminName ?? "Not Assigned")</li>
+
+                    <li>
+                        <strong>Order Status:</strong>
+                        @{
+                            var status = Model.Order.OrderReceiptStatus ?? "Unknown";
+                            string css = "";
+                            switch (status)
+                            {
+                                case "Pending": css = "bg-warning text-dark"; break;
+                                case "Delivering": css = "bg-info text-dark"; break;
+                                case "Delivered": css = "bg-success text-dark"; break;
+                                case "Canceled": css = "bg-danger text-dark"; break;
+                                case "Cancel (Pending)": css = "bg-warning text-dark"; break;
+                                case "Refunded": css = "bg-danger text-dark"; break;
+                                case "Refund (Pending)": css = "bg-warning text-dark"; break;
+                                default: css = "bg-dark"; break;
+                            }
+                        }
+                        <span class="badge @css">@status</span>
+                    </li>
+
+                    <li>
+                        <strong>Payment Status:</strong>
+                        <span class="badge @(Model.Order.PaymentStatus == "Paid" ? "bg-success" : "bg-warning text-dark")">
+                            @Model.Order.PaymentStatus
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <h4 class="mb-3">Ordered Items</h4>
+        <table class="table table-bordered table-striped">
+            <thead class="bg-light">
+                <tr>
+                    <th>ISBN</th>
+                    <th>Book Title</th>
+                    <th class="text-end">Price</th>
+                    <th class="text-center">Quantity</th>
+                    <th class="text-end">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var detail in Model.Details)
+                {
+                    decimal price = (decimal)(detail.Price ?? 0);
+                    int quantity = detail.Quantity ?? 0;
+                    decimal subTotal = price * quantity;
+
+                    <tr>
+                        <td>@detail.ISBN</td>
+                        <td>@detail.BookTitle</td>
+                        <td class="text-end">@price.ToString("N0") ₫</td>
+                        <td class="text-center">@quantity</td>
+                        <td class="text-end">@subTotal.ToString("N0") ₫</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-end"><strong>Total Amount</strong></td>
+                    <td class="text-end text-danger"><strong>@totalAmount.ToString("N0") ₫</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="text-end mt-4">
+            @if (Model.CanCancel)
+            {
+                using (Html.BeginForm("Customer_OrderConfirmCancel", "Customer_HomePage", new { id = Model.Order.OrderReceiptID }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit"
+                            class="btn btn-danger me-2"
+                            onclick="return confirm('Are you sure you want to cancel order #@Model.Order.OrderReceiptID?');">
+                        <i class="bi bi-x-circle"></i> Cancel Order
+                    </button>
+                }
+            }
+
+            @if (Model.Order.OrderReceiptStatus == "Delivered" && Model.Order.PaymentStatus == "Paid")
+            {
+                using (Html.BeginForm("RequestRefund", "Customer_HomePage", new { id = Model.Order.OrderReceiptID }, FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit"
+                            class="btn btn-warning text-dark me-2"
+                            onclick="return confirm('Do you want to request a refund for order #@Model.Order.OrderReceiptID?');">
+                        <i class="bi bi-wallet-fill"></i> Request Refund
+                    </button>
+                }
+            }
+
+            <a href="@Url.Action("Customer_OrderHistory", "Customer_HomePage")" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to History
+            </a>
+
+            @if (firstDetail != null)
+            {
+                // ⭐ USE THE DECLARED firstDetail
+                <a href="@Url.Action("PrintReceiptPDF", "Pdf", new { id = firstDetail.OrderReceiptID })"
+                   class="btn btn-secondary">
+                    Export PDF (Invoice)
+                </a>
+            }
+            else
+            {
+                <div class="alert alert-warning mt-3">No order details found. PDF export unavailable.</div>
+            }
+        </div>
+    </div>
+</div>

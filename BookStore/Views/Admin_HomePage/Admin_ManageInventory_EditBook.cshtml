@@ -1,0 +1,143 @@
+﻿@model BookStore.Models.Book
+@{
+    ViewBag.Title = "Edit Book";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container-fluid pb-5 bg-primary hero-header text-center">
+    <h1 class="display-3 fw-bold text-white animated slideInLeft"
+        style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+        Edit Book
+    </h1>
+    <p class="lead text-white" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        Update book information and manage book images
+    </p>
+</div>
+
+<div class="container my-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h2 class="text-warning fw-bold mb-4"><i class="bi bi-pencil-square"></i> Edit Book Details</h2>
+
+        @using (Html.BeginForm("Admin_ManageInventory_EditBook", "Admin_HomePage", FormMethod.Post,
+            new { enctype = "multipart/form-data", @class = "row g-4" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- LEFT -->
+            <div class="col-md-6">
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.ISBN, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.ISBN, new { @class = "form-control form-control-lg", @readonly = "readonly" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.BookTitle, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.BookTitle, new { @class = "form-control form-control-lg" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.BookDescription, new { @class = "form-label fw-semibold" })
+                    @Html.TextAreaFor(m => m.BookDescription, new { @class = "form-control form-control-lg", rows = 3 })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.AuthorName, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.AuthorName, new { @class = "form-control form-control-lg" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.PublisherName, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.PublisherName, new { @class = "form-control form-control-lg" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Year, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.Year, new { @class = "form-control form-control-lg", type = "number" })
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-md-6">
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Quantity, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control form-control-lg", type = "number" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.BookPrice, new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.BookPrice, new { @class = "form-control form-control-lg", type = "number", step = "1000" })
+                </div>
+                <div class="mb-3">
+                    @Html.Label("CategoryID", "Category", new { @class = "form-label fw-semibold" })
+                    @Html.DropDownList("CategoryID", null, "-- Select Category --", new { @class = "form-select form-select-lg" })
+                </div>
+
+                <!-- Cover image -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Cover Image</label>
+                    <input type="file" name="CoverImageFile" id="CoverImageFile" class="form-control form-control-lg" accept="image/*" />
+                    <div id="coverPreviewContainer" class="mt-3 text-center">
+                        <img id="coverPreview"
+                             src="@Url.Content("~/img/anhsach/" + Model.CoverImage)"
+                             alt="Cover preview"
+                             class="img-thumbnail border rounded shadow-sm"
+                             style="width:150px; height:220px; object-fit:cover;" />
+                    </div>
+                </div>
+
+                <!-- Book pages -->
+                <div class="mb-3">
+                    <label for="BookImageFiles" class="form-label fw-semibold">Book Pages (Multiple images)</label>
+                    <input type="file" name="BookImageFiles" id="BookImageFiles" class="form-control form-control-lg" accept="image/*" multiple />
+                    <small class="text-muted">You can select multiple new pages to add.</small>
+
+                    <div id="pagePreviewContainer" class="mt-3 d-flex flex-wrap gap-2 border rounded p-2 bg-light">
+                        @if (ViewBag.BookImages != null)
+                        {
+                            int i = 1;
+                            foreach (var img in ViewBag.BookImages as List<string>)
+                            {
+                                <div class="text-center">
+                                    <img src="@Url.Content("~/img/anhsach/" + img)" style="width:100px; height:140px; object-fit:cover;" class="border rounded shadow-sm mb-1" />
+                                    <div class="small text-muted">Page @i</div>
+                                </div>
+                                i++;
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="col-12 text-end mt-3">
+                <a href="@Url.Action("Admin_ManageInventory")" class="btn btn-secondary px-4"><i class="bi bi-arrow-left"></i> Back</a>
+                <button type="submit" class="btn btn-warning px-4 me-2"><i class="bi bi-save"></i> Update</button>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    // Preview ảnh bìa
+    document.getElementById('CoverImageFile').addEventListener('change', e => {
+        const file = e.target.files[0];
+        const preview = document.getElementById('coverPreview');
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = ev => preview.src = ev.target.result;
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Preview nhiều ảnh trang sách
+    document.getElementById('BookImageFiles').addEventListener('change', e => {
+        const preview = document.getElementById('pagePreviewContainer');
+        preview.innerHTML = '';
+        [...e.target.files].forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const div = document.createElement('div');
+                div.classList.add('text-center');
+                div.innerHTML = `
+                    <img src="${ev.target.result}" class="border rounded shadow-sm mb-1" style="width:100px;height:140px;object-fit:cover;">
+                    <div class="small text-muted">New Page ${index + 1}</div>`;
+                preview.appendChild(div);
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+</script>

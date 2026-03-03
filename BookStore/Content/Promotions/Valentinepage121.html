@@ -1,0 +1,792 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>💘Valentine's Day Offer - F4 Book Store💘</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Optional: Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .poem {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #b71c5c;
+            text-align: center;
+            white-space: pre-line;
+            background: #fff0f5;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 40px auto;
+            max-width: 700px;
+            box-shadow: 0 2px 10px rgba(255, 105, 180, 0.2);
+        }
+        .gift-content img {
+            display: block; /* Makes the image a block-level element */
+            margin: 0 auto; /* Centers block-level elements */
+            max-width: 100%; /* Ensure images don't overflow on smaller screens */
+            height: auto; /* Maintain aspect ratio */
+        }
+        .couple-img {
+            transition: transform 0.6s ease, box-shadow 0.4s ease;
+        }
+
+            .couple-img:hover {
+                transform: scale(1.08);
+                box-shadow: 0 10px 25px rgba(255, 0, 102, 0.3);
+            }
+
+        :root {
+            --accent-1: #ff4d88;
+            --accent-2: #ff85b3;
+            --muted: #7a4861;
+            --bg: #fff5fa;
+        }
+
+        body {
+            font-family: "Poppins",system-ui,Arial,sans-serif;
+            background: linear-gradient(180deg,#fff5fa 0%, #fff 100%);
+            color: var(--muted);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Header / Hero */
+        header.hero {
+            padding: 48px 0 18px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .brand {
+            font-weight: 700;
+            color: var(--accent-1);
+            letter-spacing: 0.6px;
+        }
+
+        .subhead {
+            color: #6b3850;
+            font-size: 1.05rem;
+            margin-top: 6px;
+        }
+
+        /* Carousel banner */
+        .carousel-item {
+            min-height: 320px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.35), rgba(0,0,0,0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            color: white;
+            text-align: center;
+            z-index: 2;
+            padding: 30px;
+        }
+
+            .hero-content h2 {
+                font-size: 2.3rem;
+                margin-bottom: 8px;
+                text-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            }
+
+            .hero-content p {
+                font-size: 1.05rem;
+                opacity: 0.95;
+            }
+
+        /* Sections */
+        .section {
+            padding: 36px 12px;
+        }
+
+        .card-product {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 0;
+            box-shadow: 0 8px 24px rgba(255,77,136,0.12);
+            transition: transform .28s ease, box-shadow .28s ease;
+            background: linear-gradient(180deg,#fff,#fffaf6);
+        }
+
+            .card-product:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 20px 40px rgba(255,77,136,0.16);
+            }
+
+        .price-new {
+            color: var(--accent-1);
+            font-weight: 700;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: #a37a86;
+            margin-left: 8px;
+            font-size: .9rem;
+        }
+
+        .badge-sale {
+            background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+            color: white;
+            font-weight: 600;
+            padding: 6px 8px;
+            border-radius: 10px;
+            font-size: .82rem;
+        }
+
+        /* Gift bundles */
+        .bundle {
+            background: linear-gradient(180deg,#fff4f8,#fff);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 8px 20px rgba(255,128,170,0.08);
+        }
+
+        /* testimonials */
+        .testimonial {
+            background: linear-gradient(180deg,#fff,#fff8fb);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        /* FAQ */
+        .faq .accordion-button {
+            color: var(--muted);
+        }
+
+        .faq .accordion-body {
+            color: #5f374a;
+        }
+
+        /* Footer */
+        footer.site-footer {
+            background: linear-gradient(180deg,#fff0f6,#fff);
+            padding: 26px 12px;
+            color: #76465a;
+            margin-top: 30px;
+            border-top: 1px solid rgba(200,140,160,0.08);
+        }
+
+        /* floating hearts */
+        .floating-heart {
+            position: fixed;
+            font-size: 18px;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            opacity: .95;
+            transform-origin: center;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-900px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* countdown */
+        .countdown {
+            font-weight: 700;
+            color: var(--accent-1);
+            font-size: 1.25rem;
+        }
+
+        /* responsive tweaks */
+        @media (max-width:768px) {
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .floating-heart {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating hearts (decorative) -->
+    <div id="hearts-container"></div>
+
+    <!-- Header -->
+    <header class="hero container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-3">
+                <img src="https://cdn.pixabay.com/photo/2016/02/14/00/23/valentines-1192566_1280.png" alt="logo" width="56" height="56" style="border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.08)">
+                <div>
+                    <div class="brand">F4 Book Store</div>
+                    <div class="text-muted" style="font-size:.85rem;">Gift of knowledge - Send love</div>
+                </div>
+            </div>
+
+            <div>
+                <button id="audio-toggle" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-volume-high"></i> Music</button>
+            </div>
+        </div>
+
+        <div class="container-lg">
+            <!-- Carousel Banner: multiple Valentine-related images -->
+            <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel" aria-label="Banner khuyến mãi Valentine">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active" style="background-image: url('https://sf-static.upanhlaylink.com/img/image_20251018a033453778b1ad01c2bb0415cf7564f5.jpg'); ">
+                        <div class="carousel-overlay">
+                            <div class="hero-content">
+                                <h2>Valentine's Week — Up to 40% Off</h2>
+                                <p>Choose meaningful books to give to your loved ones — Free giftwrap & card</p>
+                                <div class="mt-3">
+                                    <a href="#top-picks" class="btn btn-lg btn-light me-2">Explore Now</a>
+                                    <a href="#bundles" class="btn btn-lg btn-outline-light">Special gift package</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item" style="background-image: url('https://sf-static.upanhlaylink.com/img/image_20251018a033453778b1ad01c2bb0415cf7564f5.jpg'); ">
+                        <div class="carousel-overlay">
+                            <div class="hero-content">
+                                <h2>Sophisticated Gifts — From Bestsellers to Poetry Books</h2>
+                                <p>Gift suggestions by theme: Romantic, Gentle, Self-Reliant, Classic Literature</p>
+                                <div class="mt-3">
+                                    <a href="#gift-categories" class="btn btn-lg btn-light me-2">Gợi ý quà</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item" style="background-image: url('https://sf-static.upanhlaylink.com/img/image_20251018a033453778b1ad01c2bb0415cf7564f5.jpg');">
+                        <div class="carousel-overlay">
+                            <div class="hero-content">
+                                <h2>Buy 2, Get 1 Free — “Couple Reads” Combos</h2>
+                                <p>Limited-time offer — valid until <span id="promo-deadline-text"></span></p>
+                                <div class="mt-3">
+                                    <a href="#bundles" class="btn btn-lg btn-light">View Combos</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Trước</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Sau</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick promo strip -->
+        <div class="mt-4 d-flex justify-content-center gap-3 align-items-center">
+            <div class="badge-sale">Up to 40% OFF</div>
+            <div class="text-muted">| Free gift wrapping | Complimentary greeting card | Fast delivery in 1–2 days</div>
+            <div class="countdown ms-3" id="countdown">—:—:—</div>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <!-- Title -->
+        <h1>💘 Valentine’s Offers – Sweet Love with F4 Book Store 💘</h1>
+
+        <!-- Description box -->
+        <div class="promo-box">
+            <p>
+                When hearts flutter, every page turns sweeter... 💞<br>
+                Share your love this Valentine’s season through heartfelt books filled with emotion!
+            </p>
+        </div>
+
+
+        <!-- Poem in the center -->
+        <div class="poem">
+            💌<br>
+            “Love drifts by like a gentle breeze,<br>
+            Yet its fragrance lingers endlessly.<br>
+            Pages close with a tender smile,<br>
+            Words of love remain — this Valentine.” 💕
+        </div>
+
+        <!-- 🌸 Sweet Moments -->
+        <!-- ===================== MEANING & GIFT IDEAS FOR VALENTINE'S DAY ===================== -->
+        <section class="valentine-gift-section py-5" style="background: #fff0f5;">
+            <div class="container">
+                <h2 class="text-center text-danger mb-5" style="text-shadow: 1px 1px 2px #f8b8c8;">
+                    💖 Meaning & Gift Ideas for Valentine's Day 💝
+                </h2>
+
+                <div class="gift-content text-dark">
+                    <h4>1️⃣ The Meaning of Giving Gifts on Valentine’s Day</h4>
+                    <p>
+                        Valentine’s Day is a special occasion to show love and appreciation to the important people in your life.
+                        Beyond expressing affection, the act of giving gifts helps strengthen and nurture relationships, making them more meaningful and lasting.
+                    </p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_202510285d2029c7fef65796155e342c59123939.jpg" alt="Valentine Gift Giving" class="img-fluid rounded shadow mb-4">
+
+                    <h4>2️⃣ Valentine’s Day Gifts for Boyfriends</h4>
+
+                    <p><strong>Chocolate:</strong> Chocolate is a classic and meaningful gift, loved by many on Valentine’s Day. Girls can either make homemade chocolates for their boyfriends or choose from the many creative designs available in stores.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_20251028bb9329e21426dec15ebc3525e4859f1a.jpg" alt="Chocolate Gift" class="img-fluid rounded shadow mb-4">
+                    <p><strong>Perfume:</strong> A bottle of men’s perfume is a sweet and thoughtful gift that shows how well you understand his style and preferences, adding a touch of charm and confidence to his day.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_202510286489dcf63f0e70e84597107043939f0d.jpg" alt="Perfume Gift" class="img-fluid rounded shadow mb-4">
+                    <p><strong>Watch:</strong> A wristwatch is not only practical but also a symbol of care and affection. It’s a timeless reminder that every moment together matters.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_202510282792c4dbd2c5c0be94f42ec3ac0fe55e.jpg" alt="Watch Gift" class="img-fluid rounded shadow mb-4">
+                    <p><strong>Leather Wallet:</strong> A stylish wallet reflects thoughtfulness and care. It’s a perfect choice for those unsure what to give but still want something meaningful and lasting.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_202510285d94fd3ac85a43a97aa15edc3400c2f3.jpg" alt="Wallet Gift" class="img-fluid rounded shadow mb-4">
+
+                    <h4>3️⃣ Valentine’s Day Gifts for Girlfriends</h4>
+                    <p><strong>Roses:</strong> Red roses are the ultimate symbol of love and passion. A single bouquet can melt her heart with its sweetness and sincerity.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_2025102864d5ddeb59c7e63c6da24b0ee1ea2636.jpg" alt="Roses Gift" class="img-fluid rounded shadow mb-4">
+                    <p><strong>Chocolate:</strong> A cute box of chocolates in fun shapes makes an adorable and delicious gift for your sweetheart.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_20251028edab9fd9f84ae178e0d2002afd0fc0c2.jpg" alt="Chocolate Gift for Girlfriend" class="img-fluid rounded shadow mb-4">
+                    <p><strong>Stuffed Animals:</strong> Combine a bouquet of roses with a soft teddy bear, and you’ll have the perfect sweet surprise that’s sure to make her smile all day.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_202510282638bbd55850b2012facf81f67dc5450.jpg" alt="Stuffed Animal Gift" class="img-fluid rounded shadow mb-4">
+                    <p><strong>Romantic Trip:</strong> If you both have time, plan a short getaway or a romantic dinner during your trip. The memories you create will be priceless.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_20251028b589f3d853b3b671283ef3d59ce75584.jpg" alt="Romantic Trip" class="img-fluid rounded shadow mb-4">
+
+                    <h4>4️⃣ Valentine’s Day Gifts for Wives</h4>
+                    <p><strong>Jewelry:</strong> Every woman loves receiving beautiful jewelry. It’s the perfect gift for husbands who want to show their love, appreciation, and devotion on this special day.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_20251028d795e036cbf4bd9b63b0a1845468d30a.jpg" alt="Jewelry Gift" class="img-fluid rounded shadow mb-4">
+                    <p>
+                        <strong>Cosmetics:</strong> A skincare or makeup set is always a thoughtful gift choice.
+                        You can also pair it with roses or chocolates to make the celebration even more romantic and heartfelt.
+                    </p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_20251028509d040ec00f2c4c15e9b42676442ec5.jpg" alt="Cosmetics Gift" class="img-fluid rounded shadow mb-4">
+                    <p><strong>Heart-shaped Cake:</strong> A lovely heart-shaped cake with a sweet message is a perfect way to express your love. Choose her favorite flavor and add a personal note to make it extra special.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_20251028f9be24ba2d4a90c98eae6fdcca2669df.jpg" alt="Valentine Cake" class="img-fluid rounded shadow mb-4">
+
+                    <h4>5️⃣ Valentine’s Day Gifts for Husbands</h4>
+                    <p><strong>Dress Shirt:</strong> A stylish, elegant shirt is both practical and meaningful — showing that you care about his appearance and comfort.</p>
+                    <p><strong>Tie:</strong> A fashionable tie is a great accessory and a symbol of sophistication. Choosing one that matches his style shows how well you know him.</p>
+                    <p><strong>Belt:</strong> A belt represents unity and connection — a small but meaningful gesture of love.</p>
+                    <p><strong>Romantic Dinner:</strong> Surprise your husband with a cozy dinner at home featuring both your favorite dishes. Decorate with candles and flowers for an unforgettable evening together.</p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_202510289c63d6db8df9b4def080c8a99a86c5e0.jpg" alt="Romantic Dinner" class="img-fluid rounded shadow mb-4">
+
+                    <h4>6️⃣ Valentine’s Gifts for Long-Distance Couples</h4>
+                    <p><strong>Song or Message:</strong> If you’re apart, sing a song, send a heartfelt message, or share a photo of you two together. Even from afar, your sincerity will warm their heart.</p>
+                    <p><strong>Sending Gifts:</strong> Arrange for flowers, a teddy bear, or a surprise delivery to their place. Small gestures like these make love feel close no matter the distance.</p>
+
+                    <h4>7️⃣ How to Give a Valentine’s Gift</h4>
+                    <p>
+                        When giving your gift, pair it with heartfelt words that express your love genuinely.
+                        Sincerity and timing matter — let your partner feel appreciated, then listen to their thoughts and feelings in return.
+                    </p>
+                    <img src="https://sf-static.upanhlaylink.com/img/image_20251028dbbb160c899aba866516589f2841aff5.jpg" alt="Valentine Gift Moment" class="img-fluid rounded shadow mb-4">
+
+                    <p class="text-center mt-4">
+                        💕 These are the most meaningful and romantic Valentine’s Day gift ideas.
+                        May you find the perfect one to express your love and make your special someone smile! 💕
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== KẾT THÚC NỘI DUNG GỢI Ý ===================== -->
+        <!-- Promo highlights -->
+        <section class="section row g-4 align-items-stretch">
+            <div class="col-lg-8">
+                <div class="p-4 rounded" style="background:linear-gradient(180deg,#fff,#fff7fb);box-shadow:0 10px 30px rgba(255,128,170,0.06);">
+                    <h4 id="top-picks">Top Picks for Valentine ❤️</h4>
+                    <p class="text-muted">
+                        The F4 team has handpicked the most romantic and heartwarming books — perfect for gifting your special someone.
+                    </p>
+
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3 mt-2">
+                        <!-- Product 1 -->
+                        <div class="col">
+                            <div class="card card-product h-100">
+                                <img loading="lazy" src="https://sf-static.upanhlaylink.com/img/image_20251018166fe821b824d25a693f86eb7431477d.jpg" class="card-img-top" alt="Rừng Na Uy">
+                                <div class="card-body">
+                                    <h5 class="card-title">Rừng Na Uy</h5>
+                                    <p class="mb-1"><span class="price-new">180.000đ</span><span class="price-old">250.000đ</span></p>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <button class="btn btn-sm btn-danger flex-grow-1" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="Love Letters">Buy</button>
+                                        <button class="btn btn-outline-secondary btn-sm"><i class="fa-regular fa-heart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="col">
+                            <div class="card card-product h-100">
+                                <img loading="lazy" src="https://sf-static.upanhlaylink.com/img/image_20251018fbdadbe88f78e840ee39f86391ad6f59.jpg" class="card-img-top" alt="Tôi Thấy Hoa Vàng Trên Cỏ Xanh">
+                                <div class="card-body">
+                                    <h5 class="card-title">Tôi Thấy Hoa Vàng Trên Cỏ Xanh</h5>
+                                    <p class="mb-1"><span class="price-new">150.000đ</span><span class="price-old">200.000đ</span></p>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <button class="btn btn-sm btn-danger flex-grow-1">Buy</button>
+                                        <button class="btn btn-outline-secondary btn-sm"><i class="fa-regular fa-heart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="col">
+                            <div class="card card-product h-100">
+                                <img loading="lazy" src="https://sf-static.upanhlaylink.com/img/image_20251018e1992246e4c25461f75ee7cbde431098.jpg" class="card-img-top" alt="Cô Gái Đến Từ Hôm Qua">
+                                <div class="card-body">
+                                    <h5 class="card-title">Cô Gái Đến Từ Hôm Qua</h5>
+                                    <p class="mb-1"><span class="price-new">190.000đ</span><span class="price-old">260.000đ</span></p>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <button class="btn btn-sm btn-danger flex-grow-1">Buy</button>
+                                        <button class="btn btn-outline-secondary btn-sm"><i class="fa-regular fa-heart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="col">
+                            <div class="card card-product h-100">
+                                <img loading="lazy" src="https://sf-static.upanhlaylink.com/img/image_202510184601892e0f1d4cd9a7fece875f670903.jpg" class="card-img-top" alt="Bên Nhau Trọn Đời">
+                                <div class="card-body">
+                                    <h5 class="card-title">Bên Nhau Trọn Đời</h5>
+                                    <p class="mb-1"><span class="price-new">160.000đ</span><span class="price-old">230.000đ</span></p>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <button class="btn btn-sm btn-danger flex-grow-1">Buy</button>
+                                        <button class="btn btn-outline-secondary btn-sm"><i class="fa-regular fa-heart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5: self-help couple -->
+                        <div class="col">
+                            <div class="card card-product h-100">
+                                <img loading="lazy" src="https://sf-static.upanhlaylink.com/img/image_2025101870fcd3fb140d6f9bfadb2c7a83951249.jpg" class="card-img-top" alt="Nhà Giả Kim">
+                                <div class="card-body">
+                                    <h5 class="card-title">Nhà Giả Kim</h5>
+                                    <p class="mb-1"><span class="price-new">210.000đ</span><span class="price-old">300.000đ</span></p>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <button class="btn btn-sm btn-danger flex-grow-1">Buy</button>
+                                        <button class="btn btn-outline-secondary btn-sm"><i class="fa-regular fa-heart"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right column: gift categories & voucher -->
+            <aside class="col-lg-4">
+                <div class="p-3 rounded bundle">
+                    <h5 id="gift-categories">Gift Ideas by Theme</h5>
+                    <ul class="list-unstyled mt-2 mb-0">
+                        <li class="py-2"><i class="fa-solid fa-heart me-2 text-danger"></i> Romance & Poetry</li>
+                        <li class="py-2"><i class="fa-solid fa-book-open me-2 text-warning"></i> Touching Novels</li>
+                        <li class="py-2"><i class="fa-solid fa-users me-2 text-success"></i> Books for Couples</li>
+                        <li class="py-2"><i class="fa-solid fa-lightbulb me-2 text-info"></i> Self-Growth & Love</li>
+                    </ul>
+
+
+
+                    <hr>
+
+                    <h6>Exclusive Voucher</h6>
+                    <p class="mb-1">Use code <strong>LOVE20</strong> to get ₫20,000 off orders over ₫300,000</p>
+                    <button class="btn btn-danger btn-sm w-100">Copy Code</button>
+                </div>
+
+                <div class="mt-3 p-3 rounded testimonial">
+                    <h6>Customer Review</h6>
+                    <p class="mb-1"><strong>Lan Huong</strong> — “Beautifully wrapped books and fast delivery. My partner loved it!”</p>
+                    <p class="mb-0 text-muted" style="font-size:.9rem;">(4.9/5 from 1,234 reviews)</p>
+                </div>
+
+            </aside>
+        </section>
+
+        <!-- Bundles -->
+        <section id="bundles" class="section">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>Gift Sets & Couple Reads Combos</h4>
+                <small class="text-muted">Choose a combo to get a free card & gift wrapping</small>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="bundle h-100">
+                        <h6>Romantic Combo</h6>
+                        <p class="text-muted">2 books + gift card | Price: ₫320,000</p>
+                        <ul class="mb-2">
+                            <li>Love Letters</li>
+                            <li>Romantic Poems</li>
+                        </ul>
+                        <button class="btn btn-danger btn-sm">Select Combo</button>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="bundle h-100">
+                        <h6>Couple Reads (Buy 2 Get 1)</h6>
+                        <p class="text-muted">Available for selected titles | Price: varies</p>
+                        <button class="btn btn-danger btn-sm">View Details</button>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="bundle h-100">
+                        <h6>Premium Gift Set</h6>
+                        <p class="text-muted">Book + luxury gift box + free express delivery</p>
+                        <button class="btn btn-danger btn-sm">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Testimonials & Social Proof -->
+        <section class="section">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <h5>What Our Customers Say</h5>
+                    <div class="mt-3">
+                        <div class="testimonial mb-3">
+                            <p><strong>Minh Anh</strong> — “Beautiful packaging, lovely card, and thoughtful service. Highly recommend!”</p>
+                        </div>
+                        <div class="testimonial mb-3">
+                            <p><strong>Thuy Linh</strong> — “Bought this for my boyfriend — he was truly touched.”</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h5>Follow Us</h5>
+                    <p class="text-muted">Tag us with <strong>#F4Valentine</strong> for a chance to win a surprise gift!</p>
+                    <div class="d-flex gap-2 mt-2">
+                        <a class="btn btn-outline-danger btn-sm" href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                        <a class="btn btn-outline-danger btn-sm" href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                        <a class="btn btn-outline-danger btn-sm" href="#"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FAQ -->
+        <section class="section faq">
+            <h5>FAQ — Những câu hỏi thường gặp</h5>
+            <div class="accordion mt-3" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">Miễn phí gói quà không?</button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="faqOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">Có — mọi đơn hàng Valentine trong tuần lễ đều được tặng gói quà và thiệp miễn phí.</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faqTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">Thời gian giao hàng?</button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="faqTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">Giao nhanh 1-2 ngày trong khu vực nội thành. Các vùng khác 2-4 ngày.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Newsletter -->
+        <section class="section">
+            <div class="p-4 rounded" style="background:linear-gradient(90deg,#fff,#fff4fb);box-shadow:0 10px 30px rgba(255,128,170,0.05)">
+                <div class="d-flex flex-column flex-md-row gap-3 align-items-center justify-content-between">
+                    <div>
+                        <h5>Subscribe for Exclusive Offers</h5>
+                        <p class="text-muted mb-0">Get a <strong>$2 discount</strong> on your first order and receive updates on our special Valentine deals.</p>
+                    </div>
+                    <div class="d-flex gap-2" style="min-width:320px;">
+                        <input id="email-input" class="form-control" type="email" placeholder="Enter your email address">
+                        <button id="subscribe-btn" class="btn btn-danger">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div>© 2025 F4 Book Store | Wishing you a sweet and loving Valentine’s season 💞</div>
+            <div class="mt-2 mt-md-0">
+                <small class="text-muted">Hotline: +84 1900-1234 • Email: support@f4bookstore.vn</small>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modal-product-name" class="fw-bold">...</p>
+                    <p class="text-muted">A brief description of the selected book will appear here.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger">Buy Now</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Background audio (optional) -->
+    <audio id="bg-audio" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_7b0b2fa6d7.mp3?filename=romantic-piano-ambient-128-bpm-126447.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ---------- Floating hearts generator ----------
+        (function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const colors = ['💖', '💘', '💕', '💞', '💝', '❤️'];
+            const spawn = () => {
+                const el = document.createElement('div');
+                el.className = 'floating-heart';
+                const left = Math.random() * 100;
+                el.style.left = left + 'vw';
+                el.style.bottom = (-Math.random() * 60 - 10) + 'px';
+                el.style.fontSize = (12 + Math.random() * 24) + 'px';
+                el.style.animationDuration = (6 + Math.random() * 8) + 's';
+                el.textContent = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 14000);
+            };
+            // spawn a few immediately
+            for (let i = 0; i < 8; i++) setTimeout(spawn, i * 300);
+            // then spawn intermittently
+            setInterval(spawn, 900);
+        })();
+
+        // ---------- Countdown for promo deadline ----------
+        (function countdown() {
+            // set deadline: 7 days from now (you can change)
+            const deadline = new Date();
+            deadline.setDate(deadline.getDate() + 7);
+            document.getElementById('promo-deadline-text').textContent = deadline.toLocaleDateString('vi-VN');
+
+            const el = document.getElementById('countdown');
+            function update() {
+                const now = new Date();
+                const diff = deadline - now;
+                if (diff <= 0) { el.textContent = "Hết hạn"; return; }
+                const h = Math.floor(diff / 1000 / 60 / 60);
+                const m = Math.floor((diff / 1000 / 60) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+                el.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+            update(); setInterval(update, 1000);
+        })();
+
+        // ---------- Modal product quick view ----------
+        const quickModal = document.getElementById('quickViewModal');
+        quickModal.addEventListener('show.bs.modal', function (event) {
+            const btn = event.relatedTarget;
+            const product = btn.getAttribute('data-product') || 'Sản phẩm';
+            document.getElementById('modal-product-name').textContent = product;
+        });
+
+        // ---------- Audio toggle ----------
+        (function audioToggle() {
+            const audio = document.getElementById('bg-audio');
+            const btn = document.getElementById('audio-toggle');
+            let playing = false;
+
+            // Do not autoplay sound on load; wait user interaction
+            btn.addEventListener('click', function () {
+                if (!playing) {
+                    audio.volume = 0.35;
+                    audio.play().catch(() => { /* ignore */ });
+                    btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i> Tắt nhạc';
+                    btn.classList.remove('btn-outline-danger');
+                    btn.classList.add('btn-danger');
+                    playing = true;
+                } else {
+                    audio.pause();
+                    btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> Nhạc';
+                    btn.classList.remove('btn-danger');
+                    btn.classList.add('btn-outline-danger');
+                    playing = false;
+                }
+            });
+        })();
+
+        // ---------- Newsletter subscribe (demo) ----------
+        document.getElementById('subscribe-btn').addEventListener('click', function () {
+            const email = document.getElementById('email-input').value.trim();
+            if (!email || !email.includes('@')) {
+                alert('Vui lòng nhập email hợp lệ.');
+                return;
+            }
+            // Demo: show thank you; integrate with backend to save real email
+            alert('Cảm ơn bạn! Mã giảm giá đã được gửi tới ' + email);
+            document.getElementById('email-input').value = '';
+        });
+
+        // ---------- Copy voucher code ----------
+        document.querySelectorAll('button').forEach(b => {
+            b.addEventListener('click', e => {
+                if (b.textContent.includes('Sao chép mã')) {
+                    navigator.clipboard?.writeText('LOVE20').then(() => alert('Mã LOVE20 đã được sao chép!'));
+                }
+            });
+        });
+
+
+    </script>
+
+</body>
+</html>

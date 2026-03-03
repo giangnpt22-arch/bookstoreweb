@@ -1,0 +1,166 @@
+﻿@model BookStore.ViewModels.BookSearchViewModel
+
+@{
+    ViewBag.Title = "Book Search";
+    Layout = "~/Views/Shared/GuestLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center text-white">
+    <h1 class="display-5 fw-bold text-white animated slideInRight" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6); letter-spacing:0.5px;">
+        Book Search
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        Find books by title, author, or category
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Body Start -->
+<div class="container mt-4">
+    <div class="position-relative mb-4">
+        <a href="@Url.Action("Guest_ShoppingCart", "Guest_HomePage")"
+           class="btn btn-outline-success position-absolute"
+           style="top: 50%; right: 0; transform: translateY(-50%);">
+            <i class="fa fa-shopping-cart"></i> Cart
+            <span id="cart-count" class="badge bg-danger">0</span>
+        </a>
+    </div>
+
+    <form method="get" action="/Guest_HomePage/Guest_Search" class="row g-3">
+
+        <!-- Title -->
+        <div class="col-md-4">
+            <input type="text" name="Title" class="form-control" placeholder="Book Title" value="@Request["Title"]" />
+        </div>
+
+        <!-- Author -->
+        <div class="col-md-4">
+            <input type="text" name="Author" class="form-control" placeholder="Author" value="@Request["Author"]" />
+        </div>
+
+        <!-- Category -->
+        <div class="col-md-4">
+            <select name="Category" class="form-select">
+                <option value="">-- Category --</option>
+                @foreach (var category in Model.BookCategories)
+                {
+                    <option value="@category.CategoryName" @(Request["Category"] == category.CategoryName ? "selected" : "")>
+                        @category.CategoryName
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Price from -->
+        <div class="col-md-2">
+            <input type="number" name="PriceMin" class="form-control" placeholder="Price from" value="@Request["PriceMin"]" />
+        </div>
+
+        <!-- Price to -->
+        <div class="col-md-2">
+            <input type="number" name="PriceMax" class="form-control" placeholder="Price to" value="@Request["PriceMax"]" />
+        </div>
+
+        <!-- Publication Year -->
+        <div class="col-md-2">
+            <input type="number" name="Year" class="form-control" placeholder="Year" value="@Request["Year"]" />
+        </div>
+
+        <!-- Search Button -->
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="/Guest_HomePage/Guest_Search" class="btn btn-secondary">Clear</a>
+        </div>
+    </form>
+
+    <hr class="my-4" />
+
+    <!-- Display results -->
+    @if (Model.Results != null && Model.Results.Any())
+    {
+        <div class="row">
+            @foreach (var book in Model.Results)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100">
+                        <img src="/img/anhsach/@book.CoverImage" class="card-img-top" alt="@book.BookTitle" />
+                        <div class="card-body">
+                            <h5 class="card-title">@book.BookTitle</h5>
+                            <p class="card-text">
+                                <strong>Author:</strong> @book.AuthorName <br />
+                                <strong>Category:</strong> @(book.BookCategory.CategoryName != null ? book.BookCategory.CategoryName : "") <br />
+                                <strong>Price:</strong> @book.BookPrice VND <br />
+                                <strong>Year:</strong> @book.Year
+                            </p>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button type="button" class="btn btn-sm btn-success btn-add-to-cart" data-id="@book.ISBN">
+                                🛒 Add to Cart
+                            </button>
+
+                            <!-- Wishlist Button -->
+                            <button type="button" class="btn btn-sm btn-outline-danger btn-add-to-wishlist" data-id="@book.ISBN">
+                                ❤️ Add to Wishlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else if (Model.Results != null)
+    {
+        <p class="text-center text-danger">No matching books found.</p>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+    $(function () {
+        $(".btn-add-to-cart").click(function () {
+            var bookId = $(this).data("id");
+            var qtyInput = $(this).siblings(".qty-input"); // if you have a quantity input
+            var quantity = qtyInput.length ? parseInt(qtyInput.val()) : 1;
+
+            $.ajax({
+                url: '@Url.Action("Add", "Guest_HomePage")', // adjust the action name
+                type: 'POST',
+                data: { id: bookId, quantity: quantity },
+                success: function (res) {
+                    if (res.success) {
+                        toastr.success("📚 Added to cart!");
+                        $("#cart-count").text(res.count); // update cart badge
+                    } else {
+                        toastr.error("❌ Book not found!");
+                    }
+                },
+                error: function () {
+                    toastr.error("⚠️ An error occurred!");
+                }
+            });
+        });
+
+        // Add to wishlist
+        $(".btn-add-to-wishlist").click(function () {
+            var bookId = $(this).data("id");
+
+            $.post('@Url.Action("AddToWishlist", "Guest_HomePage")',
+                { id: bookId },
+                function (res) {
+                    if (res.success) {
+                        toastr.success("❤️ Added to wishlist!");
+                        $("#wishlist-count").text(res.count); // badge in layout
+                    } else {
+                        toastr.error("❌ Book not found!");
+                    }
+                });
+        });
+    });
+    </script>
+}

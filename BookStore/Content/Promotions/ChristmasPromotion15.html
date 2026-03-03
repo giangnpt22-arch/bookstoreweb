@@ -1,0 +1,841 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>🎄 Christmas Deluxe — F4 Book Store</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.2.3/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ffcc33;
+            --primary: #b3001b;
+            --dark: #0b0b10;
+            --muted: #cfcfcf;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            html, body
+
+        {
+            height: 100%;
+            margin: 0;
+            /* CẬP NHẬT: BACKGROUND CỦA BẠN (Tuyết/Làng mạc) */
+            background-image: url('https://sf-static.upanhlaylink.com/img/image_202510203bf14ff86a1878b9982859e53ede11d3.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center bottom;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            color: #f3f3f5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+
+        /* THÊM DECOR: TOM BÊN TRÁI & SNOWMAN BÊN PHẢI (như image_2ece66.jpg) */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            bottom: 0; /* Đặt hình ảnh ở phía dưới màn hình */
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: 0; /* Đặt dưới nội dung chính */
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+
+        /* DECOR BÊN TRÁI: TOM */
+        body::before {
+            left: 0;
+            width: 280px;
+            height: 480px;
+            /* HÌNH ẢNH TOM - CẦN THAY THẾ LINK NÀY */
+            background-image: url('YOUR_URL_FOR_TOM_IMAGE_PNG');
+        }
+
+
+        /* DECOR BÊN PHẢI: SNOWMAN/CÂY THÔNG */
+        body::after {
+            right: 0;
+            width: 240px;
+            height: 400px;
+            /* HÌNH ẢNH NGƯỜI TUYẾT VÀ CÂY THÔNG - CẦN THAY THẾ LINK NÀY */
+            background-image: url(' YOUR_URL_FOR_TOM_IMAGE_PNG ');
+        }
+
+
+        /* Ẩn DECOR bên cạnh khi màn hình nhỏ */
+        @media (max-width: 1400px) {
+            body::before {
+                width: 200px;
+                height: 350px;
+            }
+
+            body::after {
+                width: 160px;
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            body::before, body::after {
+                display: none;
+            }
+        }
+
+
+        /* END DECOR */
+
+        /* container */
+        .promo-wrap {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+            /* Cần thêm màu nền tối hơn để nội dung nổi bật trên nền tuyết */
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+        }
+
+
+        /* hero */
+        .hero {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+            overflow: hidden;
+        }
+
+        .hero-left {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-right {
+            width: 48%;
+            min-width: 340px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7), 0 0 12px rgba(255,204,51,0.12);
+        }
+
+        .tagline {
+            font-size: 1.05rem;
+            color: var(--muted);
+            margin-top: 8px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .hero-cta {
+            margin-top: 14px;
+        }
+
+
+        /* banner image */
+        .banner-frame {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            /* BANNER CHÍNH: Giữ lại ảnh Ông già Noel (Santa/Reindeer) */
+            background-image: url('https://sf-static.upanhlaylink.com/img/image_20251020c513214cb13e622bb8fc7f932db79ea8.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+
+            /* Ẩn thẻ <img> cũ đi do ta dùng background-image */
+            .banner-frame img {
+                display: none;
+            }
+
+            .banner-frame:hover img {
+                /* Bỏ hiệu ứng hover scale trên thẻ img cũ */
+                transform: none;
+            }
+
+
+        /* floating lights */
+        .lights {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .light {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px 4px rgba(255,204,51,0.12);
+            opacity: 0.9;
+            mix-blend-mode: screen;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: translateY(-6px) scale(1.2);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+        }
+
+
+        /* promo description (3-4 dòng - emphasized) */
+        .promo-desc {
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: #e9e6e6;
+            font-style: italic;
+            margin-top: 12px;
+            line-height: 1.65;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+        }
+
+
+        /* countdown */
+        .countdown {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            align-items: center;
+        }
+
+            .countdown .unit {
+                background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+                padding: 10px 12px;
+                border-radius: 8px;
+                min-width: 70px;
+                text-align: center;
+                font-weight: 700;
+                color: var(--accent);
+            }
+
+            .countdown small {
+                display: block;
+                font-weight: 400;
+                color: var(--muted);
+                font-size: .75rem;
+            }
+
+
+        /* features row */
+        .features {
+            margin-top: 20px;
+            display: flex;
+            gap: 14px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .fcard {
+            flex: 1;
+            min-width: 160px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+            .fcard i {
+                font-size: 22px;
+                color: var(--accent);
+                margin-bottom: 6px;
+                display: block;
+            }
+
+
+        /* grid sách */
+        .books-grid {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 16px;
+            align-items: start;
+        }
+
+        .book {
+            background: linear-gradient(180deg,#0f1116, #13161b);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+            .book:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 16px 36px rgba(0,0,0,0.8);
+            }
+
+            .book img {
+                width: 100%;
+                height: 260px;
+                object-fit: cover;
+                border-radius: 8px;
+                margin-bottom: 10px;
+            }
+
+            .book h5 {
+                color: var(--accent);
+                margin: 4px 0;
+                font-size: 1rem;
+            }
+
+            .book .meta {
+                color: var(--muted);
+                font-size: .9rem;
+            }
+
+        .price-row {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .price-row .price {
+                font-weight: 800;
+                color: #fff;
+            }
+
+            .price-row .old {
+                text-decoration: line-through;
+                color: #c76b6b;
+                opacity: .85;
+                font-size: .9rem;
+            }
+
+
+        /* gift section */
+        .gifts {
+            margin-top: 30px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .gift {
+            background: linear-gradient(180deg,#111217,#0c0c10);
+            padding: 12px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.7);
+        }
+
+            .gift h6 {
+                color: var(--accent);
+                font-weight: 700;
+            }
+
+
+        /* Bổ sung style cho phần mới thêm */
+        .wrap-section-title {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: 1.8rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .wrap-guide-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-around;
+        }
+
+        .wrap-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 18px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 5000px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+            .wrap-card h5 {
+                color: #fff;
+                font-size: 1.25rem;
+                border-bottom: 2px dashed var(--primary);
+                padding-bottom: 8px;
+                margin-bottom: 15px;
+                text-shadow: 0 0 5px rgba(0,0,0,0.7);
+            }
+
+            .wrap-card p {
+                margin-bottom: 8px;
+                color: #e9e6e6;
+                line-height: 1.5;
+                font-size: 0.95rem;
+            }
+
+            .wrap-card strong {
+                color: var(--accent);
+            }
+
+        /* CSS MỚI CHO ẢNH */
+        .wrap-img {
+            width: 100%; /* Đảm bảo chiều ngang ảnh luôn bằng chiều ngang của thẻ cha (.wrap-card) */
+            height: 180px; /* Đặt chiều cao cố định để 3 ô đồng đều */
+            border-radius: 8px; /* Bo tròn góc ảnh */
+            margin-bottom: 15px;
+            object-fit: cover; /* Đảm bảo ảnh hiển thị đầy đủ, cắt bớt nếu cần */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        }
+
+
+        .wrap-card a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+
+        /* footer */
+        .promo-footer {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .95rem;
+            padding: 18px 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.01);
+        }
+
+
+        /* music control button */
+        .music-control {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 9999;
+        }
+
+            .music-control button {
+                background: linear-gradient(180deg,#ffb84d,#ff7518);
+                border: none;
+                color: #111;
+                padding: 10px 14px;
+                border-radius: 30px;
+                font-weight: 700;
+                box-shadow: 0 8px 20px rgba(255,117,24,0.18);
+                cursor: pointer;
+            }
+
+        @media (max-width:900px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-right {
+                width: 100%;
+            }
+
+            .banner-frame {
+                height: 260px;
+            }
+
+            .book img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snowCanvas" style="position:fixed; inset:0; z-index:0; pointer-events:none;"></canvas>
+
+    <div class="promo-wrap container">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>🎁 Give Love — Give Knowledge — Christmas Deluxe</h1>
+                <div class="tagline">
+                    From heartwarming stories to fantasy adventure novels — F4 Book Store brings you a Christmas collection
+                    with special offers. Gifts to give, books to read, moments to remember.
+                </div>
+
+                <div class="promo-desc">
+                    Welcome the holiday season in warmth: up to <strong>40%</strong> for Holiday Picks, gift combos, and fast delivery to give love in time. Offer lasts until <strong>25/12</strong>.
+                </div>
+
+                <div class="countdown">
+                    <div class="unit">
+                        <span id="cd-days">00</span>
+                        <small>Day</small>
+                    </div>
+                    <div class="unit">
+                        <span id="cd-hours">00</span>
+                        <small>Hour</small>
+                    </div>
+                    <div class="unit">
+                        <span id="cd-mins">00</span>
+                        <small>Minute</small>
+                    </div>
+                    <div class="unit">
+                        <span id="cd-secs">00</span>
+                        <small>Second</small>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="fcard">
+                        <i class="fa fa-gift"></i>
+                        <div>Gifts & Combo</div>
+                    </div>
+                    <div class="fcard">
+                        <i class="fa fa-truck-fast"></i>
+                        <div>Fast delivery 24-48 hours</div>
+                    </div>
+                    <div class="fcard">
+                        <i class="fa fa-users"></i>
+                        <div>Suggestions based on preferences</div>
+                    </div>
+                    <div class="fcard">
+                        <i class="fa fa-tags"></i>
+                        <div>Deals up to 40%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="banner-frame">
+                    <img src="" alt="Christmas Banner Background">
+                    <div style="position:absolute; right:12px; top:12px; background:rgba(0,0,0,0.45); color:#fff; padding:8px 10px; border-radius:8px; font-weight:700;">
+                        🎄 Holiday Special
+                    </div>
+                </div>
+
+                <div style="margin-top:12px; display:flex; gap:8px;">
+                    <a class="btn btn-outline-light btn-sm" href="#" role="button"><i class="fa fa-heart"></i> Favourite</a>
+                    <a class="btn btn-warning btn-sm" href="#" role="button"><i class="fa fa-gift"></i> Buy — Combo</a>
+                    <a class="btn btn-light btn-sm" href="#" role="button"><i class="fa fa-info-circle"></i> Details</a>
+                </div>
+            </div>
+
+            <div class="lights" aria-hidden="true">
+                <div class="light" style="left:8%; top:6%; background: #ffe6b3; box-shadow:0 0 14px 6px #ffe6b3; animation-duration:3.6s"></div>
+                <div class="light" style="left:30%; top:14%; background: #ffd9b3; box-shadow:0 0 14px 6px #ffd9b3; animation-duration:4.2s"></div>
+                <div class="light" style="left:72%; top:8%; background: #ffc266; box-shadow:0 0 14px 6px #ffc266; animation-duration:3.2s"></div>
+                <div class="light" style="left:86%; top:30%; background: #ffd9b3; box-shadow:0 0 14px 6px #ffd9b3; animation-duration:5.2s"></div>
+            </div>
+        </div>
+        <div class="gifts">
+            <div class="gift">
+                <h6>🎁 Gifts for lovers</h6>
+                <p class="text-muted small">Combo fragrance + romantic novel + card.</p>
+            </div>
+            <div class="gift">
+                <h6>📚 Gifts for friends</h6>
+                <p class="text-muted small">Anthology + custom bookmarks.</p>
+            </div>
+            <div class="gift">
+                <h6>👶 Gifts for children</h6>
+                <p class="text-muted small">Picture books + educational toys.</p>
+            </div>
+            <div class="gift">
+                <h6>⭐Special Suggestions</h6>
+                <p class="text-muted small">Picture books + educational toys.</p>
+            </div>
+        </div>
+        <h2 class="wrap-section-title">🎀 3 Beautiful and Unique Ways to Wrap Christmas Gifts at Home 🎅</h2>
+        <div class="wrap-guide-container">
+            <div class="wrap-card">
+                <h5>1. Gift wrapping with fabric</h5>
+                <img src="https://sf-static.upanhlaylink.com/img/image_202510286d55cae4cbff9e5908df045c8b5218cb.jpg" alt="Gift wrapping with fabric" class="wrap-img">
+
+                <p><strong>Step 1:</strong> First, wrap the gift with white paper. Dab green paint onto the leaf stencil, then print the pattern on the front of the gift wrap and let it dry.</p>
+                <p><strong>Step 2:</strong> Cut the patterned fabric into long strips about 3cm wide.</p>
+                <p><strong>Step 3:</strong> Cut a black ribbon and stick it along the center of the patterned fabric strip.</p>
+                <p><strong>Step 4:</strong> Skillfully tie the fabric into lovely little bows.</p>
+                <p><strong>Step 5:</strong> Add a small branch and attach a decorative tag to the gift box to finish.</p>
+            </div>
+
+            <div class="wrap-card">
+                <h5>2. Gift wrapping with yarn</h5>
+                <img src="https://sf-static.upanhlaylink.com/img/image_202510283214f2f5ce1289e08ca56368c6482d64.jpg" alt="Gift wrapping with yarn" class="wrap-img">
+
+                <p><strong>Step 1:</strong> Cut white paper into small triangles, then use a paper punch to create snowflake shapes. Thread them together using a needle and string to make a decorative garland.</p>
+                <p><strong>Step 2:</strong> Wrap the gift with black paper to make the red pom pom stand out. Next, use red wax tape to create two perpendicular lines on the gift box. Tie the snowflake garland along the red lines.</p>
+                <p><strong>Step 3:</strong> Cut a circle and make a small hole in the center. Wrap yarn around the circle and through the hole. Then, use scissors to cut around the edge to form the pom pom.</p>
+                <p><strong>Step 4:</strong> Attach the pom pom to the center of the box and decorate with a small tag to complete.</p>
+            </div>
+
+            <div class="wrap-card">
+                <h5>3. Gift wrapping with ribbon</h5>
+                <img src="https://sf-static.upanhlaylink.com/img/image_202510287c988f01c10c437f963a6281bc183f9b.jpg" alt="Gift wrapping with ribbon" class="wrap-img">
+
+                <p><strong>Step 1:</strong> Wrap the gift with recycled brown paper. Then, print any design you like along the length of the gift box.</p>
+                <p><strong>Step 2:</strong> Wrap the ribbon three times along the length of the box. Cut green thread and wrap it five times across the width of the box for decoration.</p>
+                <p><strong>Step 3:</strong> Cut two red paper triangles and glue them to the tip of a pencil to make an arrowhead. Attach feathers to the other end and wrap green thread around it to form the arrow tail.</p>
+                <p><strong>Step 4:</strong> Glue the handmade arrow onto the center of the ribbon for a charmingly decorated gift box.</p>
+            </div>
+
+
+        </div>
+
+        <div class="books-grid" aria-live="polite">
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020e698f7f4b5fe40e1c8675313dc0a127e.jpg" alt="Cho Tôi Xin Một Vé Đi Tuổi Thơ">
+                <h5>Cho Tôi Xin Một Vé Đi Tuổi Thơ</h5>
+                <div class="meta">Nguyễn Nhật Ánh • Author</div>
+                <div class="price-row">
+                    <div class="price">145.000đ</div>
+                    <div class="old">220.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020d3d8c1e29d598c74834da4d7c9e64785.jpg" alt="Harry Potter và Hòn Đá Phù Thủy">
+                <h5>Harry Potter và Hòn Đá Phù Thủy</h5>
+                <div class="meta">J.K. Rowling • Anthor</div>
+                <div class="price-row">
+                    <div class="price">99.000đ</div>
+                    <div class="old">160.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020e1d895d87ada76dd64253df844455f96.jpg" alt="Dế Mèn Phiêu Lưu Ký">
+                <h5>Dế Mèn Phiêu Lưu Ký</h5>
+                <div class="meta">Tô Hoài •Author</div>
+                <div class="price-row">
+                    <div class="price">210.000đ</div>
+                    <div class="old">300.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020d5467da75666101d5cf765483841947a.jpg" alt="Hoàng Tử Bé">
+                <h5>Hoàng Tử Bé</h5>
+                <div class="meta">Antoine de Saint-Exupéry •Author </div>
+                <div class="price-row">
+                    <div class="price">129.000đ</div>
+                    <div class="old">180.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020e9c030d054bf66b07b232f845cbf1e63.jpg" alt="Alice ở Xứ Sở Diệu Kỳ">
+                <h5>Alice ở Xứ Sở Diệu Kỳ</h5>
+                <div class="meta">Lewis Carroll • Author</div>
+                <div class="price-row">
+                    <div class="price">185.000đ</div>
+                    <div class="old">250.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="promo-desc" style="margin-top:20px; text-align:center;">
+
+        </div>
+
+        <div class="promo-footer">
+            <div>© 2025 F4 Book Store — Wishing you a Merry Christmas ✨ • Offer valid until December 25</div>
+        </div>
+    </div>
+    <div class="music-control">
+        <audio id="bg-audio" loop preload="none">
+            <source src="/Content/audio/christmas_loop.mp3" type="audio/mpeg" />
+            Trình duyệt không hỗ trợ audio.
+        </audio>
+        <button id="musicBtn" aria-label="Play music"><i class="fa fa-music"></i> Play</button>
+    </div>
+
+    <script>
+        // ========= Countdown =========
+        (function () {
+            // Target: 25 Dec this year at 23:59:59
+            var now = new Date();
+            var year = now.getFullYear();
+            var target = new Date(year, 11, 25, 23, 59, 59); // months are 0-based (11 = Dec)
+            if (now > target) {
+                target = new Date(year + 1, 11, 25, 23, 59, 59);
+            }
+
+            function pad(n) { return n < 10 ? '0' + n : n; }
+
+            function tick() {
+                var diff = target - new Date();
+                if (diff <= 0) {
+                    document.getElementById('cd-days').innerText = '00';
+                    document.getElementById('cd-hours').innerText = '00';
+                    document.getElementById('cd-mins').innerText = '00';
+                    document.getElementById('cd-secs').innerText = '00';
+                    return;
+                }
+                var s = Math.floor(diff / 1000);
+                var days = Math.floor(s / (3600 * 24));
+                s -= days * 3600 * 24;
+                var hours = Math.floor(s / 3600);
+                s -= hours * 3600;
+                var mins = Math.floor(s / 60);
+                var secs = s - mins * 60;
+
+                document.getElementById('cd-days').innerText = pad(days);
+                document.getElementById('cd-hours').innerText = pad(hours);
+                document.getElementById('cd-mins').innerText = pad(mins);
+                document.getElementById('cd-secs').innerText = pad(secs);
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+
+        // ========= Snow effect (canvas) =========
+        (function () {
+            var canvas = document.getElementById('snowCanvas');
+            var ctx = canvas.getContext('2d');
+            var w = canvas.width = window.innerWidth;
+            var h = canvas.height = window.innerHeight;
+            var num = Math.floor((w * h) / 8000); // density
+            var flakes = [];
+
+            function rand(min, max) { return Math.random() * (max - min) + min; }
+
+            function init() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                flakes = [];
+                for (var i = 0; i < num; i++) {
+                    flakes.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: rand(0.8, 3.5),
+                        d: rand(0.5, 1.5),
+                        a: rand(0.3, 0.9)
+                    });
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = 'rgba(255,255,255,0.8)';
+                for (var i = 0; i < flakes.length; i++) {
+                    var f = flakes[i];
+                    ctx.beginPath();
+                    ctx.globalAlpha = f.a * 0.9;
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                update();
+            }
+
+            var angle = 0;
+            function update() {
+                angle += 0.002;
+                for (var i = 0; i < flakes.length; i++) {
+                    var f = flakes[i];
+                    f.y += Math.pow(f.d, 1.2) + 0.6;
+                    f.x += Math.sin(angle + f.d) * 0.6;
+                    if (f.y > h + 5) {
+                        f.y = -10;
+                        f.x = Math.random() * w;
+                    }
+                }
+            }
+
+            window.addEventListener('resize', function () { init(); });
+            init();
+            (function anim() { draw(); requestAnimationFrame(anim); })();
+        })();
+
+        // ========= Music control with user gesture =========
+        (function () {
+            var audio = document.getElementById('bg-audio');
+            var btn = document.getElementById('musicBtn');
+            var isPlaying = false;
+
+            function updateBtn() {
+                btn.innerHTML = isPlaying ? '<i class="fa fa-pause"></i> Pause' : '<i class="fa fa-music"></i> Play';
+            }
+
+            btn.addEventListener('click', function () {
+                // first try play
+                if (!isPlaying) {
+                    var p = audio.play();
+                    if (p !== undefined) {
+                        p.then(function () { isPlaying = true; updateBtn(); })
+                            .catch(function (err) {
+                                // browser blocked autoplay — ask user to allow
+                                console.warn('Audio play blocked or error', err);
+                                alert('Trình duyệt chặn phát tự động. Nhấn "Play" để bật âm thanh.');
+                            });
+                    } else {
+                        // older browsers
+                        isPlaying = true; updateBtn();
+                    }
+                } else {
+                    audio.pause(); isPlaying = false; updateBtn();
+                }
+            });
+
+            // update UI when audio ends/paused/playing
+            audio.addEventListener('play', function () { isPlaying = true; updateBtn(); });
+            audio.addEventListener('pause', function () { isPlaying = false; updateBtn(); });
+
+            // Try to set volume low and preload - but user has to click to unmute in many browsers
+            audio.volume = 0.28;
+        })();
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

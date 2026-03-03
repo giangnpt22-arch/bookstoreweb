@@ -1,0 +1,258 @@
+﻿@model IEnumerable<BookStore.Models.Admin_OrderProcessingViewModel>
+
+@{
+    ViewBag.Title = "Manage Receipt Orders";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<html>
+<body>
+    <!-- Hero Start -->
+    <div class="container-fluid pb-5 bg-primary hero-header text-center">
+        <i class="bi bi-box-seam display-1 mb-3 text-white"></i>
+        <h1 class="display-3 fw-bold text-white animated slideInLeft"
+            style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+            Manage Receipt Orders
+        </h1>
+        <p class="lead text-white"
+           style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+            Control and monitor your bookstore orders
+        </p>
+    </div>
+    <!-- Hero End -->
+    <!-- Body Start -->
+    <div class="container-fluid px-2 mt-4">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-danger text-white fw-bold">
+                <i class="bi bi-list-ul"></i> Order List
+            </div>
+            <div class="card-body px-1">
+                <div class="table-responsive">
+                    <div class="table-responsive">
+                        <table id="orderTable" class="table table-hover align-middle text-center mb-0">
+                            <thead class="table-dark text-white">
+                                <tr>
+                                    <th>Order Receipt ID <button class="btn-sort" data-column="0"><i class="bi bi-arrow-down-up"></i></button></th>
+                                    <th>Customer ID <button class="btn-sort" data-column="1"><i class="bi bi-arrow-down-up"></i></button></th>
+                                    <th>Order Date <button class="btn-sort" data-column="2"><i class="bi bi-arrow-down-up"></i></button></th>
+                                    <th>Price <button class="btn-sort" data-column="3"><i class="bi bi-arrow-down-up"></i></button></th>
+                                    <th>Payment Method <button class="btn-sort" data-column="4"><i class="bi bi-arrow-down-up"></i></button></th>
+                                    <th>Payment Status <button class="btn-sort" data-column="5"><i class="bi bi-arrow-down-up"></i></button></th>
+                                    <th>Order Status <button class="btn-sort" data-column="6"><i class="bi bi-arrow-down-up"></i></button></th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.OrderReceiptID</td>
+                                        <td>@item.CustomerID</td>
+                                        <td data-order="@(item.OrderDate.HasValue ? item.OrderDate.Value.ToString("yyyy-MM-dd") : "")">
+                                            @(item.OrderDate.HasValue ? item.OrderDate.Value.ToString("dd/MM/yyyy") : "")
+                                        </td>
+
+                                        <td>@String.Format("{0:0,0} VND", item.Price)</td>
+                                        <td>@item.PaymentMethod</td>
+
+                                        <td>
+                                            @using (Html.BeginForm("Admin_UpdatePaymentStatus", "Admin_HomePage", FormMethod.Post, new { @class = "d-inline" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("id", item.OrderReceiptID)
+                                                <select name="newStatus"
+                                                        class="form-select form-select-sm text-center fw-bold border-dark"
+                                                        onchange="this.form.submit()"
+                                                        style="min-width: 100px;">
+                                                    <option value="Not Paid" @(item.PaymentStatus == "Not Paid" ? "selected" : "")>Not Paid</option>
+                                                    <option value="Paid" @(item.PaymentStatus == "Paid" ? "selected" : "")>Paid</option>
+                                                </select>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            @using (Html.BeginForm("Admin_UpdateOrderStatus", "Admin_HomePage", FormMethod.Post, new { @class = "d-inline" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                @Html.Hidden("id", item.OrderReceiptID)
+                                                <select name="newStatus"
+                                                        class="form-select form-select-sm text-center fw-bold border-dark"
+                                                        onchange="this.form.submit()"
+                                                        style="min-width: 180px;">
+                                                    <option value="Pending" @(item.OrderReceiptStatus == "Pending" ? "selected" : "")>Pending</option>
+                                                    <option value="Delivering" @(item.OrderReceiptStatus == "Delivering" ? "selected" : "")>Delivering</option>
+                                                    <option value="Delivered" @(item.OrderReceiptStatus == "Delivered" ? "selected" : "")>Delivered</option>
+                                                    <option value="Canceled" @(item.OrderReceiptStatus == "Canceled" ? "selected" : "")>Canceled</option>
+                                                    <option value="Cancel (Pending)" @(item.OrderReceiptStatus == "Cancel (Pending)" ? "selected" : "")>Cancel (Pending)</option>
+                                                    <option value="Refunded" @(item.OrderReceiptStatus == "Refunded" ? "selected" : "")>Refunded</option>
+                                                    <option value="Refund (Pending)" @(item.OrderReceiptStatus == "Refund (Pending)" ? "selected" : "")>Refund (Pending)</option>
+                                                </select>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            <a href="@Url.Action("Admin_ManageReceiptOrderDetails", "Admin_HomePage", new { id = item.OrderReceiptID })"
+                                               class="btn btn-sm btn-dark mt-1">
+                                                <i class="bi bi-eye"></i> Details
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            // helper: parse number from strings like "1,234,567 VND" -> 1234567
+            function parseNumberCell(text) {
+                if (!text) return NaN;
+                // Loại bỏ mọi ký tự không phải chữ số, dấu trừ, dấu chấm hoặc dấu phẩy
+                // Sau đó thay dấu phẩy bằng rỗng (việt nam dùng comma như thousands sep)
+                let cleaned = text.replace(/[^\d\-,.]/g, '');
+                // nếu có cả ',' và '.' quyết định: nếu có ',' và không có '.' => remove commas
+                // else nếu có '.' và không có ',' => keep '.' as decimal separator
+                if (cleaned.indexOf(',') > -1 && cleaned.indexOf('.') === -1) {
+                    cleaned = cleaned.replace(/,/g, '');
+                } else if (cleaned.indexOf(',') > -1 && cleaned.indexOf('.') > -1) {
+                    // có cả . và , -> thường . là thousands and , decimal OR vice versa
+                    // assume comma thousands (VN) => remove commas
+                    cleaned = cleaned.replace(/,/g, '');
+                }
+                // cuối cùng parseFloat
+                let num = parseFloat(cleaned);
+                return isNaN(num) ? NaN : num;
+            }
+
+            // helper: parse dd/MM/yyyy or yyyy-MM-dd, return timestamp (ms) or NaN
+            function parseDateCell(text) {
+                if (!text) return NaN;
+                // if looks like ISO yyyy-mm-dd
+                let isoMatch = text.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+                if (isoMatch) {
+                    return new Date(text.trim()).getTime();
+                }
+
+                // dd/MM/yyyy or d/M/yyyy
+                let dm = text.trim().match(/^(\d{1,2})[\/\.-](\d{1,2})[\/\.-](\d{2,4})$/);
+                if (dm) {
+                    let d = parseInt(dm[1], 10);
+                    let m = parseInt(dm[2], 10) - 1;
+                    let y = parseInt(dm[3], 10);
+                    if (y < 100) y += 2000;
+                    return new Date(y, m, d).getTime();
+                }
+
+                // fallback: try Date.parse()
+                let p = Date.parse(text);
+                return isNaN(p) ? NaN : p;
+            }
+
+            document.querySelectorAll('.btn-sort').forEach(button => {
+                button.addEventListener('click', function () {
+                    const table = document.getElementById('orderTable');
+                    const tbody = table.querySelector('tbody');
+                    const column = parseInt(this.dataset.column);
+                    const rows = Array.from(tbody.querySelectorAll('tr'));
+                    const ascending = this.dataset.order !== 'asc';
+
+                    rows.sort((a, b) => {
+                        // first try data-order attribute on the cell
+                        const cellAEl = a.children[column];
+                        const cellBEl = b.children[column];
+                        const dataA = cellAEl ? cellAEl.getAttribute('data-order') : null;
+                        const dataB = cellBEl ? cellBEl.getAttribute('data-order') : null;
+
+                        // 1) If both have data-order and look like ISO or numeric, compare as date/number/string accordingly
+                        if (dataA !== null && dataB !== null) {
+                            // try date ISO
+                            let tA = parseDateCell(dataA);
+                            let tB = parseDateCell(dataB);
+                            if (!isNaN(tA) && !isNaN(tB)) {
+                                return ascending ? tA - tB : tB - tA;
+                            }
+                            // try numeric
+                            let nA = parseNumberCell(dataA);
+                            let nB = parseNumberCell(dataB);
+                            if (!isNaN(nA) && !isNaN(nB)) {
+                                return ascending ? nA - nB : nB - nA;
+                            }
+                            // fallback string compare
+                            let sA = dataA.toString().trim().toLowerCase();
+                            let sB = dataB.toString().trim().toLowerCase();
+                            if (sA < sB) return ascending ? -1 : 1;
+                            if (sA > sB) return ascending ? 1 : -1;
+                            return 0;
+                        }
+
+                        // 2) Else, try to parse visible text as date -> number -> string
+                        const cellAText = cellAEl ? cellAEl.innerText.trim() : '';
+                        const cellBText = cellBEl ? cellBEl.innerText.trim() : '';
+
+                        // date?
+                        const timeA = parseDateCell(cellAText);
+                        const timeB = parseDateCell(cellBText);
+                        if (!isNaN(timeA) && !isNaN(timeB)) {
+                            return ascending ? timeA - timeB : timeB - timeA;
+                        }
+
+                        // numeric?
+                        const numA = parseNumberCell(cellAText);
+                        const numB = parseNumberCell(cellBText);
+                        if (!isNaN(numA) && !isNaN(numB)) {
+                            return ascending ? numA - numB : numB - numA;
+                        }
+
+                        // fallback string
+                        const sA = cellAText.toLowerCase();
+                        const sB = cellBText.toLowerCase();
+                        if (sA < sB) return ascending ? -1 : 1;
+                        if (sA > sB) return ascending ? 1 : -1;
+                        return 0;
+                    });
+
+                    tbody.innerHTML = '';
+                    rows.forEach(r => tbody.appendChild(r));
+
+                    // reset other buttons state and update icon on this button
+                    document.querySelectorAll('.btn-sort').forEach(btn => {
+                        btn.dataset.order = '';
+                        btn.innerHTML = '<i class="bi bi-arrow-down-up"></i>';
+                    });
+                    this.dataset.order = ascending ? 'asc' : 'desc';
+                    this.innerHTML = ascending ? '<i class="bi bi-arrow-down"></i>' : '<i class="bi bi-arrow-up"></i>';
+                });
+            });
+        </script>
+    }
+
+
+    @section Styles{
+        <style>
+            .btn-sort {
+                border: none;
+                background: transparent;
+                color: white;
+                margin-left: 4px;
+                cursor: pointer;
+                transition: transform 0.2s;
+            }
+
+                .btn-sort:hover {
+                    color: #ffc107;
+                    transform: scale(1.2);
+                }
+        </style>
+    }
+    <!-- Body End -->
+    <!-- Back to Top -->
+    <a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top" style="display: none;">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+</body>
+</html>

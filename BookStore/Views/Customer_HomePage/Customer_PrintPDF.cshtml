@@ -1,0 +1,237 @@
+﻿@using System.Linq
+@using BookStore.Models
+@model List<OrderReceiptDetail>
+
+@{
+    Layout = null; // No layout for PDF export
+    var firstDetail = Model.First();
+    decimal totalAmount = Model.Sum(d => (decimal)((d.Price ?? 0) * (d.Quantity ?? 0)));
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Invoice #@firstDetail.OrderReceiptID</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 11pt;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .invoice-container {
+            width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+        }
+
+        h1 {
+            color: #007bff;
+            text-align: center;
+            font-size: 22pt;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .invoice-header p {
+                font-size: 11pt;
+                color: #555;
+            }
+
+        .section {
+            margin-top: 25px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 13pt;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        td {
+            vertical-align: middle;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .summary {
+            margin-top: 25px;
+        }
+
+            .summary td {
+                border: none;
+                font-size: 12pt;
+            }
+
+            .summary .label {
+                text-align: right;
+                font-weight: bold;
+            }
+
+            .summary .value {
+                text-align: right;
+                color: #dc3545;
+                font-weight: bold;
+            }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 10pt;
+            color: #555;
+            border-top: 1px dashed #ccc;
+            padding-top: 10px;
+        }
+
+        .info-table td {
+            border: none;
+            padding: 5px 0;
+        }
+
+        .info-left {
+            width: 50%;
+            padding-right: 20px;
+        }
+
+        .info-right {
+            width: 50%;
+            padding-left: 20px;
+            text-align: right;
+        }
+
+        .highlight {
+            color: #007bff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <h1>SALES INVOICE</h1>
+
+        <div class="invoice-header">
+            <p>
+                <strong>Order ID:</strong> <span class="highlight">@firstDetail.OrderReceiptID</span> |
+                <strong>Date:</strong> @(firstDetail.OrderDate?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Information</div>
+            <table class="info-table">
+                <tr>
+                    <td class="info-left">
+                        <strong>Seller Information:</strong><br />
+                        F4 BookStore<br />
+                        132 To Hieu Street, Ho Chi Minh City<br />
+                        Phone: (012) 345-6789
+                    </td>
+                    <td class="info-right">
+                        <strong>Customer Information:</strong><br />
+                        @firstDetail.CustomerName<br />
+                        Phone: @firstDetail.CustomerPhoneNumber<br />
+                        Address: @firstDetail.CustomerAddress
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Product Details</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">#</th>
+                        <th style="width: 40%;">Book Title</th>
+                        <th style="width: 15%;">ISBN</th>
+                        <th style="width: 10%;">Qty</th>
+                        <th style="width: 12%;">Price</th>
+                        <th style="width: 13%;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int index = 1;
+                        foreach (var item in Model)
+                        {
+                            decimal subTotal = (decimal)((item.Price ?? 0) * (item.Quantity ?? 0));
+                            <tr>
+                                <td class="text-center">@index</td>
+                                <td>@item.BookTitle</td>
+                                <td class="text-center">@item.ISBN</td>
+                                <td class="text-center">@item.Quantity</td>
+                                <td class="text-right">@((item.Price ?? 0).ToString("N0")) ₫</td>
+                                <td class="text-right">@subTotal.ToString("N0") ₫</td>
+                            </tr>
+;
+                            index++;
+                        }
+                    }
+                </tbody>
+            </table>
+
+            <table class="summary">
+                <tr>
+                    <td class="label" style="width:80%;">Total (Including Tax):</td>
+                    <td class="value">@totalAmount.ToString("N0") ₫</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Payment Information</div>
+            <p><strong>Payment Method:</strong> @firstDetail.PaymentMethod</p>
+            <p><strong>Payment Status:</strong> @firstDetail.PaymentStatus</p>
+        </div>
+
+        <div class="footer">
+            <p>Thank you for shopping with <strong>F4 BookStore</strong>!</p>
+            <p>Please keep this invoice for future reference.</p>
+            <hr style="margin: 10px 0;" />
+            <p style="font-size: 0.9rem; color: gray;">
+                Printed on: @DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")
+            </p>
+        </div>
+    </div>
+</body>
+</html>

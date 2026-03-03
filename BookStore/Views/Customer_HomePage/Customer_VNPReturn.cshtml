@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = ViewBag.ResultTitle ?? "VNPAY Payment Result";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid py-5 bg-primary hero-header text-center text-white mb-5">
+    <h1 class="display-5 fw-bold">💳 Payment Result</h1>
+    <p class="lead">Thank you for shopping with F4 Book Store</p>
+</div>
+<!-- Hero End -->
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4 shadow-sm @(ViewBag.Success == true ? "border-success" : "border-danger")">
+                <div class="card-body text-center">
+                    @if (ViewBag.Success == true)
+                    {
+                        <h2 class="card-title text-success">✅ @ViewBag.ResultTitle</h2>
+                        <p class="card-text lead">@ViewBag.Message</p>
+                        <p class="text-muted">Order ID: <strong>@ViewBag.OrderId</strong></p>
+                        <p class="text-muted">VNPAY Transaction ID: <strong>@ViewBag.VnpayTransactionId</strong></p>
+                        <a href="@Url.Action("Customer_OrderHistory", "Customer_HomePage")"
+                           class="btn btn-success mt-3">View Order History</a>
+                    }
+                    else
+                    {
+                        <h2 class="card-title text-danger">❌ @ViewBag.ResultTitle</h2>
+                        <p class="card-text lead">@ViewBag.Message</p>
+                        if (!string.IsNullOrEmpty(ViewBag.OrderId))
+                        {
+                            <p class="text-muted">Order ID: <strong>@ViewBag.OrderId</strong></p>
+                        }
+                        <a href="@Url.Action("Customer_Checkout", "Customer_HomePage")"
+                           class="btn btn-danger mt-3">Try Payment Again</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

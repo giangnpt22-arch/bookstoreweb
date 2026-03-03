@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>🎆 New Year Deluxe — F4 Book Store</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.2.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Tông màu Tết: Đỏ, Vàng Kim */
+            --accent: #FFD700; /* Vàng kim */
+            --primary: #DA291C; /* Đỏ rực rỡ của Tết */
+            --dark: #1A0C0C; /* Nền tối hơn cho không khí lễ hội */
+            --muted: #E0E0E0; /* Màu chữ phụ */
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            /* CẬP NHẬT: BACKGROUND CỦA BẠN (Pháo hoa, không khí lễ hội) */
+            background-image: url('https://sf-static.upanhlaylink.com/img/image_202510219c2921f05668ee6e904358280a5c5644.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center bottom;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            color: #f3f3f5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+            /* THÊM DECOR: LỒNG ĐÈN TRÁI & HOA MAI/ĐÀO PHẢI */
+            body::before, body::after {
+                content: '';
+                position: fixed;
+                bottom: 0;
+                background-size: contain;
+                background-repeat: no-repeat;
+                z-index: 0;
+                pointer-events: none;
+                transition: all 0.3s;
+            }
+
+            /* DECOR BÊN TRÁI: LỒNG ĐÈN */
+            body::before {
+                left: 0;
+                width: 280px;
+                height: 480px;
+                /* HÌNH ẢNH LỒNG ĐÈN (Placeholder) */
+                background-image: url('https://via.placeholder.com/280x480/DA291C/FFD700?text=LONG+DEN+LEFT');
+            }
+
+            /* DECOR BÊN PHẢI: HOA MAI/ĐÀO */
+            body::after {
+                right: 0;
+                width: 240px;
+                height: 400px;
+                /* HÌNH ẢNH HOA MAI/ĐÀO (Placeholder) */
+                background-image: url('https://via.placeholder.com/240x400/DA291C/FFD700?text=HOA+MAI+RIGHT');
+            }
+
+        @media (max-width: 1200px) {
+            body::before, body::after {
+                display: none;
+            }
+        }
+        /* END DECOR */
+
+        /* NEW/CHỈNH SỬA: Căn giữa hình ảnh trong thẻ truyền thống */
+        .tradition-card img { /* Đã thay đổi từ .tradition-card .cover sang .tradition-card img */
+            display: block; /* Chuyển thành block để có thể dùng margin auto */
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin: 10px auto; /* Căn giữa và thêm khoảng cách trên dưới */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4); /* Thêm chút bóng đổ cho ảnh nổi bật */
+        }
+
+        /* CHỈNH SỬA: Tăng kích thước chữ cho các đoạn mô tả */
+        .tradition-card p {
+            color: #ddd;
+            font-size: 1rem; /* Tăng từ 0.9rem lên 1rem */
+            line-height: 1.5; /* Điều chỉnh line-height cho dễ đọc hơn */
+            margin-bottom: 0;
+        }
+        /* container */
+        .promo-wrap {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 16px;
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.03);
+            overflow: hidden;
+        }
+
+        .hero-left {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-right {
+            width: 48%;
+            min-width: 340px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7), 0 0 12px rgba(255,215,0,0.2);
+        }
+
+        .tagline {
+            font-size: 1.05rem;
+            color: var(--muted);
+            margin-top: 8px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        /* banner image */
+        .banner-frame {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            /* BANNER CHÍNH: Ảnh Pháo hoa/Chúc mừng năm mới */
+            background-image: url('https://sf-static.upanhlaylink.com/img/image_20251021c0d4c8d2cd730c8b1eb43bd876b171b7.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+            .banner-frame img {
+                display: none;
+            }
+
+        /* floating lights (Pháo hoa lấp lánh - Giữ lại) */
+        .lights {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .light {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px 4px rgba(255,215,0,0.12); /* Ánh vàng pháo hoa */
+            opacity: 0.9;
+            mix-blend-mode: screen;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: translateY(-6px) scale(1.2);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+        }
+
+        /* promo description (3-4 dòng - emphasized) */
+        .promo-desc {
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: #e9e6e6;
+            font-style: italic;
+            margin-top: 12px;
+            line-height: 1.65;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+        }
+
+        /* countdown */
+        .countdown {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            align-items: center;
+        }
+
+            .countdown .unit {
+                background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.15));
+                padding: 10px 12px;
+                border-radius: 8px;
+                min-width: 70px;
+                text-align: center;
+                font-weight: 700;
+                color: var(--accent);
+                border: 1px solid rgba(255,215,0,0.2);
+            }
+
+            .countdown small {
+                display: block;
+                font-weight: 400;
+                color: var(--muted);
+                font-size: .75rem;
+            }
+
+        /* features row */
+        .features {
+            margin-top: 20px;
+            display: flex;
+            gap: 14px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .fcard {
+            flex: 1;
+            min-width: 160px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+
+            .fcard i {
+                font-size: 22px;
+                color: var(--accent);
+                margin-bottom: 6px;
+                display: block;
+            }
+
+        /* tradition section - NEW CSS */
+        .tradition-section {
+            background: rgba(255, 255, 255, 0.05); /* Nền nhẹ nhàng hơn */
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px; /* Thêm khoảng cách với phần trên */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 1px solid var(--primary); /* Viền đỏ Tết */
+        }
+
+        .tradition-card {
+            background: rgba(26, 12, 12, 0.7); /* Nền đỏ đậm mờ */
+            border-radius: 8px;
+            padding: 12px;
+            height: 100%; /* Đảm bảo chiều cao đồng đều */
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+
+            .tradition-card:hover {
+                background: var(--dark);
+                box-shadow: 0 0 15px rgba(255,215,0,0.2); /* Hiệu ứng tỏa sáng nhẹ */
+            }
+
+            .tradition-card h6 {
+                color: var(--accent); /* Tiêu đề vàng kim */
+                font-weight: 700;
+                font-size: 1.05rem;
+                margin-bottom: 8px;
+            }
+
+            .tradition-card p {
+                color: #ddd;
+                font-size: 0.9rem;
+                line-height: 1.4;
+                margin-bottom: 0;
+            }
+
+        /* grid sách */
+        .books-grid {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 16px;
+            align-items: start;
+        }
+
+        .book {
+            background: linear-gradient(180deg, var(--dark), #2c1212); /* Nền đỏ đen */
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+            .book:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 16px 36px rgba(0,0,0,0.9);
+            }
+
+            .book img {
+                width: 100%;
+                height: 260px;
+                object-fit: cover;
+                border-radius: 8px;
+                margin-bottom: 10px;
+                border: 2px solid var(--accent); /* Viền vàng cho bìa sách */
+            }
+
+            .book h5 {
+                color: var(--accent);
+                margin: 4px 0;
+                font-size: 1rem;
+            }
+
+        /* gift section */
+        .gifts {
+            margin-top: 30px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .gift {
+            background: linear-gradient(180deg, #220F0F, #120A0A); /* Nền đỏ đen */
+            padding: 12px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.7);
+            border: 1px solid var(--primary); /* Viền đỏ */
+        }
+
+            .gift h6 {
+                color: var(--accent);
+                font-weight: 700;
+            }
+
+        /* footer */
+        .promo-footer {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .95rem;
+            padding: 18px 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.01);
+            border-top: 2px solid var(--primary); /* Đường viền đỏ Tết */
+        }
+
+        /* music control button */
+        .music-control {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 9999;
+        }
+
+            .music-control button {
+                background: linear-gradient(180deg, var(--accent), #e6b800); /* Nút vàng rực */
+                border: none;
+                color: #111;
+                padding: 10px 14px;
+                border-radius: 30px;
+                font-weight: 700;
+                box-shadow: 0 8px 20px rgba(255,215,0,0.18);
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+        @media (max-width:900px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-right {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworksCanvas" style="position:fixed; inset:0; z-index:0; pointer-events:none;"></canvas>
+
+    <div class="promo-wrap container">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>🎆Happy New Year - May the New Year bring good fortune 🎆</h1>
+                <div class="tagline">
+                    Welcome a prosperous new year with F4 Book Store! Thousands of hot books, lucky money offers and exclusive gifts are waiting for you.
+                </div>
+
+                <div class="promo-desc">
+                    Happy New Year of the Cat: Discount up to <strong>50%</strong>for all Tet books, lucky money vouchers and free shipping nationwide. Offer lasts until the end of <strong>15/01</strong>.
+                </div>
+
+                <div class="countdown">
+                    <div class="unit">
+                        <span id="cd-days">00</span>
+                        <small>Day</small>
+                    </div>
+                    <div class="unit">
+                        <span id="cd-hours">00</span>
+                        <small>Hour</small>
+                    </div>
+                    <div class="unit">
+                        <span id="cd-mins">00</span>
+                        <small>Minute</small>
+                    </div>
+                    <div class="unit">
+                        <span id="cd-secs">00</span>
+                        <small>Second</small>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="fcard">
+                        <i class="fa fa-money-bill-alt"></i>
+                        <div>Lucky Red Envelope</div>
+                    </div>
+                    <div class="fcard">
+                        <i class="fa fa-truck-fast"></i>
+                        <div>Fast Delivery Before Tet</div>
+                    </div>
+                    <div class="fcard">
+                        <i class="fa fa-gifts"></i>
+                        <div>Exclusive Gifts</div>
+                    </div>
+                    <div class="fcard">
+                        <i class="fa fa-fire"></i>
+                        <div>Shocking Deals 50%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="banner-frame">
+                    <img src="" alt="New Year Banner Background">
+                    <div style="position:absolute; right:12px; top:12px; background:rgba(0,0,0,0.45); color:#fff; padding:8px 10px; border-radius:8px; font-weight:700;">
+                        🧧New Year Promotion
+                    </div>
+                </div>
+
+                <div style="margin-top:12px; display:flex; gap:8px;">
+                    <a class="btn btn-outline-light btn-sm" href="#" role="button"><i class="fa fa-heart"></i> Favourite</a>
+                    <a class="btn btn-warning btn-sm" href="#" role="button"><i class="fa fa-gift"></i> Hunt for Deer Now</a>
+                    <a class="btn btn-light btn-sm" href="#" role="button"><i class="fa fa-info-circle"></i> Details</a>
+                </div>
+            </div>
+
+            <div class="lights" aria-hidden="true">
+                <div class="light" style="left:8%; top:6%; background: #ffcc00; box-shadow:0 0 14px 6px #ffcc00; animation-duration:3.6s"></div>
+                <div class="light" style="left:30%; top:14%; background: #ffdb58; box-shadow:0 0 14px 6px #ffdb58; animation-duration:4.2s"></div>
+                <div class="light" style="left:72%; top:8%; background: #ff8c00; box-shadow:0 0 14px 6px #ff8c00; animation-duration:3.2s"></div>
+                <div class="light" style="left:86%; top:30%; background: #ffcc00; box-shadow:0 0 14px 6px #ffcc00; animation-duration:5.2s"></div>
+            </div>
+        </div>
+
+        <div class="tradition-section mt-4 pt-3">
+            <h3 class="text-center mb-4 text-warning" style="text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);">
+                <i class="fa fa-scroll me-2"></i> A Complete Vietnamese Tet: Preserving Traditional Beauty
+            </h3>
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="tradition-card">
+                        <h6><i class="fa fa-fish me-2"></i> 1. Kitchen Gods Ceremony (23rd Day of the Lunar December)</h6>
+                        <img class="cover" src="https://sf-static.upanhlaylink.com/img/image_20251028dd762dcb59a0f27a473ff2060bdeed71.jpg" alt="Kitchen Gods Ceremony">
+                        <p>On the 23rd day of the last lunar month, Vietnamese families clean their kitchens, prepare offerings such as goldfish, paper money, and clothes to send the Kitchen Gods back to Heaven to report on the family's affairs over the past year to the Jade Emperor. After the offering, the goldfish are released into rivers or lakes as a symbol of good fortune and kindness.</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="tradition-card">
+                        <h6><i class="fa fa-cube me-2"></i> 2. Making Bánh Chưng/Bánh Tét (Square and Cylindrical Sticky Rice Cakes)</h6>
+                        <img class="cover" src="https://sf-static.upanhlaylink.com/img/image_20251028ff245a797b65f559e2a7487221bcf2c5.jpg" alt="Making Bánh Chưng/Bánh Tét">
+                        <p>“The New Year pole, firecrackers, and green bánh chưng” — Tet wouldn’t be complete without these traditional rice cakes. Depending on each family, the cake-making can start from the 23rd or closer to New Year’s Eve (27th–29th). Families prepare extra cakes to gift relatives and friends. The North usually makes square bánh chưng, while the South makes cylindrical bánh tét. The activity brings warmth and meaning to the holiday season.</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="tradition-card">
+                        <h6><i class="fa fa-leaf me-2"></i> 3. Decorating with Peach Blossoms, Apricot Blossoms, and Kumquat Trees</h6>
+                        <img class="cover" src="https://sf-static.upanhlaylink.com/img/image_202510289b1d56178c8bde3b61bc1ea6096a239d.jpg" alt="Decorating with flowers">
+                        <p>Peach blossoms are iconic in the North, while apricot blossoms are popular in the South — both symbolize Tet and only bloom during this season. Families also decorate with kumquat trees, representing luck, happiness, and prosperity, as well as chrysanthemums and marigolds to bring freshness and fortune into the home.</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="tradition-card">
+                        <h6><i class="fa fa-hand-holding-heart me-2"></i> 4. The Five-Fruit Tray</h6>
+                        <img class="cover" src="https://sf-static.upanhlaylink.com/img/image_20251028f7c738358a2e055420519b1c3d5946fe.jpg" alt="Five-Fruit Tray">
+                        <p>The five-fruit tray is an indispensable part of Tet, consisting of five different fruits that vary across regions. Regardless of the types, the tray symbolizes respect for Heaven and ancestors and expresses wishes for a prosperous, lucky, and abundant new year.</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="tradition-card">
+                        <h6><i class="fa fa-broom me-2"></i> 5 & 6. Cleaning the House & Visiting Ancestral Graves</h6>
+                        <img class="cover" src="https://sf-static.upanhlaylink.com/img/image_20251028b1896d0b18c277cc91cb51c1adb36fb5.jpg" alt="Cleaning and visiting ancestors">
+                        <p>As Tet approaches, Vietnamese families clean their houses to sweep away the bad luck of the old year and welcome new fortune, happiness, and prosperity. Many also visit ancestral graves to pay respects and invite ancestors to celebrate the New Year together.</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="tradition-card">
+                        <h6><i class="fa fa-utensils me-2"></i> 7. Year-End Family Meal (Afternoon of Lunar New Year’s Eve)</h6>
+                        <img class="cover" src="https://sf-static.upanhlaylink.com/img/image_2025102836f4fa36fdfbd16dbea355cdc00d96f9.jpg" alt="Year-end meal">
+                        <p>The year-end meal, held on the afternoon of Lunar New Year’s Eve, is a time for families to prepare offerings to ancestors and gather together around a warm meal. They share stories, laughter, and gratitude as they bid farewell to the old year and welcome the new one with hope and joy.</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="tradition-card">
+                        <h6><i class="fa fa-clock me-2"></i> 8. New Year’s Eve Ceremony (Giao Thừa)</h6>
+                        <img class="cover" src="https://sf-static.upanhlaylink.com/img/image_2025102839f5ebd611ba35b8bfd083186282b6f3.jpg" alt="New Year's Eve Ceremony">
+                        <p>New Year’s Eve marks the sacred moment of transition between the old and new year. Families prepare offerings of fruits or sticky rice with chicken, usually outside the house. The ceremony takes place at the final moments of the year and symbolizes the casting away of misfortune and the welcoming of blessings for the coming year.</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="tradition-card">
+                        <h6><i class="fa fa-tree me-2"></i> 9 & 10. Picking Buds for Luck & First Visitor of the Year</h6>
+                        <img class="cover" src="https://sf-static.upanhlaylink.com/img/image_202510286e4f1303a3039fd46c2af7688cda399c.jpg" alt="Picking buds and first visitor">
+                        <p>“Picking buds for luck” is a cherished custom during Tet, done at midnight or early on the first morning of the new year to bring fortune and prosperity. Another vital tradition is the “first visitor” to the home, as the first person to enter after midnight is believed to determine the family’s luck for the year. Families often choose someone with a compatible zodiac and positive energy to bring happiness and success.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="books-grid" aria-live="polite">
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020e698f7f4b5fe40e1c8675313dc0a127e.jpg" alt="Cho Tôi Xin Một Vé Đi Tuổi Thơ">
+                <h5>Cho Tôi Xin Một Vé Đi Tuổi Thơ</h5>
+                <div class="meta">Nguyễn Nhật Ánh • Author</div>
+                <div class="price-row">
+                    <div class="price">145.000đ</div>
+                    <div class="old">220.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020d3d8c1e29d598c74834da4d7c9e64785.jpg" alt="Harry Potter và Hòn Đá Phù Thủy">
+                <h5>Harry Potter và Hòn Đá Phù Thủy</h5>
+                <div class="meta">J.K. Rowling • Anthor</div>
+                <div class="price-row">
+                    <div class="price">99.000đ</div>
+                    <div class="old">160.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020e1d895d87ada76dd64253df844455f96.jpg" alt="Dế Mèn Phiêu Lưu Ký">
+                <h5>Dế Mèn Phiêu Lưu Ký</h5>
+                <div class="meta">Tô Hoài •Author</div>
+                <div class="price-row">
+                    <div class="price">210.000đ</div>
+                    <div class="old">300.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">>Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020d5467da75666101d5cf765483841947a.jpg" alt="Hoàng Tử Bé">
+                <h5>Hoàng Tử Bé</h5>
+                <div class="meta">Antoine de Saint-Exupéry •Author </div>
+                <div class="price-row">
+                    <div class="price">129.000đ</div>
+                    <div class="old">180.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">>Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy</a>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://sf-static.upanhlaylink.com/img/image_20251020e9c030d054bf66b07b232f845cbf1e63.jpg" alt="Alice ở Xứ Sở Diệu Kỳ">
+                <h5>Alice ở Xứ Sở Diệu Kỳ</h5>
+                <div class="meta">Lewis Carroll • Author</div>
+                <div class="price-row">
+                    <div class="price">185.000đ</div>
+                    <div class="old">250.000đ</div>
+                </div>
+                <div style="margin-top:10px;">
+                    <a class="btn btn-sm btn-outline-warning" href="#">Details</a>
+                    <a class="btn btn-sm btn-warning" href="#">Buy
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="gifts">
+            <div class="gift">
+                <h6>🧧 Lucky Money Voucher 50K</h6>
+                <p class="text-muted small">For orders from 300K VND.</p>
+            </div>
+            <div class="gift">
+                <h6>🎁 Free 2024 Notebook</h6>
+                <p class="text-muted small">Included for orders over 500K VND.</p>
+            </div>
+            <div class="gift">
+                <h6>🚚 Free Shipping</h6>
+                <p class="text-muted small">Nationwide, valid for all orders.</p>
+            </div>
+            <div class="gift">
+                <h6>✨ Premium Tet Gift Wrapping</h6>
+                <p class="text-muted small">Customized gift wrapping on request.</p>
+            </div>
+        </div>
+
+        <div class="promo-footer">
+            <div>© 2024 F4 Book Store — Happy Lunar New Year! 🎉 • Offers valid until Jan 15</div>
+        </div>
+
+    </div>
+
+    <div class="music-control">
+        <audio id="bg-audio" loop preload="none">
+            <source src="/Content/audio/new_year_loop.mp3" type="audio/mpeg" />
+            Trình duyệt không hỗ trợ audio.
+        </audio>
+        <button id="musicBtn" aria-label="Play music"><i class="fa fa-music"></i> Bật Nhạc</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ========= Countdown (Giữ nguyên) =========
+        (function () {
+            // Target: 15 Jan next year at 23:59:59
+            var now = new Date();
+            var year = now.getFullYear();
+            // Lấy target là 15/01 của năm tiếp theo
+            var target = new Date(year + 1, 0, 15, 23, 59, 59); // months are 0-based (0 = Jan)
+
+            // Nếu hiện tại là tháng 1, và target là 15/01 của năm hiện tại, kiểm tra xem đã qua chưa.
+            // Nếu đã qua, chuyển sang năm sau.
+            if (now.getMonth() > 0 || (now.getMonth() === 0 && now.getDate() > 15)) {
+                target = new Date(year + 1, 0, 15, 23, 59, 59);
+            }
+
+            function pad(n) { return n < 10 ? '0' + n : n; }
+
+            function tick() {
+                var diff = target - new Date();
+                if (diff <= 0) {
+                    document.getElementById('cd-days').innerText = '00';
+                    document.getElementById('cd-hours').innerText = '00';
+                    document.getElementById('cd-mins').innerText = '00';
+                    document.getElementById('cd-secs').innerText = '00';
+                    return;
+                }
+                var s = Math.floor(diff / 1000);
+                var days = Math.floor(s / (3600 * 24));
+                s -= days * 3600 * 24;
+                var hours = Math.floor(s / 3600);
+                s -= hours * 3600;
+                var mins = Math.floor(s / 60);
+                var secs = s - mins * 60;
+
+                document.getElementById('cd-days').innerText = pad(days);
+                document.getElementById('cd-hours').innerText = pad(hours);
+                document.getElementById('cd-mins').innerText = pad(mins);
+                document.getElementById('cd-secs').innerText = pad(secs);
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+
+        // ==========================================================
+        // ========= HIỆU ỨNG LÌ XÌ RƠI (CANVAS) - ĐÃ TỐI ƯU HIỆU NĂNG =========
+        // ==========================================================
+        (function () {
+            var canvas = document.getElementById('fireworksCanvas');
+            var ctx = canvas.getContext('2d');
+            var w = canvas.width = window.innerWidth;
+            var h = canvas.height = window.innerHeight;
+
+            // CẬP NHẬT: Giảm mật độ hạt xuống còn khoảng 1/2 so với trước
+            var numParticles = Math.floor((w * h) / 30000);
+
+            var particles = [];
+
+            var imgText = '🧧'; // Bao Lì Xì
+
+            function rand(min, max) { return Math.random() * (max - min) + min; }
+
+            function initParticles() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                // Tính lại số hạt khi resize
+                numParticles = Math.floor((w * h) / 30000);
+                particles = [];
+                for (var i = 0; i < numParticles; i++) {
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        // CẬP NHẬT: Giữ kích thước nhỏ gọn hơn
+                        s: rand(16, 24),
+                        // CẬP NHẬT: Tốc độ rơi chậm lại và ít biến thiên
+                        d: rand(0.8, 1.8),
+                        a: rand(0.7, 1.0),
+                        // CẬP NHẬT: Tốc độ xoay RẤT NHẸ
+                        spin: rand(-0.02, 0.02),
+                        angle: Math.random() * 2 * Math.PI,
+                        text: imgText
+                    });
+                }
+            }
+
+            function drawParticles() {
+                // Sử dụng globalAlpha để giảm độ mờ mỗi frame, tạo hiệu ứng trail nhẹ (optional)
+                ctx.clearRect(0, 0, w, h);
+
+                for (var i = 0; i < particles.length; i++) {
+                    var p = particles[i];
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+
+                    ctx.globalAlpha = p.a * 0.9;
+                    ctx.font = `${p.s}px Arial, sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(p.text, 0, 0);
+
+                    ctx.restore();
+                }
+                updateParticles();
+            }
+
+            // CẬP NHẬT: Giảm độ lệch gió nhẹ nhàng hơn
+            var wind = 0.003;
+            function updateParticles() {
+                for (var i = 0; i < particles.length; i++) {
+                    var p = particles[i];
+                    // CẬP NHẬT: Giảm độ dốc tính tốc độ rơi
+                    p.y += Math.pow(p.d, 1.1) + 0.3;
+                    p.x += Math.sin(p.y * wind) * 1; // Giảm biên độ lắc lư ngang
+                    p.angle += p.spin;
+
+                    if (p.y > h + 10) {
+                        p.y = -p.s;
+                        p.x = Math.random() * w;
+                    }
+                }
+            }
+
+            window.addEventListener('resize', function () { initParticles(); });
+            initParticles();
+            (function anim() {
+                // Vẫn dùng requestAnimationFrame để đảm bảo hiệu suất tốt nhất
+                drawParticles();
+                requestAnimationFrame(anim);
+            })();
+        })();
+
+        // ========= Music control with user gesture (Giữ nguyên) =========
+        (function () {
+            var audio = document.getElementById('bg-audio');
+            var btn = document.getElementById('musicBtn');
+            var isPlaying = false;
+
+            function updateBtn() {
+                btn.innerHTML = isPlaying ? '<i class="fa fa-pause"></i> Tắt Nhạc' : '<i class="fa fa-music"></i> Bật Nhạc';
+            }
+
+            btn.addEventListener('click', function () {
+                if (!isPlaying) {
+                    var p = audio.play();
+                    if (p !== undefined) {
+                        p.then(function () { isPlaying = true; updateBtn(); })
+                            .catch(function (err) {
+                                console.warn('Audio play blocked or error', err);
+                                alert('Trình duyệt chặn phát tự động. Nhấn "Bật Nhạc" để nghe giai điệu năm mới.');
+                            });
+                    } else {
+                        isPlaying = true; updateBtn();
+                    }
+                } else {
+                    audio.pause(); isPlaying = false; updateBtn();
+                }
+            });
+
+            audio.addEventListener('play', function () { isPlaying = true; updateBtn(); });
+            audio.addEventListener('pause', function () { isPlaying = false; updateBtn(); });
+
+            audio.volume = 0.35;
+        })();
+    </script>
+</body>
+</html>

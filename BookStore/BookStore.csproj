@@ -1,0 +1,821 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{523FB173-9957-4BEF-9AF0-38976D832BD6}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BookStore</RootNamespace>
+    <AssemblyName>BookStore</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44357</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.4\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.2\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.2\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.2\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.4.2.2\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.2.2\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.1.7.3\lib\net461\Rotativa.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa.Core, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.Core.2.0.0\lib\net45\Rotativa.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Rotativa.MVC, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.MVC.2.0.3\lib\net45\Rotativa.MVC.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.cs" />
+    <Compile Include="Controllers\Admin_HomePageController.cs" />
+    <Compile Include="Controllers\Customer_HomePageController.cs" />
+    <Compile Include="Controllers\Guest_HomePageController.cs" />
+    <Compile Include="Controllers\PdfController.cs" />
+    <Compile Include="Controllers\VnPayController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Admin.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AdminAccount.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Admin_CustomerViewModels.cs" />
+    <Compile Include="Models\Admin_AllDashboardViewModel.cs" />
+    <Compile Include="Models\AdminReportViewModel.cs" />
+    <Compile Include="Models\BankInfoInputModel.cs" />
+    <Compile Include="Models\Banner.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Book.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookCategory.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookImage.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookRating.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookStoreEntities.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookStoreEntities.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookStoreEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookStoreEntities.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookStoreEntities.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CartCookieItem.cs" />
+    <Compile Include="Models\CartItem.cs" />
+    <Compile Include="Models\Customer.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerAccount.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Admin_DashboardViewModel.cs" />
+    <Compile Include="Models\Admin_OrderProcessingViewModel.cs" />
+    <Compile Include="Models\Customer_BookSearchViewModel.cs" />
+    <Compile Include="Models\HomeViewModel.cs" />
+    <Compile Include="Models\BookSearchViewModel.cs" />
+    <Compile Include="Models\Guest_RegisterViewModel.cs" />
+    <Compile Include="Models\OrderDetailsViewModel.cs" />
+    <Compile Include="Models\OrderReceipt.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\OrderReceiptDetail.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Admin_OrderReceiptDetails.cs" />
+    <Compile Include="Models\OrderReceiptDetails.cs" />
+    <Compile Include="Models\PromotionalContent.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RecentViewItem.cs" />
+    <Compile Include="Models\RefundOrderViewModel.cs" />
+    <Compile Include="Models\ResetPasswordViewModel.cs" />
+    <Compile Include="Models\sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sp_helpdiagrams_Result.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>BookStoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ViewAdminProfile.cs" />
+    <Compile Include="Models\ViewCustomerProfile.cs" />
+    <Compile Include="Models\WishlistItem.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="vnpay_cs\VnPayLibrary.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\Banner-content\Sach_buoc_vao_bong_toi1.html" />
+    <Content Include="Content\Banner-content\Sach_du_hoc_Stanford.html" />
+    <Content Include="Content\Banner-content\sach_Ho_chi_minh.html" />
+    <Content Include="Content\Banner-content\Sach_kamen_rider_ryuki.html" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\lib\flipbook\css\black-book-view.css" />
+    <Content Include="Content\lib\flipbook\css\font-awesome.min.css" />
+    <Content Include="Content\lib\flipbook\css\lightbox.css" />
+    <Content Include="Content\lib\flipbook\css\short-black-book-view.css" />
+    <Content Include="Content\lib\flipbook\css\short-white-book-view.css" />
+    <Content Include="Content\lib\flipbook\css\white-book-view.css" />
+    <Content Include="Content\lib\flipbook\js\3dflipbook.min.js" />
+    <Content Include="Content\lib\flipbook\js\default-book-view.js" />
+    <Content Include="Content\lib\flipbook\js\html2canvas.min.js" />
+    <Content Include="Content\lib\flipbook\js\jquery.min.js" />
+    <Content Include="Content\lib\flipbook\js\lightbox.js" />
+    <Content Include="Content\lib\flipbook\js\pdf.min.js" />
+    <Content Include="Content\lib\flipbook\js\pdf.worker.js" />
+    <Content Include="Content\lib\flipbook\js\three.min.js" />
+    <Content Include="Content\Promotions\ChristmasPromotion15.html" />
+    <Content Include="Content\Promotions\HallowenPage212.html" />
+    <Content Include="Content\Promotions\Tet holidays322.html" />
+    <Content Include="Content\Promotions\Valentinepage121.html" />
+    <Content Include="css\AdminStyle.css" />
+    <Content Include="css\GuestStyle.css" />
+    <Content Include="css\CustomerStyle.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="img\about-1.jpg" />
+    <Content Include="img\about-2.jpg" />
+    <Content Include="img\admin-bg.png" />
+    <Content Include="img\anhsach\Bi an- Vụ Án Bí Ẩn Ở Styles.jpg" />
+    <Content Include="img\anhsach\Bi an-Hỏa Ngục.jpg" />
+    <Content Include="img\anhsach\Bi an-Mật Mã Da Vinci.jpg" />
+    <Content Include="img\anhsach\Bi an-Sherlock Holmes Tập Truyện Ngắn.jpg" />
+    <Content Include="img\anhsach\Bi an-Án Mạng Trên Sông Nile.jpg" />
+    <Content Include="img\anhsach\Cho_tôi_xin_một_vé_đi_tuổi_thơ.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Chúa Tể Những Chiếc Nhẫn.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Eragon.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Harry Potter và Tên Tù Nhân Ngục Azkaban.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Percy Jackson Kẻ Cắp Tia Chớp.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Trò Chơi Vương Quyền.jpg" />
+    <Content Include="img\anhsach\Kinh di-Căn Hộ Ma.jpg" />
+    <Content Include="img\anhsach\Kinh di-Dracula.jpg" />
+    <Content Include="img\anhsach\Kinh di-IT.jpg" />
+    <Content Include="img\anhsach\Kinh di-Ký Sinh Thú.jpg" />
+    <Content Include="img\anhsach\Kinhdi-ngoinhamaam.jpg" />
+    <Content Include="img\anhsach\Lich su-Bách Khoa Toàn Thư Chiến Tranh.jpg" />
+    <Content Include="img\anhsach\Lich su-Lược Sử Thời Gian.jpg" />
+    <Content Include="img\anhsach\Lich su-Lịch Sử Việt Nam.jpg" />
+    <Content Include="img\anhsach\Lich su-Sapiens Lược Sử Loài Người.jpg" />
+    <Content Include="img\anhsach\Lich su-Đại Việt Sử Ký Toàn Thư.jpg" />
+    <Content Include="img\anhsach\No Image.jpg" />
+    <Content Include="img\anhsach\Tam ly- ban dat gia bao nhieu.jpg" />
+    <Content Include="img\anhsach\Tam ly- dam nghi lon.jpg" />
+    <Content Include="img\anhsach\Tam ly-7 Thói Quen Của Người Thành Đạt.jpg" />
+    <Content Include="img\anhsach\Tam ly-Tư Duy Nhanh Và Chậm.jpg" />
+    <Content Include="img\anhsach\Tam ly-Đắc Nhân Tâm.jpg" />
+    <Content Include="img\anhsach\Thieu nhi - de men phieub luu ky.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- alice o xu so than tien.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Harry potter va hon da phu thuy.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Hoang tu be.jpg" />
+    <Content Include="img\anhsach\Tinh cam - Rung na uy.jpg" />
+    <Content Include="img\anhsach\Tinh cam- ben nhau tron doi.jpg" />
+    <Content Include="img\anhsach\Tinh cam- co gai den tu hom qua.jpg" />
+    <Content Include="img\anhsach\Tinh cam- Nha gia kim.jpg" />
+    <Content Include="img\anhsach\Tinh cam- toi thay hoa vang tren co xanh.jpg" />
+    <Content Include="img\anhsach\Tinh cam- trai tim mua thu.png" />
+    <Content Include="img\book-slider-1.jpg" />
+    <Content Include="img\book-slider-2.jpg" />
+    <Content Include="img\book-slider-3.jpg" />
+    <Content Include="img\customer-bg.jpg" />
+    <Content Include="img\anhsach\Bi an- Vụ Án Bí Ẩn Ở Styles-trang1.jpg" />
+    <Content Include="img\anhsach\Bi an- Vụ Án Bí Ẩn Ở Styles-trang2.jpg" />
+    <Content Include="img\anhsach\Bi an- Vụ Án Bí Ẩn Ở Styles-trang3.jpg" />
+    <Content Include="img\anhsach\Bi an- Vụ Án Bí Ẩn Ở Styles-trang4.jpg" />
+    <Content Include="img\anhsach\Bi an- Vụ Án Bí Ẩn Ở Styles-trang5.jpg" />
+    <Content Include="img\anhsach\Bi an-Hỏa Ngục-trang1.jpg" />
+    <Content Include="img\anhsach\Bi an-Hỏa Ngục-trang2.jpg" />
+    <Content Include="img\anhsach\Bi an-Hỏa Ngục-trang3.jpg" />
+    <Content Include="img\anhsach\Bi an-Hỏa Ngục-trang4.jpg" />
+    <Content Include="img\anhsach\Bi an-Hỏa Ngục-trang5.jpg" />
+    <Content Include="img\anhsach\Bi an-Mật Mã Da Vinci-trang1.jpg" />
+    <Content Include="img\anhsach\Bi an-Mật Mã Da Vinci-trang2.jpg" />
+    <Content Include="img\anhsach\Bi an-Mật Mã Da Vinci-trang3.jpg" />
+    <Content Include="img\anhsach\Bi an-Mật Mã Da Vinci-trang4.jpg" />
+    <Content Include="img\anhsach\Bi an-Mật Mã Da Vinci-trang5.jpg" />
+    <Content Include="img\anhsach\Bi an-Sherlock Holmes Tập Truyện Ngắn-trang1.jpg" />
+    <Content Include="img\anhsach\Bi an-Sherlock Holmes Tập Truyện Ngắn-trang2.jpg" />
+    <Content Include="img\anhsach\Bi an-Sherlock Holmes Tập Truyện Ngắn-trang3.jpg" />
+    <Content Include="img\anhsach\Bi an-Sherlock Holmes Tập Truyện Ngắn-trang4.jpg" />
+    <Content Include="img\anhsach\Bi an-Sherlock Holmes Tập Truyện Ngắn-trang5.jpg" />
+    <Content Include="img\anhsach\Bi an-Án Mạng Trên Sông Nile-trang1.jpg" />
+    <Content Include="img\anhsach\Bi an-Án Mạng Trên Sông Nile-trang2.jpg" />
+    <Content Include="img\anhsach\Bi an-Án Mạng Trên Sông Nile-trang3.jpg" />
+    <Content Include="img\anhsach\Bi an-Án Mạng Trên Sông Nile-trang4.jpg" />
+    <Content Include="img\anhsach\Bi an-Án Mạng Trên Sông Nile-trang5.jpg" />
+    <Content Include="img\anhsach\Cho_tôi_xin_một_vé_đi_tuổi_thơ-trang1.jpg" />
+    <Content Include="img\anhsach\Cho_tôi_xin_một_vé_đi_tuổi_thơ-trang2.jpg" />
+    <Content Include="img\anhsach\Cho_tôi_xin_một_vé_đi_tuổi_thơ-trang3.jpg" />
+    <Content Include="img\anhsach\Cho_tôi_xin_một_vé_đi_tuổi_thơ-trang4.jpg" />
+    <Content Include="img\anhsach\Cho_tôi_xin_một_vé_đi_tuổi_thơ-trang5.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Chúa Tể Những Chiếc Nhẫn-trang1.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Chúa Tể Những Chiếc Nhẫn-trang2.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Chúa Tể Những Chiếc Nhẫn-trang3.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Chúa Tể Những Chiếc Nhẫn-trang4.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Chúa Tể Những Chiếc Nhẫn-trang5.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Eragon-trang1.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Eragon-trang2.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Eragon-trang3.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Harry Potter và Tên Tù Nhân Ngục Azkaban-trang1.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Harry Potter và Tên Tù Nhân Ngục Azkaban-trang2.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Harry Potter và Tên Tù Nhân Ngục Azkaban-trang3.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Harry Potter và Tên Tù Nhân Ngục Azkaban-trang4.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Harry Potter và Tên Tù Nhân Ngục Azkaban-trang5.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Percy Jackson Kẻ Cắp Tia Chớp-trang1.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Percy Jackson Kẻ Cắp Tia Chớp-trang2.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Percy Jackson Kẻ Cắp Tia Chớp-trang3.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Percy Jackson Kẻ Cắp Tia Chớp-trang4.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Percy Jackson Kẻ Cắp Tia Chớp-trang5.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Trò Chơi Vương Quyền-trang1.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Trò Chơi Vương Quyền-trang2.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Trò Chơi Vương Quyền-trang3.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Trò Chơi Vương Quyền-trang4.jpg" />
+    <Content Include="img\anhsach\Gia tuong-Trò Chơi Vương Quyền-trang5.jpg" />
+    <Content Include="img\anhsach\Kinh di-Căn Hộ Ma-trang1.jpg" />
+    <Content Include="img\anhsach\Kinh di-Căn Hộ Ma-trang2.jpg" />
+    <Content Include="img\anhsach\Kinh di-Căn Hộ Ma-trang3.jpg" />
+    <Content Include="img\anhsach\Kinh di-Căn Hộ Ma-trang4.jpg" />
+    <Content Include="img\anhsach\Kinh di-Căn Hộ Ma-trang5.jpg" />
+    <Content Include="img\anhsach\Kinh di-Dracula-trang1.jpg" />
+    <Content Include="img\anhsach\Kinh di-Dracula-trang2.jpg" />
+    <Content Include="img\anhsach\Kinh di-Dracula-trang3.jpg" />
+    <Content Include="img\anhsach\Kinh di-Dracula-trang4.jpg" />
+    <Content Include="img\anhsach\Kinh di-Dracula-trang5.jpg" />
+    <Content Include="img\anhsach\Kinh di-IT-trang1.jpg" />
+    <Content Include="img\anhsach\Kinh di-IT-trang2.jpg" />
+    <Content Include="img\anhsach\Kinh di-IT-trang3.jpg" />
+    <Content Include="img\anhsach\Kinh di-IT-trang4.jpg" />
+    <Content Include="img\anhsach\Kinh di-IT-trang5.jpg" />
+    <Content Include="img\anhsach\Kinh di-Ký Sinh Thú-trang1.jpg" />
+    <Content Include="img\anhsach\Kinh di-Ký Sinh Thú-trang2.jpg" />
+    <Content Include="img\anhsach\Kinh di-Ký Sinh Thú-trang3.jpg" />
+    <Content Include="img\anhsach\Kinh di-Ký Sinh Thú-trang4.jpg" />
+    <Content Include="img\anhsach\Kinh di-Ký Sinh Thú-trang5.jpg" />
+    <Content Include="img\anhsach\Kinhdi-ngoinhamaam-trang1.jpg" />
+    <Content Include="img\anhsach\Kinhdi-ngoinhamaam-trang2.jpg" />
+    <Content Include="img\anhsach\Kinhdi-ngoinhamaam-trang3.jpg" />
+    <Content Include="img\anhsach\Kinhdi-ngoinhamaam-trang4.jpg" />
+    <Content Include="img\anhsach\Kinhdi-ngoinhamaam-trang5.jpg" />
+    <Content Include="img\anhsach\Lich su-Lược Sử Thời Gian-trang1.jpg" />
+    <Content Include="img\anhsach\Lich su-Lược Sử Thời Gian-trang2.jpg" />
+    <Content Include="img\anhsach\Lich su-Lược Sử Thời Gian-trang3.jpg" />
+    <Content Include="img\anhsach\Lich su-Lược Sử Thời Gian-trang4.jpg" />
+    <Content Include="img\anhsach\Lich su-Lược Sử Thời Gian-trang5.jpg" />
+    <Content Include="img\anhsach\Lich su-Lịch Sử Việt Nam-trang1.jpg" />
+    <Content Include="img\anhsach\Lich su-Lịch Sử Việt Nam-trang2.jpg" />
+    <Content Include="img\anhsach\Lich su-Lịch Sử Việt Nam-trang3.jpg" />
+    <Content Include="img\anhsach\Lich su-Lịch Sử Việt Nam-trang4.jpg" />
+    <Content Include="img\anhsach\Lich su-Lịch Sử Việt Nam-trang5.jpg" />
+    <Content Include="img\anhsach\Lich su-Sapiens Lược Sử Loài Người-trang1.jpg" />
+    <Content Include="img\anhsach\Lich su-Sapiens Lược Sử Loài Người-trang2.jpg" />
+    <Content Include="img\anhsach\Lich su-Sapiens Lược Sử Loài Người-trang3.jpg" />
+    <Content Include="img\anhsach\Lich su-Sapiens Lược Sử Loài Người-trang4.jpg" />
+    <Content Include="img\anhsach\Lich su-Sapiens Lược Sử Loài Người-trang5.jpg" />
+    <Content Include="img\anhsach\Lich su-Đại Việt Sử Ký Toàn Thư-trang1.jpg" />
+    <Content Include="img\anhsach\Lich su-Đại Việt Sử Ký Toàn Thư-trang2.jpg" />
+    <Content Include="img\anhsach\Lich su-Đại Việt Sử Ký Toàn Thư-trang3.jpg" />
+    <Content Include="img\anhsach\Lich su-Đại Việt Sử Ký Toàn Thư-trang4.jpg" />
+    <Content Include="img\anhsach\Lich su-Đại Việt Sử Ký Toàn Thư-trang5.jpg" />
+    <Content Include="img\anhsach\Tam ly- ban dat gia bao nhieu-trang1.jpg" />
+    <Content Include="img\anhsach\Tam ly- ban dat gia bao nhieu-trang2.jpg" />
+    <Content Include="img\anhsach\Tam ly- ban dat gia bao nhieu-trang3.jpg" />
+    <Content Include="img\anhsach\Tam ly- ban dat gia bao nhieu-trang4.jpg" />
+    <Content Include="img\anhsach\Tam ly- ban dat gia bao nhieu-trang5.jpg" />
+    <Content Include="img\anhsach\Tam ly- ban dat gia bao nhieu-trang6.jpg" />
+    <Content Include="img\anhsach\Tam ly- ban dat gia bao nhieu-trang7.jpg" />
+    <Content Include="img\anhsach\Tam ly- dam nghi lon-trang1.jpg" />
+    <Content Include="img\anhsach\Tam ly- dam nghi lon-trang2.jpg" />
+    <Content Include="img\anhsach\Tam ly- dam nghi lon-trang3.jpg" />
+    <Content Include="img\anhsach\Tam ly- dam nghi lon-trang4.jpg" />
+    <Content Include="img\anhsach\Tam ly-7 Thói Quen Của Người Thành Đạt-trang1.jpg" />
+    <Content Include="img\anhsach\Tam ly-7 Thói Quen Của Người Thành Đạt-trang2.jpg" />
+    <Content Include="img\anhsach\Tam ly-7 Thói Quen Của Người Thành Đạt-trang3.jpg" />
+    <Content Include="img\anhsach\Tam ly-7 Thói Quen Của Người Thành Đạt-trang4.jpg" />
+    <Content Include="img\anhsach\Tam ly-7 Thói Quen Của Người Thành Đạt-trang5.jpg" />
+    <Content Include="img\anhsach\Tam ly-Tư Duy Nhanh Và Chậm-trang1.jpg" />
+    <Content Include="img\anhsach\Tam ly-Tư Duy Nhanh Và Chậm-trang2.jpg" />
+    <Content Include="img\anhsach\Tam ly-Tư Duy Nhanh Và Chậm-trang3.jpg" />
+    <Content Include="img\anhsach\Tam ly-Tư Duy Nhanh Và Chậm-trang4.jpg" />
+    <Content Include="img\anhsach\Tam ly-Tư Duy Nhanh Và Chậm-trang5.jpg" />
+    <Content Include="img\anhsach\Tam ly-Đắc Nhân Tâm-trang1.jpg" />
+    <Content Include="img\anhsach\Tam ly-Đắc Nhân Tâm-trang2.jpg" />
+    <Content Include="img\anhsach\Tam ly-Đắc Nhân Tâm-trang3.jpg" />
+    <Content Include="img\anhsach\Tam ly-Đắc Nhân Tâm-trang4.jpg" />
+    <Content Include="img\anhsach\Tam ly-Đắc Nhân Tâm-trang5.jpg" />
+    <Content Include="img\anhsach\Thieu nhi - de men phieub luu ky-trang1.jpg" />
+    <Content Include="img\anhsach\Thieu nhi - de men phieub luu ky-trang2.jpg" />
+    <Content Include="img\anhsach\Thieu nhi - de men phieub luu ky-trang3.jpg" />
+    <Content Include="img\anhsach\Thieu nhi - de men phieub luu ky-trang4.jpg" />
+    <Content Include="img\anhsach\Thieu nhi - de men phieub luu ky-trang5.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- alice o xu so than tien-trang1.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- alice o xu so than tien-trang2.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- alice o xu so than tien-trang3.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- alice o xu so than tien-trang4.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- alice o xu so than tien-trang5.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Harry potter va hon da phu thuy-trang1.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Harry potter va hon da phu thuy-trang2.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Harry potter va hon da phu thuy-trang3.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Harry potter va hon da phu thuy-trang4.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Harry potter va hon da phu thuy-trang5.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Hoang tu be-trang1.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Hoang tu be-trang2.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Hoang tu be-trang3.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Hoang tu be-trang4.jpg" />
+    <Content Include="img\anhsach\Thieu nhi- Hoang tu be-trang5.jpg" />
+    <Content Include="img\anhsach\Tinh cam - Rung na uy-trang1.jpg" />
+    <Content Include="img\anhsach\Tinh cam - Rung na uy-trang2.jpg" />
+    <Content Include="img\anhsach\Tinh cam - Rung na uy-trang3.jpg" />
+    <Content Include="img\anhsach\Tinh cam - Rung na uy-trang4.jpg" />
+    <Content Include="img\anhsach\Tinh cam - Rung na uy-trang5.jpg" />
+    <Content Include="img\anhsach\Tinh cam- ben nhau tron doi-trang1.jpg" />
+    <Content Include="img\anhsach\Tinh cam- ben nhau tron doi-trang2.jpg" />
+    <Content Include="img\anhsach\Tinh cam- ben nhau tron doi-trang3.jpg" />
+    <Content Include="img\anhsach\Tinh cam- ben nhau tron doi-trang4.jpg" />
+    <Content Include="img\anhsach\Tinh cam- ben nhau tron doi-trang5.jpg" />
+    <Content Include="img\anhsach\Tinh cam- co gai den tu hom qua-trang1.jpg" />
+    <Content Include="img\anhsach\Tinh cam- co gai den tu hom qua-trang2.jpg" />
+    <Content Include="img\anhsach\Tinh cam- co gai den tu hom qua-trang3.jpg" />
+    <Content Include="img\anhsach\Tinh cam- co gai den tu hom qua-trang4.jpg" />
+    <Content Include="img\anhsach\Tinh cam- co gai den tu hom qua-trang5.jpg" />
+    <Content Include="img\anhsach\Tinh cam- Nha gia kim-trang1.jpg" />
+    <Content Include="img\anhsach\Tinh cam- Nha gia kim-trang2.jpg" />
+    <Content Include="img\anhsach\Tinh cam- Nha gia kim-trang3.jpg" />
+    <Content Include="img\anhsach\Tinh cam- Nha gia kim-trang4.jpg" />
+    <Content Include="img\anhsach\Tinh cam- Nha gia kim-trang5.jpg" />
+    <Content Include="img\anhsach\Tinh cam- toi thay hoa vang tren co xanh-trang1.jpg" />
+    <Content Include="img\anhsach\Tinh cam- toi thay hoa vang tren co xanh-trang2.jpg" />
+    <Content Include="img\anhsach\Tinh cam- toi thay hoa vang tren co xanh-trang3.jpg" />
+    <Content Include="img\anhsach\Tinh cam- toi thay hoa vang tren co xanh-trang4.jpg" />
+    <Content Include="img\guest-bg.png" />
+    <Content Include="img\newsletter.jpg" />
+    <Content Include="img\PictureFrame.png" />
+    <Content Include="img\project-1.jpg" />
+    <Content Include="img\project-2.jpg" />
+    <Content Include="img\project-3.jpg" />
+    <Content Include="img\project-4.jpg" />
+    <Content Include="img\project-5.jpg" />
+    <Content Include="img\project-6.jpg" />
+    <Content Include="img\service-1.jpg" />
+    <Content Include="img\service-2.jpg" />
+    <Content Include="img\service-3.jpg" />
+    <Content Include="img\service-4.jpg" />
+    <Content Include="img\SonTung-1.jpg" />
+    <Content Include="img\SonTung-2.jpg" />
+    <Content Include="img\SonTung-3.jpg" />
+    <Content Include="img\SonTung-4.jpg" />
+    <Content Include="img\SonTung-5.jpg" />
+    <Content Include="img\team-1.jpg" />
+    <Content Include="img\team-2.jpg" />
+    <Content Include="img\team-3.jpg" />
+    <Content Include="img\team-4.jpg" />
+    <Content Include="img\testimonial-1.jpg" />
+    <Content Include="img\testimonial-2.jpg" />
+    <Content Include="img\testimonial-3.jpg" />
+    <Content Include="img\vangogh-bg.png" />
+    <Content Include="js\main.js" />
+    <Content Include="lib\animate\animate.css" />
+    <Content Include="lib\animate\animate.min.css" />
+    <Content Include="lib\counterup\counterup.min.js" />
+    <Content Include="lib\easing\easing.js" />
+    <Content Include="lib\easing\easing.min.js" />
+    <Content Include="lib\owlcarousel\assets\ajax-loader.gif" />
+    <Content Include="lib\owlcarousel\assets\owl.carousel.css" />
+    <Content Include="lib\owlcarousel\assets\owl.carousel.min.css" />
+    <Content Include="lib\owlcarousel\assets\owl.theme.default.css" />
+    <Content Include="lib\owlcarousel\assets\owl.theme.default.min.css" />
+    <Content Include="lib\owlcarousel\assets\owl.theme.green.css" />
+    <Content Include="lib\owlcarousel\assets\owl.theme.green.min.css" />
+    <Content Include="lib\owlcarousel\assets\owl.video.play.png" />
+    <Content Include="lib\owlcarousel\owl.carousel.js" />
+    <Content Include="lib\owlcarousel\owl.carousel.min.js" />
+    <Content Include="lib\waypoints\links.php" />
+    <Content Include="lib\waypoints\waypoints.min.js" />
+    <Content Include="lib\wow\wow.js" />
+    <Content Include="lib\wow\wow.min.js" />
+    <Content Include="Models\BookStoreEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BookStoreEntities.edmx</DependentUpon>
+      <LastGenOutput>BookStoreEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\BookStoreEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BookStoreEntities.edmx</DependentUpon>
+      <LastGenOutput>BookStoreEntities.cs</LastGenOutput>
+    </Content>
+    <Content Include="css\bootstrap.min.css" />
+    <EntityDeploy Include="Models\BookStoreEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>BookStoreEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\BookStoreEntities.edmx.diagram">
+      <DependentUpon>BookStoreEntities.edmx</DependentUpon>
+    </Content>
+    <Content Include="lib\owlcarousel\LICENSE" />
+    <Content Include="Rotativa\help-wkhtmltoimage.txt" />
+    <Content Include="Rotativa\help-wkhtmltopdf.txt" />
+    <Content Include="Rotativa\wkhtmltoimage.exe" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="App_Browsers\qt.browser" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_ShoppingCart.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_Category.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_Account.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_About.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_Account.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_Category.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_Contact.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_Home.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageCategories.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageInventory.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_About.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_Login.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_Category.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_Home.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_ShoppingCart.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_Register.cshtml" />
+    <Content Include="scss\bootstrap-green.scss" />
+    <Content Include="scss\bootstrap\scss\bootstrap-grid.scss" />
+    <Content Include="scss\bootstrap\scss\bootstrap-reboot.scss" />
+    <Content Include="scss\bootstrap\scss\bootstrap-utilities.scss" />
+    <Content Include="scss\bootstrap\scss\bootstrap.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_floating-labels.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-check.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-control.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-range.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-select.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_form-text.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_input-group.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_labels.scss" />
+    <Content Include="scss\bootstrap\scss\forms\_validation.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_clearfix.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_colored-links.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_position.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_ratio.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_stretched-link.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_text-truncation.scss" />
+    <Content Include="scss\bootstrap\scss\helpers\_visually-hidden.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_alert.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_border-radius.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_box-shadow.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_breakpoints.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_buttons.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_caret.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_clearfix.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_color-scheme.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_container.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_deprecate.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_forms.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_gradients.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_grid.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_image.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_list-group.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_lists.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_pagination.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_reset-text.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_resize.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_table-variants.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_text-truncate.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_transition.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_utilities.scss" />
+    <Content Include="scss\bootstrap\scss\mixins\_visually-hidden.scss" />
+    <Content Include="scss\bootstrap\scss\utilities\_api.scss" />
+    <Content Include="scss\bootstrap\scss\vendor\_rfs.scss" />
+    <Content Include="scss\bootstrap\scss\_accordion.scss" />
+    <Content Include="scss\bootstrap\scss\_alert.scss" />
+    <Content Include="scss\bootstrap\scss\_badge.scss" />
+    <Content Include="scss\bootstrap\scss\_breadcrumb.scss" />
+    <Content Include="scss\bootstrap\scss\_button-group.scss" />
+    <Content Include="scss\bootstrap\scss\_buttons.scss" />
+    <Content Include="scss\bootstrap\scss\_card.scss" />
+    <Content Include="scss\bootstrap\scss\_carousel.scss" />
+    <Content Include="scss\bootstrap\scss\_close.scss" />
+    <Content Include="scss\bootstrap\scss\_containers.scss" />
+    <Content Include="scss\bootstrap\scss\_dropdown.scss" />
+    <Content Include="scss\bootstrap\scss\_forms.scss" />
+    <Content Include="scss\bootstrap\scss\_functions.scss" />
+    <Content Include="scss\bootstrap\scss\_grid.scss" />
+    <Content Include="scss\bootstrap\scss\_helpers.scss" />
+    <Content Include="scss\bootstrap\scss\_images.scss" />
+    <Content Include="scss\bootstrap\scss\_list-group.scss" />
+    <Content Include="scss\bootstrap\scss\_mixins.scss" />
+    <Content Include="scss\bootstrap\scss\_modal.scss" />
+    <Content Include="scss\bootstrap\scss\_nav.scss" />
+    <Content Include="scss\bootstrap\scss\_navbar.scss" />
+    <Content Include="scss\bootstrap\scss\_offcanvas.scss" />
+    <Content Include="scss\bootstrap\scss\_pagination.scss" />
+    <Content Include="scss\bootstrap\scss\_popover.scss" />
+    <Content Include="scss\bootstrap\scss\_progress.scss" />
+    <Content Include="scss\bootstrap\scss\_reboot.scss" />
+    <Content Include="scss\bootstrap\scss\_root.scss" />
+    <Content Include="scss\bootstrap\scss\_spinners.scss" />
+    <Content Include="scss\bootstrap\scss\_tables.scss" />
+    <Content Include="scss\bootstrap\scss\_toasts.scss" />
+    <Content Include="scss\bootstrap\scss\_tooltip.scss" />
+    <Content Include="scss\bootstrap\scss\_transitions.scss" />
+    <Content Include="scss\bootstrap\scss\_type.scss" />
+    <Content Include="scss\bootstrap\scss\_utilities.scss" />
+    <Content Include="scss\bootstrap\scss\_variables.scss" />
+    <Content Include="Views\Admin_HomePage\Admin_CustomerDetails.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_Dashboard.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageCustomerAccount.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageReceiptOrders.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageReceiptOrderDetails.cshtml" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <None Include="scss\bootstrap-red.scss" />
+    <Content Include="scss\bootstrap-purple.scss" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageInventory_DeleteBook.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageInventory_EditBook.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageInventory_CreateBook.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageInventory_BookDetails.cshtml" />
+    <Content Include="Views\QuickLinks\Contact.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_Account_EditInformation.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_About.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_Home.cshtml" />
+    <Content Include="Views\Shared\AdminLayout.cshtml" />
+    <Content Include="Views\Shared\CustomerLayout.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\GuestLayout.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_OrderHistory.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_OrderDetails.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_BookDetails.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_Search.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_BookDetails.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_ForgotPassword.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_ResetPassword.cshtml" />
+    <Content Include="Views\Guest_HomePage\Guest_Search.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_Checkout.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_VNPReturn.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_PrintPDF.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageCategories_CreateCategory.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_DeleteCategory.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageCategories_EditCategory.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageBanners.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageBanners_CreateBanner.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManageBanners_EditBanner.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManagePromotions.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManagePromotions_CreatePromotion.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_ManagePromotions_EditPromotion.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_Account_EditInformation.cshtml" />
+    <Content Include="Views\Admin_HomePage\Admin_Refund.cshtml" />
+    <Content Include="Views\Customer_HomePage\Customer_Refund.cshtml" />
+    <Content Include="Views\Customer_HomePage\Wishlist.cshtml" />
+    <Content Include="Views\QuickLinks\PrivacyPolicy.cshtml" />
+    <Content Include="Views\QuickLinks\Terms.cshtml" />
+    <Content Include="Views\Pdf\Admin_PrintPDF_SaleReport.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\Payment\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>57140</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44357/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

@@ -1,0 +1,178 @@
+﻿@model BookStore.Models.OrderDetailsViewModel
+
+@{
+    ViewBag.Title = "Order Receipt Details";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var order = Model.Details.FirstOrDefault();
+    decimal totalAmount = (decimal)Model.Details.Sum(d => d.Price * d.Quantity);
+}
+
+
+<html>
+<body>
+    <!-- Hero Start -->
+    <div class="container-fluid pb-5 bg-primary hero-header text-center">
+        <i class="bi bi-box-seam display-1 mb-3 text-white"></i>
+        <h1 class="display-3 fw-bold text-white animated slideInLeft"
+            style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+            Manage Receipt Order Details
+        </h1>
+        <p class="lead text-white"
+           style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+            Control and monitor your customer order
+        </p>
+    </div>
+    <!-- Hero End -->
+    <!-- Style Start-->
+    <style>
+    .order-container {
+	    background: linear-gradient(to right, #ffe3ec, #fff8e7);
+	    border-radius: 0px;
+	    padding: 30px;
+	    margin: 30px auto;
+	    max-width: 1200px;
+	    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+	    font-family: 'Segoe UI', sans-serif;
+    }
+
+    .order-header {
+	    font-size: 1.5rem;
+	    font-weight: bold;
+	    color: #3b0066;
+	    text-align: center;
+	    margin-bottom: 25px;
+    }
+
+    .order-info {
+	    display: grid;
+	    grid-template-columns: repeat(2, 1fr);
+	    gap: 10px;
+	    margin-bottom: 20px;
+    }
+
+	    .order-info p {
+		    margin: 0;
+		    font-size: 1rem;
+	    }
+
+	    .order-info strong {
+		    color: #3b0066;
+	    }
+
+    .table th {
+	    background-color: #1b1b1b;
+	    color: white;
+	    text-align: center;
+    }
+
+    .table td {
+	    vertical-align: middle;
+    }
+
+    .detail-section {
+	    margin-top: 25px;
+	    background: #fdf8ff;
+	    border-radius: 0px;
+	    padding: 15px 20px;
+	    border: 1px solid #e0d5ef;
+    }
+
+	    .detail-section p {
+		    margin: 4px 0;
+		    font-size: 1rem;
+	    }
+
+	    .detail-section strong {
+		    color: #6c00a0;
+	    }
+    </style>
+
+    <!-- Style End-->
+
+    <!-- Body Start -->
+    <div class="order-container">
+        <h2 class="order-header">Order Receipt ID: @order.OrderReceiptID</h2>
+
+        <div class="order-info">
+            <p><strong>Customer ID:</strong> @order.CustomerID</p>
+            <p><strong>Customer Name:</strong> @order.CustomerName</p>
+            <p><strong>Phone number:</strong> @order.CustomerPhoneNumber</p>
+            <p><strong>Customer Address:</strong> @order.CustomerAddress</p>
+            <p><strong>Payment Method:</strong> @order.PaymentMethod</p>
+            <p><strong>Payment status:</strong> @order.PaymentStatus</p>
+            <p><strong>Status:</strong> @order.OrderReceiptStatus</p>
+            <p><strong>Order date:</strong> @(order.OrderDate.HasValue ? order.OrderDate.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")</p>
+            <p><strong>Admin ID:</strong> @order.AdminID</p>
+            <p><strong>Admin Name:</strong> @order.AdminName</p>
+        </div>
+
+        <h4 class="mt-4 mb-3" style="color:#3b0066;">Order Items</h4>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Receipt Detail ID</th>
+                    <th>ISBN</th>
+                    <th>Book Title</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Details)
+                {
+                    <tr>
+                        <td class="text-center">@item.OrderReceiptDetailsID</td>
+                        <td>@item.ISBN</td>
+                        <td>@item.BookTitle</td>
+                        <td class="text-center">@item.Quantity</td>
+                        <td class="text-end">@String.Format("{0:N0} ₫", item.Price)</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-end fw-bold">Total:</td>
+                    <td class="text-end text-primary fw-bold">@String.Format("{0:N0} ₫", totalAmount)</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <a href="@Url.Action("Admin_ManageReceiptOrders", "Admin_HomePage")"
+           class="btn btn-secondary rounded-pill mt-4">
+            <i class="bi bi-arrow-left"></i> Back to Order List
+        </a>
+
+        @if (order != null)
+        {
+            // ⭐ USE THE DECLARED firstDetail
+            <a href="@Url.Action("PrintReceiptPDF", "Pdf", new { id = order.OrderReceiptID })"
+               class="btn btn-secondary">
+                Export PDF (Invoice)
+            </a>
+        }
+        else
+        {
+            <div class="alert alert-warning mt-3">No order details found. PDF export unavailable.</div>
+        }
+    </div>
+    <!-- Body End -->
+    <!-- Back to Top -->
+    <a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top" style="display: none;"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+
+    <span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span>
+</body>
+</html>

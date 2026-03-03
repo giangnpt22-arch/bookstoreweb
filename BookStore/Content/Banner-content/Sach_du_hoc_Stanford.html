@@ -1,0 +1,498 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The American Dream – Road to Stanford | Huyen Chip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+    <style>
+        /* --- RESET AND GENERAL SETUP --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #ffffff);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- MAIN BANNER (HEADER) --- */
+        .banner {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 80px 10%;
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: #fff;
+            min-height: 600px;
+            overflow: hidden; /* Important to prevent animation horizontal scroll */
+        }
+
+        /* === TEXT CONTENT === */
+        .banner-content {
+            flex: 1 1 50%;
+            padding-right: 40px;
+            animation: fadeInLeft 1s ease-out;
+            z-index: 10;
+        }
+
+            .banner-content h1 {
+                font-family: 'Playfair Display', serif;
+                font-size: 60px;
+                color: #FFEB3B;
+                line-height: 1.1;
+                margin-bottom: 15px;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .banner-content p {
+                font-size: 19px;
+                margin-bottom: 30px;
+                color: #DCEDC8;
+            }
+
+            .banner-content .author {
+                font-style: normal;
+                color: #FF9800;
+                font-weight: 700;
+                display: inline-block;
+                border-bottom: 2px solid #FF9800;
+            }
+
+        /* --- CALL TO ACTION BUTTON (CTA) --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #FF6F61;
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            text-transform: uppercase;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 111, 97, 0.4);
+        }
+
+            .btn:hover {
+                background: #E55B4D;
+                transform: translateY(-3px) scale(1.02);
+                box-shadow: 0 6px 20px rgba(229, 91, 77, 0.6);
+            }
+
+        /* === ENLARGED BOOK IMAGE === */
+        .book-image {
+            flex: 1 1 45%;
+            text-align: center;
+            position: relative;
+            animation: fadeInRight 1s ease-out;
+            z-index: 10;
+            padding-left: 20px;
+        }
+
+            .book-image img {
+                max-width: 95%;
+                border-radius: 12px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+                transform: rotate(-5deg);
+                transition: transform 0.5s ease;
+                border: 8px solid #FFEB3B;
+            }
+
+                .book-image img:hover {
+                    transform: rotate(0deg) scale(1.05);
+                }
+
+        /* === FLOATING ICONS AND CURVED PATH PLANE === */
+        .icon {
+            position: absolute;
+            width: 55px;
+            opacity: 0.85;
+            animation: float 6s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .plane {
+            top: 60px;
+            left: 5%;
+            animation-delay: 0s;
+            width: 65px;
+        }
+
+        .flag {
+            top: 20%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        .map {
+            bottom: 80px;
+            left: 10%;
+            animation-delay: 2s;
+            width: 60px;
+        }
+
+        .mail {
+            bottom: 30%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+
+        .suitcase {
+            bottom: 10%;
+            left: 35%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: translateY(-15px);
+                opacity: 1;
+            }
+        }
+
+        /* --- CURVED PATH PLANE ANIMATION --- */
+        .plane-path {
+            position: absolute;
+            width: 80px;
+            top: 25%;
+            /* Start flying from off-screen left */
+            left: -100px;
+            animation: flyPath 15s linear infinite; /* Increased flight time for smoother animation */
+            z-index: 9;
+        }
+
+        @keyframes flyPath {
+            0% {
+                transform: translate(0, 0) rotate(10deg);
+                opacity: 0;
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            50% {
+                /* Fly across the middle and slightly up */
+                transform: translate(calc(100vw - 100px), -80px) rotate(20deg);
+                opacity: 1;
+            }
+
+            95% {
+                opacity: 0;
+                transform: translate(calc(200vw - 100px), 100px) rotate(25deg);
+            }
+
+            100% {
+                /* End off-screen right */
+                transform: translate(calc(200vw - 100px), 100px) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+
+        /* --- NEW CONTENT SECTIONS (Features, Author) --- */
+        .content-section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+            .section-header h3 {
+                font-family: 'Playfair Display', serif;
+                font-size: 38px;
+                color: #4CAF50;
+                position: relative;
+                display: inline-block;
+                padding-bottom: 10px;
+            }
+
+                .section-header h3::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 70px;
+                    height: 3px;
+                    background-color: #FF6F61;
+                }
+
+        .introduction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+            border-top: 5px solid #FF9800;
+            min-height: 250px;
+        }
+
+            .feature-box:hover {
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+                transform: translateY(-5px);
+            }
+
+            .feature-box h4 {
+                font-size: 24px;
+                color: #4CAF50;
+                margin-bottom: 15px;
+                display: flex;
+                align-items: center;
+            }
+
+                .feature-box h4 span {
+                    font-size: 30px;
+                    margin-right: 10px;
+                }
+
+            .feature-box p {
+                color: #555;
+                font-size: 16px;
+            }
+
+        .quote-box {
+            text-align: center;
+            background-color: #e8f5e9;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 60px auto 0;
+            max-width: 900px;
+        }
+
+            .quote-box p {
+                font-style: italic;
+                font-size: 20px;
+                color: #4CAF50;
+                margin-bottom: 15px;
+            }
+
+            .quote-box .source {
+                font-weight: 700;
+                color: #FF9800;
+            }
+
+        .author-section {
+            background-color: #fff;
+            padding: 80px 0;
+        }
+
+        .author-details {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .author-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .author-image-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            /* UPDATE: Added background image and hid text */
+            background-image: url('https://sf-static.upanhlaylink.com/img/image_20251025d06739b62645be077955f867a8f1706e.jpg');
+            background-size: cover;
+            background-position: center;
+            text-indent: -9999px; /* Hide the text to show the image */
+            /* END UPDATE */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            border: 5px solid #FF6F61;
+            box-shadow: 0 0 0 8px #4CAF50;
+        }
+
+        .author-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .author-info p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .author-section .btn {
+            background: #4CAF50;
+        }
+
+            .author-section .btn:hover {
+                background: #388E3C;
+            }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 900px) {
+            .banner {
+                flex-direction: column;
+                padding: 50px 5%;
+                text-align: center;
+                min-height: auto;
+            }
+
+            .banner-content {
+                flex: 1 1 100%;
+                padding-right: 0;
+                order: 2;
+            }
+
+                .banner-content h1 {
+                    font-size: 48px;
+                }
+
+            .book-image {
+                flex: 1 1 100%;
+                order: 1;
+                margin-bottom: 40px;
+                padding-left: 0;
+            }
+
+                .book-image img {
+                    max-width: 70%;
+                    transform: rotate(0deg);
+                    border-width: 5px;
+                }
+
+            .icon, .plane-path { /* Hide both flying effects on mobile to prevent scroll issues */
+                display: none;
+            }
+
+            .author-details {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            /* Adjust author image size on mobile */
+            .author-image-circle {
+                width: 150px;
+                height: 150px;
+                border-width: 3px;
+                box-shadow: 0 0 0 5px #4CAF50;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 15px;
+            color: #666;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <section class="banner">
+        <div class="banner-content">
+            <h1>The American Dream –<br />Road to Stanford</h1>
+            <p>
+                A new work by <span class="author">Huyen Chip</span><br />
+                An inspiring story about the journey of studying abroad, the effort, and the aspiration to conquer the pinnacle of knowledge in the US. This is an essential book for anyone who cherishes the dream of venturing out into the world.
+            </p>
+            <a href="#" class="btn">UP COMING BOOK IN 11 </a>
+        </div>
+
+        <div class="book-image">
+            <img src="https://sf-static.upanhlaylink.com/img/image_202510087bfac89491ce421bb4626d54155f7c69.jpg" alt="The American Dream - Road to Stanford" />
+
+            <img src="https://cdn-icons-png.flaticon.com/512/190/190601.png" class="icon plane" alt="plane">
+            <img src="https://cdn-icons-png.flaticon.com/512/197/197484.png" class="icon flag" alt="USA flag">
+            <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" class="icon map" alt="map">
+            <img src="https://sf-static.upanhlaylink.com/img/image_202510259b442dd6050d27a61bf4cc9baba84b79.jpg" class="icon mail" alt="World">
+            <img src="https://cdn-icons-png.flaticon.com/512/1048/1048945.png" class="icon suitcase" alt="suitcase">
+
+            <img src="https://sf-static.upanhlaylink.com/img/image_20251025b94524e565e44a27ee97596a90399552.jpg" class="plane-path" alt="plane path">
+        </div>
+    </section>
+
+    <main>
+        <section class="content-section" id="introduction">
+            <div class="container">
+                <div class="section-header">
+                    <h3>What Awaits You?</h3>
+                </div>
+                <div class="introduction-grid">
+                    <div class="feature-box">
+                        <h4><span role="img" aria-label="fire">🔥</span> The Authentic Path</h4>
+                        <p>Discover the true path from Vietnam to Stanford's lecture halls: the difficulties, failures, and invaluable lessons you won't find online. Everything is shared honestly, without sugarcoating.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4><span role="img" aria-label="light bulb">💡</span> Study Abroad Mindset</h4>
+                        <p>More than just scores, the book delves into building a unique personal profile, developing critical thinking, and the perseverance needed to overcome thousands of competitive applicants.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4><span role="img" aria-label="key">🔑</span> Keys to Success</h4>
+                        <p>Huyen Chip shares precious experience on writing compelling essays, the art of interviewing, and strategies for adapting to the rigorous academic environment in the US.</p>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    <p>"This book is not just a diary; it is a detailed map for anyone fostering a genuine 'American Dream'."</p>
+                    <span class="source">— Prof. Nguyen Van A, National University</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="author-section" id="about-author">
+            <div class="container">
+                <div class="section-header">
+                    <h3>About the Author Huyen Chip</h3>
+                </div>
+                <div class="author-details">
+                    <div class="author-image">
+                        <div class="author-image-circle">
+                            Author<br>Huyen Chip
+                        </div>
+                    </div>
+                    <div class="author-info">
+                        <h4>Huyen Chip - The Knowledge Voyager</h4>
+                        <p>
+                            Starting as a renowned backpacker with a journey around the world, Huyen Chip surprised the community by successfully transitioning and conquering the gates of the prestigious **Stanford University**.
+                        </p>
+                        <p>
+                            With practical experience in both adventurous travel and elite academics, she offers a unique perspective, affirming that **nothing is impossible** with passion and the right effort.
+                        </p>
+                        <a href="#" class="btn">LEARN MORE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2025 Youth Publishing House. All rights reserved.</footer>
+</body>
+</html>

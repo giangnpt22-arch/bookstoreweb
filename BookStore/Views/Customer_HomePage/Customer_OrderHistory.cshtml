@@ -1,0 +1,83 @@
+﻿@model IEnumerable<BookStore.Models.OrderReceipt>
+
+@{
+    ViewBag.Title = "Order History";
+    Layout = "~/Views/Shared/CustomerLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center">
+    <h1 class="display-3 fw-bold text-white animated slideInLeft"
+        style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+        📚 Order History
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        Review all your past purchases and their statuses here ^^
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Body Start -->
+<div class="container mt-5">
+    <h2 class="mb-4">Your Order History</h2>
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info" role="alert">
+            You don't have any recorded orders yet. Start shopping now!
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-hover table-responsive-sm shadow-sm">
+            <thead class="bg-dark text-white">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>Payment Method</th>
+                    <th>Order Status</th>
+                    <th>Payment Status</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var status = item.OrderReceiptStatus ?? "Unknown";
+                    string css = "";
+                    switch (status)
+                    {
+                        case "Pending": css = "bg-warning text-dark"; break;
+                        case "Delivering": css = "bg-info text-dark"; break;
+                        case "Delivered": css = "bg-success text-dark"; break;
+                        case "Canceled": css = "bg-danger text-dark"; break;
+                        case "Cancel (Pending)": css = "bg-warning text-dark"; break;
+                        case "Refunded": css = "bg-danger text-dark"; break;
+                        case "Refund (Pending)": css = "bg-warning text-dark"; break;
+                        default: css = "bg-secondary text-white"; break;
+                    }
+
+                    string paymentCss = (item.PaymentStatus == "Paid")
+                        ? "bg-success text-light"
+                        : "bg-warning text-dark";
+
+                    <tr>
+                        <td><strong>@item.OrderReceiptID</strong></td>
+                        <td>@(item.OrderDate?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")</td>
+                        <td>@item.PaymentMethod</td>
+                        <td><span class="badge @css">@status</span></td>
+                        <td><span class="badge @paymentCss">@item.PaymentStatus</span></td>
+                        <td class="text-center">
+                            <a href="@Url.Action("Customer_OrderDetails", "Customer_HomePage", new { id = item.OrderReceiptID })"
+                               class="btn btn-outline-info btn-sm">
+                                <i class="bi bi-eye"></i> View Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+<!-- Body End -->

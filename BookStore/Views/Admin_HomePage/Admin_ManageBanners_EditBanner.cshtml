@@ -1,0 +1,41 @@
+﻿@model BookStore.Models.Banner
+@{
+    ViewBag.Title = "Sửa Banner";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-warning fw-bold">Sửa Banner</h2>
+
+    @using (Html.BeginForm("Admin_ManageBanners_EditBanner", "Admin_HomePage", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.BannerID)
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Title)
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Title)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.ImageUrl)
+            @Html.TextBoxFor(m => m.ImageUrl, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.ImageUrl)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.LinkUrl)
+            @Html.TextBoxFor(m => m.LinkUrl, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.LinkUrl)
+        </div>
+
+        <div class="form-check mb-3">
+            @Html.CheckBox("IsActive", Model.IsActive ?? false, new { @class = "form-check-input" })
+            <label class="form-check-label" for="IsActive">Kích hoạt</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Cập nhật</button>
+        <a href="@Url.Action("Admin_ManageBanners","Admin_HomePage")" class="btn btn-secondary">Quay lại</a>
+    }
+</div>

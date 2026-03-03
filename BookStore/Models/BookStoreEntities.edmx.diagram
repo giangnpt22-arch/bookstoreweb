@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b88a27679ad64baaa1b3127f3814fbd1" Name="Diagram1" ZoomLevel="72">
+        <EntityTypeShape EntityType="BookStoreModel.Admin" Width="1.5" PointX="5.75" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookStoreModel.AdminAccount" Width="1.5" PointX="8" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookStoreModel.Book" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookStoreModel.BookCategory" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookStoreModel.Customer" Width="1.5" PointX="0.75" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookStoreModel.CustomerAccount" Width="1.5" PointX="3" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookStoreModel.OrderReceipt" Width="1.5" PointX="10.25" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookStoreModel.OrderReceiptDetail" Width="2" PointX="13.5" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BookStoreModel.sysdiagram" Width="1.5" PointX="8.375" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="BookStoreModel.FK__AdminAcco__Admin__30C33EC3" ManuallyRouted="false" />
+        <AssociationConnector Association="BookStoreModel.FK__Book__CategoryID__4D5F7D71" ManuallyRouted="false" />
+        <AssociationConnector Association="BookStoreModel.FK__OrderRecei__ISBN__69FBBC1F" ManuallyRouted="false" />
+        <AssociationConnector Association="BookStoreModel.FK__CustomerA__Custo__37703C52" ManuallyRouted="false" />
+        <AssociationConnector Association="BookStoreModel.FK__OrderRece__Custo__3D2915A8" ManuallyRouted="false" />
+        <AssociationConnector Association="BookStoreModel.FK__OrderRece__Custo__690797E6" ManuallyRouted="false" />
+        <AssociationConnector Association="BookStoreModel.FK__OrderRece__Order__681373AD" ManuallyRouted="false" />
+        <AssociationConnector Association="BookStoreModel.FK__OrderRece__Admin__1A69E950" />
+        <AssociationConnector Association="BookStoreModel.FK__OrderRece__Admin__24E777C3" />
+        <AssociationConnector Association="BookStoreModel.FK__OrderRece__Order__2E3BD7D3" />
+        <EntityTypeShape EntityType="BookStoreModel.Banner" Width="1.5" PointX="5.375" PointY="0.75" />
+        <EntityTypeShape EntityType="BookStoreModel.PromotionalContent" Width="1.5" PointX="7.375" PointY="9.75" />
+        <EntityTypeShape EntityType="BookStoreModel.BookImage" Width="1.5" PointX="5.25" PointY="13.125" />
+        <AssociationConnector Association="BookStoreModel.FK__BookImage__ISBN__17236851" />
+        <EntityTypeShape EntityType="BookStoreModel.BookRating" Width="1.5" PointX="11.25" PointY="0.75" />
+        <AssociationConnector Association="BookStoreModel.FK__BookRating__ISBN__2EFAF1E2" />
+        <AssociationConnector Association="BookStoreModel.FK__BookRatin__Custo__2E06CDA9" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

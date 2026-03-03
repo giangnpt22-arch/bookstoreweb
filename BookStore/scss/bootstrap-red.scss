@@ -1,0 +1,36 @@
+﻿/******* Customized Bootstrap ********/
+
+$primary: #d32f2f; // đỏ đậm
+$secondary: #f48fb1; // hồng nhạt
+$light: #e53935;
+$dark: #d32f2f;
+
+$font-family-base: 'Open Sans', sans-serif;
+$headings-font-family: "Space Grotesk", sans-serif;
+
+$body-color: $secondary;
+$headings-color: $dark;
+$headings-font-weight: 400;
+$display-font-weight: 400;
+
+$enable-responsive-font-sizes: true;
+
+$border-radius: 0px;
+$border-radius-sm: $border-radius;
+$border-radius-lg: $border-radius;
+
+$link-decoration: none;
+
+$enable-negative-margins: true;
+
+@import "bootstrap/scss/bootstrap-red";
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block !important;
+}

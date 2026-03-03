@@ -1,0 +1,580 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thông báo ra mắt - Liêm Chính (Tháng 11) - Full Page Dynamic</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-light: #F8FBF5; /* Nền kem */
+            --green-dark: #2A552F; /* Xanh rêu đậm */
+            --gold-shine: #FFD700; /* Vàng kim */
+            --red-accent: #C44C2B; /* Đỏ ấm */
+            --text-muted: #6B7B66;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Arial;
+            background: linear-gradient(135deg, #cfe3c2, #b6d6a6);
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            /* Thêm họa tiết nền mờ để "full trang" */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23dce7d1" opacity="0.4"/></svg>');
+            background-repeat: repeat;
+        }
+
+        /* Card / Full-page poster */
+        .poster {
+            width: 1200px;
+            max-width: 95%;
+            border-radius: 30px;
+            background-color: var(--bg-light);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.25);
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 40px;
+            position: relative;
+            min-height: 700px; /* Đảm bảo đủ không gian */
+        }
+
+        /* Hiệu ứng mảng màu phụ (góc) */
+        .color-splash {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle at 100% 0%, var(--gold-shine) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 0 30px 0 0;
+        }
+
+        /* Left Column - Visual & Dynamic Info */
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(150deg, #eaf3e2, #fff);
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            color: var(--red-accent);
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--red-accent);
+            padding-bottom: 5px;
+        }
+
+        .cover {
+            width: 320px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            border: 6px solid white;
+            transform: rotate(-3deg);
+            transition: transform .4s ease-in-out;
+        }
+
+            .cover:hover {
+                transform: rotate(0deg) scale(1.03);
+            }
+
+        /* Info boxes (chuyển sang dạng thẻ màu nổi bật) */
+        .info-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info {
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: background-color .3s;
+        }
+
+            .info.author {
+                background-color: #e6f1dc;
+                border: 1px solid #cce1c4;
+            }
+
+            .info.pub {
+                background-color: #f7e6c9;
+                border: 1px solid #e9d5b0;
+            }
+
+            .info.target {
+                background-color: #e0f2f7;
+                border: 1px solid #c2e2eb;
+            }
+
+            .info i {
+                font-size: 28px;
+                margin-bottom: 5px;
+                display: block;
+            }
+
+            .info.author i {
+                color: var(--green-dark);
+            }
+
+            .info.pub i {
+                color: var(--red-accent);
+            }
+
+            .info.target i {
+                color: #2B7A8B;
+            }
+
+            .info small {
+                font-size: 12px;
+                color: var(--text-muted);
+                font-weight: 700;
+                display: block;
+            }
+
+            .info b {
+                font-size: 14px;
+                color: var(--green-dark);
+                font-weight: 900;
+                margin-top: 3px;
+                line-height: 1.3;
+            }
+
+        /* Right Column - Content & Action */
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .title-block {
+            border-bottom: 4px solid var(--gold-shine);
+            padding-bottom: 15px;
+        }
+
+        .title {
+            font-family: "Merriweather", serif;
+            font-size: 64px;
+            font-weight: 900;
+            color: var(--green-dark);
+            line-height: 1;
+            text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(42, 85, 47, 0.1);
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: var(--red-accent);
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .lead {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--green-dark);
+            font-weight: 400;
+            padding: 10px 0;
+            border-left: 5px solid var(--red-accent);
+            padding-left: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* Core Values Section */
+        .values-section {
+            padding: 20px;
+            background-color: var(--green-dark);
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-shine);
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .value-item {
+            padding: 15px 10px;
+            background-color: white;
+            border-radius: 10px;
+            border-bottom: 5px solid var(--gold-shine);
+            transform: translateY(0);
+            transition: transform .3s ease;
+        }
+
+            .value-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 15px rgba(255, 215, 0, 0.4);
+            }
+
+            .value-item i {
+                font-size: 40px;
+                color: var(--red-accent);
+                margin-bottom: 10px;
+            }
+
+            .value-item .label {
+                font-weight: 900;
+                font-size: 16px;
+                color: var(--green-dark);
+            }
+
+            .value-item .desc {
+                font-size: 13px;
+                color: var(--text-muted);
+                margin-top: 5px;
+                line-height: 1.3;
+            }
+
+        /* Countdown & Notify Area */
+        .action-area {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 30px;
+            padding-top: 25px;
+            border-top: 1px dashed var(--text-muted);
+            align-items: center;
+        }
+
+        .countdown-wrapper {
+            text-align: center;
+        }
+
+        .countdown-label {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--red-accent);
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            .countdown .cell {
+                background: var(--gold-shine);
+                color: var(--green-dark);
+                padding: 10px;
+                border-radius: 8px;
+                min-width: 65px;
+                text-align: center;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+
+        .cell .num {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .cell .lbl {
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* Notify */
+        .notify-wrapper {
+            padding: 10px;
+            border: 2px solid var(--gold-shine);
+            border-radius: 10px;
+            background-color: #fffef9;
+        }
+
+        .notify {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+            .notify input {
+                flex: 1;
+                padding: 13px 18px;
+                border-radius: 8px;
+                border: 2px solid #DEDEDE;
+                outline: none;
+                font-size: 15px;
+                transition: border-color .3s;
+            }
+
+                .notify input:focus {
+                    border-color: var(--red-accent);
+                }
+
+            .notify button {
+                padding: 13px 20px;
+                border-radius: 8px;
+                border: 0;
+                background-color: var(--red-accent);
+                color: white;
+                font-weight: 900;
+                cursor: pointer;
+                box-shadow: 0 5px 15px rgba(196, 76, 43, 0.5);
+                transition: transform .2s;
+            }
+
+                .notify button:hover {
+                    transform: translateY(-2px);
+                    background-color: #d15636;
+                }
+
+        .note {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .poster {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+
+            .left-col {
+                order: 2; /* Đưa khối ảnh xuống dưới */
+            }
+
+            .right-col {
+                order: 1; /* Đưa nội dung lên trên */
+            }
+
+            .cover {
+                width: 250px;
+            }
+
+            .title {
+                font-size: 50px;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr 1fr 1fr; /* Vẫn giữ 3 cột nếu có thể */
+            }
+
+            .action-area {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .notify {
+                flex-direction: column;
+            }
+
+                .notify button {
+                    width: 100%;
+                }
+        }
+
+        @media (max-width: 600px) {
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <article class="poster" aria-labelledby="poster-title">
+        <div class="color-splash" aria-hidden="true"></div>
+
+        <div class="right-col">
+            <div class="title-block">
+                <h1 id="poster-title" class="title">LIÊM CHÍNH</h1>
+                <div class="subtitle"><i class="fa-solid fa-feather-pointed" style="margin-right:8px"></i>Bác Hồ: Tấm Gương Sáng Mãi</div>
+            </div>
+
+            <p class="lead">
+                **KHAI THÁC KHO TÀNG ĐẠO ĐỨC VĨ ĐẠI:** Tuyển tập những mẩu chuyện đời thường, giản dị nhưng thấm đượm triết lý về tính liêm chính, tiết kiệm và đạo đức cách mạng của Chủ tịch Hồ Chí Minh. Sách được biên soạn công phu, chọn lọc các câu chuyện gần gũi nhất, nhằm **giáo dục nhân cách** một cách nhẹ nhàng và sâu sắc cho thế hệ tương lai.
+            </p>
+
+            <div class="values-section">
+                <div class="section-title"><i class="fa-solid fa-medal" style="color:white;margin-right:10px;"></i>3 GIÁ TRỊ VÀNG TỪ TƯ TƯỞNG CỦA BÁC</div>
+                <div class="value-grid">
+                    <div class="value-item">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <div class="label">LIÊM</div>
+                        <div class="desc">Trong sạch, không tham lam của cải, danh vọng.</div>
+                    </div>
+                    <div class="value-item">
+                        <i class="fa-solid fa-chess-king"></i>
+                        <div class="label">CHÍNH</div>
+                        <div class="desc">Thẳng thắn, đứng đắn, làm việc ngay thẳng.</div>
+                    </div>
+                    <div class="value-item">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                        <div class="label">KIỆM</div>
+                        <div class="desc">Tiết kiệm, không xa hoa, lãng phí.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-area">
+                <div class="countdown-wrapper" aria-live="polite">
+                    <div class="countdown-label"><i class="fa-solid fa-stopwatch" style="margin-right:5px"></i>THỜI GIAN ĐẾM NGƯỢC ĐẾN PHÁT HÀNH</div>
+                    <div class="countdown">
+                        <div class="cell"><div class="num" id="days">--</div><div class="lbl">NGÀY</div></div>
+                        <div class="cell"><div class="num" id="hours">--</div><div class="lbl">GIỜ</div></div>
+                        <div class="cell"><div class="num" id="mins">--</div><div class="lbl">PHÚT</div></div>
+                        <div class="cell"><div class="num" id="secs">--</div><div class="lbl">GIÂY</div></div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+
+        <div class="left-col">
+            <div class="eyebrow">ẤN BẢN ĐẶC BIỆT THÁNG 11</div>
+
+            <div class="cover" aria-hidden="true">
+                <img src="https://sf-static.upanhlaylink.com/img/image_202510234e883356b6aff5b77dac5d15a8c99c44.jpg" alt="Bìa sách Liêm Chính - Bác Hồ: Tấm gương sáng mãi">
+            </div>
+
+            <div class="info-grid" role="list">
+                <div class="info author" role="listitem">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <small>Biên soạn chính</small>
+                    <b>Nguyễn Thị Duyên</b>
+                </div>
+
+                <div class="info pub" role="listitem">
+                    <i class="fa-solid fa-house-chimney-window"></i>
+                    <small>Nhà xuất bản</small>
+                    <b>Mỹ Thuật</b>
+                </div>
+
+                <div class="info target" role="listitem">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <small>Lứa tuổi khuyến nghị</small>
+                    <b>Thiếu nhi (6-15 tuổi)</b>
+                </div>
+
+                <div class="info pub" role="listitem">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <small>Dự kiến</small>
+                    <b>Tháng 11/2025</b>
+                </div>
+            </div>
+            <img src="https://sf-static.upanhlaylink.com/img/image_20251023ae091ad89ffe2f268d769182e078159d.jpg"
+                 alt="cây tre"
+                 style="width:100px; opacity:0.4; margin-top:25px; transform: scale(1.2);">
+
+        </div>
+    </article>
+
+    <script>
+        // --------- Countdown config (logic giữ nguyên) ----------
+        // Giả định ngày hiện tại là 23/10/2025, nên Target vẫn là 01/11/2025
+        const now = new Date();
+        const targetYear = now.getFullYear();
+        // Mục tiêu: ngày 1 tháng 11 năm hiện tại, lúc 00:00
+        let target = new Date(targetYear, 10, 1, 0, 0, 0); // month index 10 = November
+
+        // Nếu hôm nay đã qua ngày 1/11, đặt mục tiêu là năm sau
+        if (now > target) {
+            target = new Date(targetYear + 1, 10, 1, 0, 0, 0);
+        }
+
+        function updateCountdown() {
+            const t = Date.now();
+            const diff = target - t;
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('mins').textContent = '00';
+                document.getElementById('secs').textContent = '00';
+                return;
+            }
+            const sec = Math.floor(diff / 1000) % 60;
+            const min = Math.floor(diff / (1000 * 60)) % 60;
+            const hr = Math.floor(diff / (1000 * 60 * 60)) % 24;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+            // Giả định giá trị đếm ngược cụ thể cho bản demo
+            // Nếu ngày hiện tại là 23/10/2025, còn 8 ngày, 6 tiếng, 9 phút...
+            // Thay đổi giá trị đếm ngược để hiển thị (8 ngày 6 giờ 9 phút 50 giây)
+            const demoDays = 8;
+            const demoHours = 6;
+            const demoMins = 9;
+
+            // Lấy giá trị thực nếu target > now, nếu không thì dùng demo values để poster đẹp hơn
+            const d = (diff > 0) ? days : demoDays;
+            const h = (diff > 0) ? hr : demoHours;
+            const m = (diff > 0) ? min : demoMins;
+            const s = (diff > 0) ? sec : 50; // Giả lập giây
+
+            document.getElementById('days').textContent = String(d).padStart(2, '0');
+            document.getElementById('hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('mins').textContent = String(m).padStart(2, '0');
+            document.getElementById('secs').textContent = String(s).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // --------- Simulate subscribe (logic giữ nguyên) ----------
+        function subscribe() {
+            const email = document.getElementById('email').value.trim();
+            if (!email || !email.includes('@')) {
+                alert('Vui lòng nhập email hợp lệ để nhận thông báo.');
+                return;
+            }
+            const key = 'liemchinh_subs_v4';
+            const list = JSON.parse(localStorage.getItem(key) || '[]');
+            if (list.includes(email)) {
+                alert('Email này đã đăng ký trước đó. Cảm ơn bạn!');
+                return;
+            }
+            list.push(email);   
+            localStorage.setItem(key, JSON.stringify(list));
+            document.getElementById('email').value = '';
+            alert('Đăng ký thành công! Chúng tôi sẽ gửi thông báo đến ' + email + ' khi sách ra mắt.');
+        }
+    </script>
+
+</body>
+</html>

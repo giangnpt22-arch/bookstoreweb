@@ -1,0 +1,402 @@
+﻿@model BookStore.HomeViewModels.HomeViewModel
+@{
+    ViewBag.Title = "Admin Home";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<!-- Hero Start -->
+<div class="container-fluid py-5 hero-header position-relative"
+     style="background: url('/img/admin-bg.png') center center / cover no-repeat;">
+
+    <!-- ✨ Subtle bottom gradient for text readability -->
+    <div style="position:absolute; bottom:0; left:0; width:100%; height:40%"></div>
+
+    <div class="container position-relative" style="z-index:2;">
+        <div class="row mb-4 text-center text-white">
+            <h1 class="display-5 fw-bold text-white animated slideInRight"
+                style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6); letter-spacing:0.5px;">
+                Welcome to F4 Book Store, <span class="text-warning">@ViewBag.AdminName</span>
+            </h1>
+            <h3 class="lead fw-bold text-light animated fadeIn"
+                style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6); letter-spacing:0.5px;">
+                Discover stories that spark your imagination and fuel your curiosity.
+            </h3>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <!-- 🖼 Banner Carousel -->
+            <div class="col-lg-8">
+                @if (Model.Banners != null && Model.Banners.Any())
+                {
+                    <div class="owl-carousel owl-theme banner-carousel">
+                        @foreach (var banner in Model.Banners)
+                        {
+                            <div class="item position-relative rounded-4 overflow-hidden shadow-sm" style="height: 400px;">
+                                <img src="@banner.ImageUrl"
+                                     alt="@banner.Title"
+                                     style="width: 100%; height: 100%; object-fit: cover;" />
+
+                                <a href="@banner.LinkUrl" target="_blank"
+                                   class="btn btn-sm btn-light position-absolute bottom-0 start-0 m-3 shadow-sm"
+                                   style="border-radius: 20px; font-weight: 500;">
+                                    <i class="fa fa-eye me-1"></i> View Details
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center p-5 bg-light border rounded">
+                        <p class="text-muted mb-0">No active banners available.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- 🛍 Promotions -->
+            <div class="col-lg-4">
+                <div class="row g-3">
+                    @if (Model.Promotions != null && Model.Promotions.Any())
+                    {
+                        foreach (var promo in Model.Promotions.Take(4))
+                        {
+                            <div class="col-6">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <img src="@promo.ImageUrl" alt="@promo.Title"
+                                         class="card-img-top rounded-top" style="height:150px; object-fit:cover;">
+                                    <div class="card-body p-2 text-center">
+                                        <h6 class="fw-bold text-white mb-1" style="font-size:0.9rem;">@promo.Title</h6>
+                                        <a href="@promo.LinkUrl" target="_blank"
+                                           class="btn btn-access w-100 rounded-pill radius=0">
+                                            <i class="fa fa-shopping-cart me-1"></i> Access
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12 text-center text-light">
+                            <p>No promotions available.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero End -->
+<!-- Body Start -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center p-3" style="border: 1px solid var(--bs-secondary); background: var(--bs-light);">
+            <h4 class="text-dark fw-bold mb-3">Statistical report</h4>
+            @Html.ActionLink("View statistics", "Admin_Dashboard", "Admin_HomePage", null, new { @class = "btn", style = "background-color: var(--bs-primary); color: white; font-weight:600;" })
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center p-3" style="border: 1px solid var(--bs-secondary); background: var(--bs-light);">
+            <h4 class="text-dark fw-bold mb-3">Manage Receipt Orders</h4>
+            @Html.ActionLink("View receipt orders", "Admin_ManageReceiptOrders", "Admin_HomePage", null, new { @class = "btn", style = "background-color: var(--bs-accent); color: white; font-weight:600;" })
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center p-3" style="border: 1px solid var(--bs-secondary); background: var(--bs-light);">
+            <h4 class="text-dark fw-bold mb-3">Manage Inventory</h4>
+            @Html.ActionLink("View inventory", "Admin_ManageInventory", "Admin_HomePage", null, new { @class = "btn", style = "background-color: var(--bs-secondary); color: var(--bs-dark); font-weight:600;" })
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center p-3" style="border: 1px solid var(--bs-secondary); background: var(--bs-light);">
+            <h4 class="text-dark fw-bold mb-3">Manage Customer Account</h4>
+            @Html.ActionLink("View customers", "Admin_ManageCustomerAccount", "Admin_HomePage", null, new { @class = "btn", style = "background-color: var(--bs-dark); color: var(--bs-light); font-weight:600;" })
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+    <style>
+        /* Style cho nút Shop Now */
+        .btn-access {
+            background-color: white; /* nền trắng mặc định */
+            color: #d4a017; /* chữ vàng */
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            /* Khi hover (di chuột vào) */
+            .btn-access:hover {
+                background-color: #ffc107; /* nền vàng */
+                color: white; /* chữ trắng */
+                transform: scale(1.05); /* hiệu ứng phóng nhẹ */
+            }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $(".banner-carousel").owlCarousel({
+                items: 1,
+                loop: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                nav: true,
+                dots: true,
+                navText: [
+                    "<i class='fa fa-chevron-left'></i>",
+                    "<i class='fa fa-chevron-right'></i>"
+                ]
+            });
+        });
+    </script>
+}
+<!-- Body End -->
+<!-- Featured Collections Start -->
+<div class="container-fluid mt-5">
+    <div class="container mt-5">
+        <div class="row g-0">
+            <!-- Left Info Section -->
+            <div class="col-lg-5 wow fadeIn" data-wow-delay="0.1s">
+                <div class="d-flex flex-column justify-content-center bg-primary h-100 p-5 text-white rounded-start">
+                    <h1 class="mb-5 text-nowrap" style="white-space: nowrap;">
+                        Our Next Featured <br>
+                        <span class="text-uppercase text-primary bg-light px-2 rounded">Collection</span>
+                    </h1>
+                    <h3 class="mb-0">
+                        <span class="display-1">6</span> Famous Books
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Right Book Categories -->
+            <div class="col-lg-7">
+                <div class="row g-0">
+                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.2s">
+                        <div class="project-item position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="~/img/book-slider-1.jpg" alt="Romance Books">
+                            <a class="project-overlay text-decoration-none" href="#!">
+                                <h4 class="text-white">Romance</h4>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                        <div class="project-item position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="~/img/SonTung-1.jpg" alt="Fantasy Books">
+                            <a class="project-overlay text-decoration-none" href="#!">
+                                <h4 class="text-white">Fantasy</h4>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.4s">
+                        <div class="project-item position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="~/img/SonTung-2.jpg" alt="History Books">
+                            <a class="project-overlay text-decoration-none" href="#!">
+                                <h4 class="text-white">History</h4>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                        <div class="project-item position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="~/img/SonTung-3.jpg" alt="Psychology Books">
+                            <a class="project-overlay text-decoration-none" href="#!">
+                                <h4 class="text-white">Psychology</h4>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.6s">
+                        <div class="project-item position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="~/img/SonTung-4.jpg" alt="Psychology Books">
+                            <a class="project-overlay text-decoration-none" href="#!">
+                                <h4 class="text-white">Psychology</h4>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.7s">
+                        <div class="project-item position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="~/img/SonTung-5.jpg" alt="Psychology Books">
+                            <a class="project-overlay text-decoration-none" href="#!">
+                                <h4 class="text-white">Psychology</h4>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Featured Collections End -->
+<!-- Why Choose Us Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5 text-center">
+        <h1 class="mb-5">
+            Why Readers <span class="text-uppercase text-primary bg-light px-2">Choose Us</span>
+        </h1>
+        <div class="row g-5 align-items-center">
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                <i class="fa fa-book-open fa-5x text-primary mb-4"></i>
+                <h4>Thousands of Titles</h4>
+                <p>From classic literature to modern bestsellers, we offer a wide selection for every reader.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <i class="fa fa-truck fa-5x text-primary mb-4"></i>
+                <h4>Fast & Reliable Delivery</h4>
+                <p>Nationwide shipping with trusted logistics partners ensures your books arrive safely and quickly.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <i class="fa fa-heart fa-5x text-primary mb-4"></i>
+                <h4>Passion for Reading</h4>
+                <p>Our team shares the same passion for books as our customers — we read, recommend, and care.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                <i class="fa fa-user-friends fa-5x text-primary mb-4"></i>
+                <h4>Community Driven</h4>
+                <p>We connect readers through events, book clubs, and shared experiences.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <i class="fa fa-wallet fa-5x text-primary mb-4"></i>
+                <h4>Affordable Prices</h4>
+                <p>Enjoy competitive prices and special offers every season.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <i class="fa fa-star fa-5x text-primary mb-4"></i>
+                <h4>Trusted Quality</h4>
+                <p>Every book is carefully curated and sourced from reliable publishers.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Why Choose Us End -->
+<!-- Readers' Feedback Start -->
+<div class="container-xxl py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="text-primary">Readers’ Feedback</h1>
+            <p class="lead">What our happy readers say about F4 Bookstore</p>
+        </div>
+        <div class="owl-carousel testimonial-carousel wow fadeIn" data-wow-delay="0.2s">
+            <div class="testimonial-item">
+                <div class="row g-4 align-items-center">
+                    <!-- Customer photo -->
+                    <div class="col-md-4">
+                        <div class="testimonial-img">
+                            <img src="/img/testimonial-1.jpg" alt="Customer" class="img-fluid">
+                        </div>
+                    </div>
+
+                    <!-- Feedback content -->
+                    <div class="col-md-8">
+                        <div class="testimonial-text h-100 d-flex flex-column justify-content-between p-3">
+                            <div>
+                                <h4 class="mb-3 text-primary">“F4 Bookstore always has the books I want.”</h4>
+                                <p class="mb-0 text-muted">
+                                    Delivery is fast, and their packaging is top-notch. Highly recommended for all book lovers!
+                                </p>
+                            </div>
+                            <div class="testimonial-author mt-4 text-end">
+                                <h5 class="mb-0">Le Tieu Bach</h5>
+                                <small class="text-secondary">Book Lover</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-item">
+                <div class="row g-4 align-items-center">
+                    <!-- Customer photo bên trái -->
+                    <div class="col-md-4 col-12 text-center">
+                        <div class="testimonial-img-square mx-auto">
+                            <img src="~/img/testimonial-2.jpg" alt="User 2" class="img-fluid">
+                        </div>
+                    </div>
+
+                    <!-- Nội dung bên phải -->
+                    <div class="col-md-8">
+                        <div class="testimonial-text h-100 d-flex flex-column justify-content-between p-3">
+                            <div>
+                                <h4 class="mb-3 text-primary">“The staff are friendly and responsive. Love the new releases section!”</h4>
+                                <p class="mb-0 text-muted">
+                                    I can always count on F4 Bookstore for quick assistance and the latest titles. Shopping here is a pleasure every time!
+                                </p>
+                            </div>
+                            <div class="testimonial-author mt-4 text-end">
+                                <h5 class="mb-0">Le Nam Phuong</h5>
+                                <small class="text-secondary">Regular Customer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-item">
+                <div class="row g-4 align-items-center">
+                    <!-- Customer photo bên trái -->
+                    <div class="col-md-4 col-12 text-center">
+                        <div class="testimonial-img-square mx-auto">
+                            <img src="~/img/testimonial-3.jpg" alt="User 3" class="img-fluid">
+                        </div>
+                    </div>
+                    <!-- Nội dung bên phải -->
+                    <div class="col-md-8">
+                        <div class="testimonial-text h-100 d-flex flex-column justify-content-between p-3">
+                            <div>
+                                <h4 class="mb-3 text-primary">“A modern bookstore that feels warm and welcoming. Great for both kids and adults.”</h4>
+                                <p class="mb-0 text-muted">
+                                    The cozy atmosphere makes reading even more enjoyable. My students and I love visiting for inspiration and new ideas.
+                                </p>
+                            </div>
+                            <div class="testimonial-author mt-4 text-end">
+                                <h5 class="mb-0">Tran Tieu Hac</h5>
+                                <small class="text-secondary">Teacher</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Readers' Feedback End -->
+<style>
+    /* Nút sticky */
+    .sticky-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 15px 20px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: bold;
+        box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+        cursor: pointer;
+        z-index: 9999;
+        transition: all 0.3s ease;
+    }
+
+        .sticky-btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+</style>
+

@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="BookStoreModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Admin">
+    <Key>
+      <PropertyRef Name="AdminEmail" />
+    </Key>
+    <Property Name="AdminEmail" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="AdminName" Type="nvarchar" MaxLength="100" />
+    <Property Name="AdminAddress" Type="nvarchar" MaxLength="255" />
+    <Property Name="AdminPhoneNumber" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="AdminAccount">
+    <Key>
+      <PropertyRef Name="AdminID" />
+    </Key>
+    <Property Name="AdminID" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="AdminEmail" Type="nvarchar" MaxLength="100" />
+    <Property Name="AdminPassword" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Position" Type="nvarchar" MaxLength="50" />
+    <Property Name="AccountStatus" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Book">
+    <Key>
+      <PropertyRef Name="ISBN" />
+    </Key>
+    <Property Name="ISBN" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="BookTitle" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="BookDescription" Type="nvarchar(max)" />
+    <Property Name="AuthorName" Type="nvarchar" MaxLength="100" />
+    <Property Name="PublisherName" Type="nvarchar" MaxLength="100" />
+    <Property Name="Year" Type="int" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="BookPrice" Type="float" />
+    <Property Name="BookRate" Type="float" />
+    <Property Name="BookStatus" Type="nvarchar" MaxLength="50" />
+    <Property Name="CategoryID" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="BookCategory">
+    <Key>
+      <PropertyRef Name="CategoryID" />
+    </Key>
+    <Property Name="CategoryID" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="CategoryName" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Customer">
+    <Key>
+      <PropertyRef Name="CustomerEmail" />
+    </Key>
+    <Property Name="CustomerEmail" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="CustomerName" Type="nvarchar" MaxLength="100" />
+    <Property Name="CustomerAddress" Type="nvarchar" MaxLength="255" />
+    <Property Name="CustomerPhoneNumber" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="CustomerAccount">
+    <Key>
+      <PropertyRef Name="CustomerID" />
+    </Key>
+    <Property Name="CustomerID" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="CustomerEmail" Type="nvarchar" MaxLength="100" />
+    <Property Name="CustomerPassword" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Position" Type="nvarchar" MaxLength="50" />
+    <Property Name="AccountStatus" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="OrderReceipt">
+    <Key>
+      <PropertyRef Name="OrderReceiptID" />
+    </Key>
+    <Property Name="OrderReceiptID" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="CustomerID" Type="nvarchar" MaxLength="10" />
+    <Property Name="OrderDate" Type="datetime" />
+    <Property Name="PaymentMethod" Type="nvarchar" MaxLength="20" />
+    <Property Name="OrderReceiptStatus" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="OrderReceiptDetails">
+    <Key>
+      <PropertyRef Name="OrderReceiptDetailsID" />
+    </Key>
+    <Property Name="OrderReceiptDetailsID" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="CustomerID" Type="nvarchar" MaxLength="10" />
+    <Property Name="CustomerName" Type="nvarchar" MaxLength="100" />
+    <Property Name="CustomerPhoneNumber" Type="nvarchar" MaxLength="20" />
+    <Property Name="CustomerAddress" Type="nvarchar" MaxLength="255" />
+    <Property Name="OrderDate" Type="datetime" />
+    <Property Name="ISBN" Type="nvarchar" MaxLength="20" />
+    <Property Name="BookTitle" Type="nvarchar" MaxLength="255" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="PaymentMethod" Type="nvarchar" MaxLength="20" />
+    <Property Name="OrderReceiptStatus" Type="nvarchar" MaxLength="20" />
+    <Property Name="Price" Type="float" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <Association Name="FK__AdminAcco__Admin__30C33EC3">
+    <End Role="Admin" Type="Self.Admin" Multiplicity="0..1" />
+    <End Role="AdminAccount" Type="Self.AdminAccount" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Admin">
+        <PropertyRef Name="AdminEmail" />
+      </Principal>
+      <Dependent Role="AdminAccount">
+        <PropertyRef Name="AdminEmail" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Book__CategoryID__4D5F7D71">
+    <End Role="BookCategory" Type="Self.BookCategory" Multiplicity="0..1" />
+    <End Role="Book" Type="Self.Book" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BookCategory">
+        <PropertyRef Name="CategoryID" />
+      </Principal>
+      <Dependent Role="Book">
+        <PropertyRef Name="CategoryID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__CustomerA__Custo__37703C52">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+    <End Role="CustomerAccount" Type="Self.CustomerAccount" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="CustomerEmail" />
+      </Principal>
+      <Dependent Role="CustomerAccount">
+        <PropertyRef Name="CustomerEmail" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderRece__Custo__3D2915A8">
+    <End Role="CustomerAccount" Type="Self.CustomerAccount" Multiplicity="0..1" />
+    <End Role="OrderReceipt" Type="Self.OrderReceipt" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CustomerAccount">
+        <PropertyRef Name="CustomerID" />
+      </Principal>
+      <Dependent Role="OrderReceipt">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderRece__Custo__690797E6">
+    <End Role="CustomerAccount" Type="Self.CustomerAccount" Multiplicity="0..1" />
+    <End Role="OrderReceiptDetails" Type="Self.OrderReceiptDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CustomerAccount">
+        <PropertyRef Name="CustomerID" />
+      </Principal>
+      <Dependent Role="OrderReceiptDetails">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderRece__Order__681373AD">
+    <End Role="OrderReceipt" Type="Self.OrderReceipt" Multiplicity="1" />
+    <End Role="OrderReceiptDetails" Type="Self.OrderReceiptDetails" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="OrderReceipt">
+        <PropertyRef Name="OrderReceiptID" />
+      </Principal>
+      <Dependent Role="OrderReceiptDetails">
+        <PropertyRef Name="OrderReceiptDetailsID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderRecei__ISBN__69FBBC1F">
+    <End Role="Book" Type="Self.Book" Multiplicity="0..1" />
+    <End Role="OrderReceiptDetails" Type="Self.OrderReceiptDetails" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Book">
+        <PropertyRef Name="ISBN" />
+      </Principal>
+      <Dependent Role="OrderReceiptDetails">
+        <PropertyRef Name="ISBN" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+  <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="version" Type="int" Mode="In" />
+    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+  </Function>
+  <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="version" Type="int" Mode="In" />
+    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+  </Function>
+  <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <EntityContainer Name="BookStoreModelStoreContainer">
+    <EntitySet Name="Admin" EntityType="Self.Admin" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AdminAccount" EntityType="Self.AdminAccount" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Book" EntityType="Self.Book" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BookCategory" EntityType="Self.BookCategory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CustomerAccount" EntityType="Self.CustomerAccount" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OrderReceipt" EntityType="Self.OrderReceipt" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OrderReceiptDetails" EntityType="Self.OrderReceiptDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__AdminAcco__Admin__30C33EC3" Association="Self.FK__AdminAcco__Admin__30C33EC3">
+      <End Role="Admin" EntitySet="Admin" />
+      <End Role="AdminAccount" EntitySet="AdminAccount" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Book__CategoryID__4D5F7D71" Association="Self.FK__Book__CategoryID__4D5F7D71">
+      <End Role="BookCategory" EntitySet="BookCategory" />
+      <End Role="Book" EntitySet="Book" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CustomerA__Custo__37703C52" Association="Self.FK__CustomerA__Custo__37703C52">
+      <End Role="Customer" EntitySet="Customer" />
+      <End Role="CustomerAccount" EntitySet="CustomerAccount" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderRece__Custo__3D2915A8" Association="Self.FK__OrderRece__Custo__3D2915A8">
+      <End Role="CustomerAccount" EntitySet="CustomerAccount" />
+      <End Role="OrderReceipt" EntitySet="OrderReceipt" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderRece__Custo__690797E6" Association="Self.FK__OrderRece__Custo__690797E6">
+      <End Role="CustomerAccount" EntitySet="CustomerAccount" />
+      <End Role="OrderReceiptDetails" EntitySet="OrderReceiptDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderRece__Order__681373AD" Association="Self.FK__OrderRece__Order__681373AD">
+      <End Role="OrderReceipt" EntitySet="OrderReceipt" />
+      <End Role="OrderReceiptDetails" EntitySet="OrderReceiptDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderRecei__ISBN__69FBBC1F" Association="Self.FK__OrderRecei__ISBN__69FBBC1F">
+      <End Role="Book" EntitySet="Book" />
+      <End Role="OrderReceiptDetails" EntitySet="OrderReceiptDetails" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

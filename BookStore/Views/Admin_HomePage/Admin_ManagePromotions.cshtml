@@ -1,0 +1,76 @@
+﻿@model IEnumerable<BookStore.Models.PromotionalContent>
+@{
+    ViewBag.Title = "Manage Promotions";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center">
+    <i class="bi bi-box-seam display-1 mb-3 text-white"></i>
+    <h1 class="display-3 fw-bold text-white animated slideInLeft"
+        style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+        Manage Promotions
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        Create and manage promotional campaigns and discounts
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Body Start-->
+<div>
+<a href="@Url.Action("Admin_ManagePromotions_CreatePromotion","Admin_HomePage")" class="btn btn-success mb-3">
+    <i class="bi bi-plus-circle"></i> Add Promotion
+</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var promo in Model)
+        {
+            <tr>
+                <td>@promo.ContentID</td>
+                <td>@promo.Title</td>
+                <td>@promo.Description</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(promo.ImageUrl))
+                    {
+                        <img src="@promo.ImageUrl" alt="@promo.Title" style="max-width:100px;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No image</span>
+                    }
+                </td>
+                <td>@(promo.StartDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+                <td>@(promo.EndDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+                <td>
+                    @if (promo.IsActive ?? false)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactive</span>
+                    }
+                </td>
+                <td>
+                    <a href="@Url.Action("Admin_ManagePromotions_EditPromotion","Admin_HomePage", new { id = promo.ContentID })" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="@Url.Action("Admin_DeletePromotion","Admin_HomePage", new { id = promo.ContentID })" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

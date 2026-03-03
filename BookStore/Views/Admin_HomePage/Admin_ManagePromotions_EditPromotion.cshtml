@@ -1,0 +1,77 @@
+﻿@model BookStore.Models.PromotionalContent
+@{
+    ViewBag.Title = "Edit Promotion";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center">
+    <i class="bi bi-box-seam display-1 mb-3 text-white"></i>
+    <h1 class="display-3 fw-bold text-white animated slideInLeft"
+        style="text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">
+        Edit Promotions
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        Edit promotional campaigns and discounts
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Body Start -->
+<div class="container mt-4">
+    <h2 class="text-warning fw-bold mb-4">🛠 Edit Promotion Details</h2>
+
+    @using (Html.BeginForm("Admin_ManagePromotions_EditPromotion", "Admin_HomePage", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ContentID)
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Title, "Title")
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Enter promotion title..." })
+            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Description, "Description")
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 3, placeholder = "Enter detailed promotion description..." })
+            @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.ImageUrl, "Banner Image (Image URL)")
+            @Html.TextBoxFor(m => m.ImageUrl, new { @class = "form-control", placeholder = "https://example.com/promo.jpg" })
+            @Html.ValidationMessageFor(m => m.ImageUrl, "", new { @class = "text-danger" })
+        </div>
+
+        <!-- 🔗 Link URL Field -->
+        <div class="mb-3">
+            @Html.LabelFor(m => m.LinkUrl, "Promotion Link (Link URL)")
+            @Html.TextBoxFor(m => m.LinkUrl, new { @class = "form-control", placeholder = "https://yourwebsite.com/promo-page" })
+            <small class="text-muted">Example: https://localhost:44300/content-promotion/halloween.html</small>
+            @Html.ValidationMessageFor(m => m.LinkUrl, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.StartDate, "Start Date")
+                @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                @Html.ValidationMessageFor(m => m.StartDate, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.EndDate, "End Date")
+                @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                @Html.ValidationMessageFor(m => m.EndDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-check mb-4">
+            @Html.CheckBox("IsActive", Model?.IsActive ?? false, new { @class = "form-check-input" })
+            <label class="form-check-label fw-semibold" for="IsActive">Activate Promotion</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary px-4">💾 Update</button>
+        <a href="@Url.Action("Admin_ManagePromotions", "Admin_HomePage")" class="btn btn-secondary px-4 ms-2">↩️ Back</a>
+    }
+</div>

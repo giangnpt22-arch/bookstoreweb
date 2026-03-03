@@ -1,0 +1,436 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamen Rider Ryuki - The Survival Battle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff3333;
+            --secondary-color: #66b3ff;
+            --text-color: #dddddd;
+            --bg-color-light: #121212;
+            --bg-color-dark: #1e1e1e;
+            --intro-bg-color: #2b2b2b;
+            --card-bg-color: #333333;
+            --header-font: 'Oswald', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        body {
+            font-family: var(--body-font);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color-light);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .kamen-rider-ryuki-banner {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background-image: url('https://sf-static.upanhlaylink.com/img/image_20251021513e77ca0c879a6e0a9e9ee7e3c386c7.jpg');
+            background-size: cover;
+            background-position: center top;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+        }
+
+            .kamen-rider-ryuki-banner::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%);
+                z-index: 1;
+            }
+
+        .banner-text {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        .banner-title {
+            font-family: var(--header-font);
+            font-size: 4.5em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 1);
+            letter-spacing: 3px;
+        }
+
+        .banner-subtitle {
+            font-family: var(--body-font);
+            font-size: 1.8em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 1);
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .intro-section {
+            padding: 50px 20px;
+            max-width: 960px;
+            margin: 30px auto;
+            background-color: var(--intro-bg-color);
+            color: var(--text-color);
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+            .intro-section h2 {
+                font-family: var(--header-font);
+                color: var(--primary-color);
+                border-bottom: 3px solid var(--primary-color);
+                padding-bottom: 15px;
+                margin-bottom: 30px;
+                text-align: center;
+                font-size: 2.5em;
+                letter-spacing: 1px;
+            }
+
+        .riders-gallery-section {
+            background-color: var(--bg-color-dark);
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.5);
+            margin-top: 30px;
+        }
+
+            .riders-gallery-section h2 {
+                font-family: var(--header-font);
+                color: var(--primary-color);
+                font-size: 3em;
+                margin-bottom: 40px;
+                border-bottom: 3px solid var(--primary-color);
+                display: inline-block;
+                padding-bottom: 10px;
+            }
+
+        .riders-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .rider-card {
+            background-color: var(--card-bg-color);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+            .rider-card:hover {
+                transform: translateY(-8px) scale(1.03);
+                box-shadow: 0 10px 20px rgba(255, 51, 51, 0.4);
+                cursor: pointer;
+            }
+
+            .rider-card img {
+                width: 100px;
+                height: 100px;
+                object-fit: contain;
+                margin-bottom: 10px;
+                border-radius: 50%;
+                border: 3px solid var(--primary-color);
+                background-color: #121212;
+            }
+
+        .rider-name {
+            font-weight: bold;
+            color: var(--text-color);
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .rider-brief {
+            font-size: 0.85em;
+            color: #ccc;
+            text-align: left;
+        }
+
+        /* Popup */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .popup-content {
+            background-color: #1e1e1e;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.5);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+            .popup-content h2 {
+                font-family: var(--header-font);
+                color: var(--secondary-color);
+                font-size: 2em;
+                text-align: center;
+                margin-top: 0;
+                border-bottom: 2px solid var(--secondary-color);
+                padding-bottom: 10px;
+                margin-bottom: 20px;
+            }
+
+            .popup-content p strong {
+                color: var(--primary-color);
+                margin-right: 5px;
+            }
+
+            .popup-content img {
+                width: 120px;
+                display: block;
+                margin: 0 auto 20px;
+                border-radius: 50%;
+                border: 4px solid var(--secondary-color);
+            }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2em;
+            color: #ff5555;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+            .close-btn:hover {
+                color: #fff;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kamen-rider-ryuki-banner">
+        <div class="banner-text">
+            <div class="banner-title">KAMEN RIDER RYUKI</div>
+            <div class="banner-subtitle">THE SURVIVAL BATTLE OF 13 RIDERS</div>
+        </div>
+    </div>
+
+    <div class="intro-section">
+        <h2>Introduction to Kamen Rider Ryuki (仮面ライダー龍騎)</h2>
+        <p><strong>Kamen Rider Ryuki</strong> is the third Heisei-era Kamen Rider series, first aired in 2002. The show stands out with its dark and unique plot centered around a deadly competition called the "Rider War".</p>
+        <h3>Main Storyline:</h3>
+        <p>The story follows <strong>Shinji Kido (Kamen Rider Ryuki)</strong>, a rookie journalist who discovers the existence of the <strong>Mirror World</strong> — a parallel dimension where Mirror Monsters devour humans. He soon becomes one of the <span class="rider-count">13 Kamen Riders</span> fighting for survival.</p>
+        <h3>Rules of the War:</h3>
+        <ul>
+            <li><strong>Objective:</strong> Only one Rider can survive. The winner will be granted any wish.</li>
+            <li><strong>Consequence:</strong> Riders who don’t fight will vanish along with their Contract Monsters.</li>
+            <li><strong>Meaning:</strong> Ryuki was the first series to break the traditional “hero vs villain” concept — Riders fight each other for personal reasons, creating moral dilemmas and tragedy.</li>
+        </ul>
+        <p>With powerful visuals and a deep story, <strong>Kamen Rider Ryuki</strong> became one of the most iconic and influential series in Rider history, redefining storytelling for future installments.</p>
+    </div>
+
+    <div class="riders-gallery-section">
+        <h2>LIST OF KAMEN RIDERS</h2>
+        <div class="riders-container" id="riderContainer"></div>
+    </div>
+
+    <div class="popup-overlay" id="rider-popup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <div id="popup-inner"></div>
+        </div>
+    </div>
+
+    <script>
+        const riders = [
+            {
+                name: "Kamen Rider Ryuki 🐉",
+                img: "https://sf-static.upanhlaylink.com/img/image_20251021809665253d4ac2f843e654de1cef870d.jpg",
+                real: "Shinji Kido",
+                monster: "Dragreder (Dragon)",
+                weapon: "Drag Saber, Drag Claw",
+                goal: "Protect humans and end the Rider War.",
+                trait: "Righteous, idealistic, seeks peace."
+            },
+            {
+                name: "Kamen Rider Knight 🦇",
+                img: "https://sf-static.upanhlaylink.com/img/image_2025102197854abe5eccf52ef6790e305f4f3877.jpg",
+                real: "Ren Akiyama",
+                monster: "Darkwing (Bat)",
+                weapon: "Wing Lancer, Dark Visor",
+                goal: "Save his comatose girlfriend.",
+                trait: "Loyal, cold, determined."
+            },
+            {
+                name: "Kamen Rider Zolda 🐂",
+                img: "https://sf-static.upanhlaylink.com/img/image_202510213c80e40f38a5747e7dcd2957dad6d41b.jpg",
+                real: "Shuichi Kitaoka",
+                monster: "Magnugiga (Bull)",
+                weapon: "Gatling Gun, Magna Visor",
+                goal: "Extend his life due to illness.",
+                trait: "Clever lawyer, long-range strategist."
+            },
+            {
+                name: "Kamen Rider Ouja 🐍",
+                img: "https://sf-static.upanhlaylink.com/img/image_20251021629aec5b1ad291247e62d8db7defa15b.jpg",
+                real: "Takeshi Asakura",
+                monster: "Venosnaker (Snake)",
+                weapon: "Veno Visor, Veno Saber",
+                goal: "Kill every Rider for fun.",
+                trait: "Insane, violent, pure chaos."
+            },
+            {
+                name: "Kamen Rider Raia 🌊",
+                img: "https://sf-static.upanhlaylink.com/img/image_2025102118ce0c726f937b8b083e0aeb6edc5d21.jpg",
+                real: "Miyuki Tezuka",
+                monster: "Evildiver (Ray)",
+                weapon: "Evil Visor, Raia Spear",
+                goal: "End the Rider War.",
+                trait: "Gentle, pacifist, prophetic."
+            },
+            {
+                name: "Kamen Rider Gai 🦏",
+                img: "https://sf-static.upanhlaylink.com/img/image_20251021874f70957ad28cc651a0256cf29fc423.jpg",
+                real: "Jun Shibaura",
+                monster: "Metalgelas (Rhino)",
+                weapon: "Metal Visor, Gai Spear",
+                goal: "Fight for thrill and pride.",
+                trait: "Arrogant, competitive, youthful."
+            },
+            {
+                name: "Kamen Rider Tiger 🐅",
+                img: "https://sf-static.upanhlaylink.com/img/image_202510213437bfb8eb39f1908add950df9bde26b.jpg",
+                real: "Hideyuki Kagawa",
+                monster: "Destwilder (Tiger)",
+                weapon: "Dest Claw",
+                goal: "Eliminate evil.",
+                trait: "Obsessed with justice, easily manipulated."
+            },
+            {
+                name: "Kamen Rider Imperer 🐐",
+                img: "https://sf-static.upanhlaylink.com/img/image_20251021becc38f6ad23e702acfceab4d336bebd.jpg",
+                real: "Mitsuru Sano",
+                monster: "Gigazelle (Gazelle)",
+                weapon: "Gigazell Visor",
+                goal: "Become rich.",
+                trait: "Naive, kind-hearted, gullible."
+            },
+            {
+                name: "Kamen Rider Odin 👑",
+                img: "https://sf-static.upanhlaylink.com/img/image_2025102125cd1330607409ff9d027935f86769e9.jpg",
+                real: "Avatar of Kanzaki Shiro",
+                monster: "Goldphoenix (Golden Phoenix)",
+                weapon: "Gold Visor, Gold Saber",
+                goal: "Execute Kanzaki’s will and control the war.",
+                trait: "Mysterious, powerful, manipulative."
+            },
+            {
+                name: "Kamen Rider Verde 🦎",
+                img: "https://sf-static.upanhlaylink.com/img/image_2025102117f318f7a3bed5be8b6a1a4bdb5b6cbf.jpg",
+                real: "Kengo Furusawa",
+                monster: "Biogreeza (Lizard)",
+                weapon: "Spin Visor",
+                goal: "Prove himself (Movie Rider).",
+                trait: "Ambitious, competitive."
+            },
+            {
+                name: "Kamen Rider Femme 🦢",
+                img: "https://sf-static.upanhlaylink.com/img/image_2025102110741e2a4ae06d4e58e9fdaeceef5c87.jpg",
+                real: "Miho Kirishima",
+                monster: "Blancwing (White Swan)",
+                weapon: "Wing Slasher",
+                goal: "Avenge her sister (Movie Rider).",
+                trait: "Strong, cold, emotional."
+            },
+            {
+                name: "Kamen Rider Abyss 🦈",
+                img: "https://sf-static.upanhlaylink.com/img/image_2025102191beaac34109d73cc7bbdf844ac4e228.jpg",
+                real: "Koichi Sugiura",
+                monster: "Abysshammer, Abyssslasher (Shark)",
+                weapon: "Abyss Visor",
+                goal: "Rule the Mirror World (Decade Rider).",
+                trait: "Ambitious, dangerous."
+            },
+            {
+                name: "Kamen Rider Scissors 🦀",
+                img: "https://sf-static.upanhlaylink.com/img/image_20251021b701c6de05cc3ac3ce15d2cc40390930.jpg",
+                real: "Masashi Sudo",
+                monster: "Volcancer (Crab)",
+                weapon: "Scissors Visor",
+                goal: "Hide his crimes and gain power.",
+                trait: "Greedy, first to fall."
+            }
+        ];
+
+        const container = document.getElementById("riderContainer");
+        const popupInner = document.getElementById("popup-inner");
+        const popup = document.getElementById("rider-popup");
+
+        function showPopup(rider) {
+            popupInner.innerHTML = `
+                        <img src="${rider.img}" alt="${rider.name}">
+                        <h2>${rider.name}</h2>
+                        <p><strong>Real Name:</strong> ${rider.real}</p>
+                        <p><strong>Contract Monster:</strong> ${rider.monster}</p>
+                        <p><strong>Weapon:</strong> ${rider.weapon}</p>
+                        <p><strong>Goal:</strong> ${rider.goal}</p>
+                        <p><strong>Traits:</strong> ${rider.trait}</p>
+                    `;
+            popup.style.display = "flex";
+        }
+
+        function closePopup() {
+            popup.style.display = "none";
+        }
+
+        riders.forEach((rider) => {
+            const card = document.createElement("div");
+            card.className = "rider-card";
+            card.innerHTML = `
+                        <img src="${rider.img}" alt="${rider.name}">
+                        <div class="rider-name">${rider.name}</div>
+                        <div class="rider-brief">
+                            <p><strong>Real
+                        </strong> ${rider.real}</p>
+                        <p><strong>Monster:</strong> ${rider.monster}</p>
+                    </div>
+                `;
+            card.addEventListener("click", () => showPopup(rider));
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

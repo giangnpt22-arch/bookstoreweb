@@ -1,0 +1,146 @@
+﻿@model IEnumerable<BookStore.Models.RefundOrderViewModel>
+@{
+    ViewBag.Title = "Admin_Refund";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center text-white">
+    <h1 class="display-5 fw-bold text-white animated slideInRight" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6); letter-spacing:0.5px;">
+        Manage Refund Request
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        💰Review and process refund requests from customers
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Body Start -->
+<div class="container-fluid mt-4">
+
+    @* --- Display messages --- *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">There are no refund requests pending.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Bank Information</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.OrderReceiptID</td>
+                        <td>@item.OrderDate.ToString("dd/MM/yyyy")</td>
+                        <td class="fw-bold text-danger">@string.Format("{0:N0}", item.TotalAmount) VND</td>
+                        <td>
+                            <span class="badge @(item.OrderReceiptStatus.Contains("Refund") ? "bg-primary" : "bg-warning")">
+                                @item.OrderReceiptStatus
+                            </span>
+                        </td>
+                        <td>
+                            @* Display info or notify missing *@
+                            @if (item.HasBankInfo)
+                            {
+                                <strong>Name:</strong> @item.BeneficiaryName <br />
+                                <strong>Account No.:</strong> @item.AccountNumber <br />
+                                <strong>Bank:</strong> @item.BankName
+                            }
+                            else
+                            {
+                                <span class="text-danger">**No Bank Info Provided**</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.HasBankInfo)
+                            {
+                                <button type="button"
+                                        class="btn btn-success btn-sm confirm-refund-btn"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#confirmRefundModal"
+                                        data-order-id="@item.OrderReceiptID">
+                                    <i class="fas fa-check-circle"></i> Mark as Refunded
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-outline-secondary btn-sm" disabled>
+                                    Waiting for Customer
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@* ------------------- REFUND CONFIRMATION MODAL ------------------- *@
+<div class="modal fade" id="confirmRefundModal" tabindex="-1" aria-labelledby="confirmRefundModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="confirmRefundModalLabel">Confirm Refund</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            @* ⚠️ POST to the new controller: Admin_Refund *@
+            @using (Html.BeginForm("ConfirmRefunded", "Admin_HomePage", FormMethod.Post, new { id = "refundForm", enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <input type="hidden" id="modalRefundOrderId" name="OrderReceiptID" />
+
+                    <p class="lead">Are you sure you have processed the refund for order <strong id="orderIdDisplay"></strong>?</p>
+
+                    <div class="mb-3">
+                        <label for="ReceiptImage" class="form-label">Upload Receipt (Not Stored)</label>
+                        <input class="form-control" type="file" id="ReceiptImage" name="ReceiptImage" accept="image/*">
+                        <small class="form-text text-muted">This file will be processed but not stored in the system.</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> **Confirm Refund**</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Listen for the "Mark as Refunded" button click
+            $('.confirm-refund-btn').on('click', function () {
+                var orderId = $(this).data('order-id');
+
+                // Fill OrderReceiptID in the hidden field of the modal form
+                $('#modalRefundOrderId').val(orderId);
+
+                // Display the order ID inside the modal
+                $('#orderIdDisplay').text(orderId);
+            });
+        });
+    </script>
+}

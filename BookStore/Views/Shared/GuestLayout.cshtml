@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>F4 Book Store Guest Page</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&amp;family=Space+Grotesk&amp;display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="@Url.Content("~/lib/animate/animate.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/lib/owlcarousel/assets/owl.carousel.min.css")" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="@Url.Content("~/css/bootstrap.min.css")" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="@Url.Content("~/scss/bootstrap-purple.scss")" rel="stylesheet" />
+    <link href="@Url.Content("~/css/GuestStyle.css")" rel="stylesheet" />
+
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+    <!-- Navbar Start -->
+    <div class="container-fluid sticky-top" style="backdrop-filter: blur(12px); background-color: rgba(255, 255, 255, 0.55); box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 999;">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <!-- Logo -->
+            <a href="/" class="navbar-brand me-4">
+                <h3 class="fw-bold mb-0 text-dark">📚 F4 - Guest</h3>
+            </a>
+
+            <!-- Search Bar -->
+            <form class="d-flex flex-grow-1 mx-3" method="get" action="/Guest_HomePage/Guest_Search">
+                <div class="input-group">
+                    <input type="text" name="keyword" class="form-control" placeholder="Search by title, author, category..." />
+                    <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#advancedSearch">
+                        <i class="bi bi-funnel"></i> Advanced
+                    </button>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Navbar toggler for small screens -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+                <ul class="navbar-nav text-end">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link active">🏠Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/about-us" class="nav-link">About</a>
+                    </li>
+
+                    <!-- Category dropdown -->
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            📖Category
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
+                            <li><a class="dropdown-item" href="/Guest_HomePage/Guest_Category/TN">Children</a></li>
+                            <li><a class="dropdown-item" href="/Guest_HomePage/Guest_Category/KD">Horror</a></li>
+                            <li><a class="dropdown-item" href="/Guest_HomePage/Guest_Category/TL">Psychology</a></li>
+                            <li><a class="dropdown-item" href="/Guest_HomePage/Guest_Category/TC">Romance</a></li>
+                            <li><a class="dropdown-item" href="/Guest_HomePage/Guest_Category/BA">Mystery</a></li>
+                            <li><a class="dropdown-item" href="/Guest_HomePage/Guest_Category/GT">Fantasy</a></li>
+                            <li><a class="dropdown-item" href="/Guest_HomePage/Guest_Category/LS">History</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/Guest_HomePage/Guest_ShoppingCart" class="nav-link">🛒Shopping Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/Guest_HomePage/Guest_Login" class="nav-link">👤Login</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    @RenderBody()
+
+    <!-- Newsletter Start -->
+    <div class="container-fluid bg-primary newsletter p-0">
+        <div class="container p-0">
+            <div class="row g-0 align-items-center">
+                <!-- Hình ảnh bên trái -->
+                <div class="col-md-5 ps-lg-0 text-start wow fadeIn" data-wow-delay="0.2s">
+                    <img src="@Url.Content("~/img/vangogh-bg.png")" alt="Readers Newsletter" class="img-fluid">
+                </div>
+
+                <!-- Nội dung bên phải -->
+                <div class="col-md-7 py-5 newsletter-text wow fadeIn" data-wow-delay="0.5s">
+                    <div class="p-5">
+                        <h1 class="mb-4 fw-bold">
+                            Join Our <span class="text-uppercase text-primary bg-light px-2 rounded">Book Newsletter</span>
+                        </h1>
+                        <p class="mb-4 text-secondary">
+                            Stay up to date with the latest releases, exclusive book recommendations, and special offers from F4 Bookstore.
+                        </p>
+
+                        <!-- Ô nhập email -->
+                        <div class="position-relative w-100 mb-3">
+                            <input class="form-control border-0 w-100 ps-4 pe-5 shadow-sm"
+                                   type="email"
+                                   placeholder="Enter your email to subscribe..."
+                                   style="height: 60px; border-radius: 8px;">
+                            <button type="button"
+                                    class="btn btn-primary position-absolute top-0 end-0 mt-2 me-2 px-4"
+                                    style="border-radius: 6px;">
+                                <i class="fa fa-paper-plane text-white fs-5"></i>
+                            </button>
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            ✉️ We promise no spam — only good books and great stories.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Newsletter End -->
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5">
+        <div class="row g-5 px-4">
+            <!-- About -->
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                <a href="/Guest_HomePage/Guest_Home" class="d-inline-block mb-3 text-decoration-none">
+                    <h1 class="text-white fw-bold">📚 F4 Book Store</h1>
+                </a>
+                <p class="mb-0">
+                    F4 Book Store is your friendly corner of imagination — where every story opens a new world.
+                    From timeless classics to the latest bestsellers, we bring books and readers closer together.
+                </p>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                <h5 class="text-white mb-4">Get in Touch</h5>
+                <p><i class="fa fa-map-marker-alt me-3 text-primary"></i>132 To Hieu, Ho Chi Minh, Vietnam</p>
+                <p><i class="fa fa-phone-alt me-3 text-primary"></i>+84 974 800 699</p>
+                <p><i class="fa fa-envelope me-3 text-primary"></i>support@f4bookstore.com</p>
+                <div class="d-flex pt-2">
+                    <a class="btn btn-outline-light btn-square border-2 me-2" href="#!"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-light btn-square border-2 me-2" href="#!"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-outline-light btn-square border-2 me-2" href="#!"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-light btn-square border-2 me-2" href="#!"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-md-6 col-lg-2 wow fadeIn" data-wow-delay="0.5s">
+                <h5 class="text-white mb-4">Quick Links</h5>
+                <a class="btn btn-link" href="/Guest_HomePage/Guest_About">About Us</a>
+                <a class="btn btn-link" href="/QuickLinks/Contact">Contact Us</a>
+                <a class="btn btn-link" href="/QuickLinks/PrivacyPolicy">Privacy Policy</a>
+                <a class="btn btn-link" href="/QuickLinks/Terms">Terms & Conditions</a>
+            </div>
+
+            <!-- Map -->
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.7s">
+                <h5 class="text-white mb-4">Our Location</h5>
+                <div id="bookstore-map" style="width:100%; height:200px; border-radius:8px;"></div>
+            </div>
+        </div>
+
+        <hr class="my-4 text-white-50">
+
+        <div id="reviews" class="text-center text-black mt-3 mb-3"></div>
+
+        <script defer async src='https://cdn.trustindex.io/loader.js?d9293e3565ba952440562b76b9b'></script>
+        <!-- Copyright -->
+        <div class="text-center pb-3">
+            <p class="mb-0 text-white-50">
+                © 2025 <strong class="text-white">F4 Book Store</strong>. All Rights Reserved.
+                | Designed with ❤️ by F4 Team.
+            </p>
+        </div>
+    </div>
+    <!-- Footer End -->
+    <!-- Back to Top -->
+    <a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top" style="display: none;">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="@Url.Content("~/lib/wow/wow.min.js")"></script>
+    <script src="@Url.Content("~/lib/easing/easing.min.js")"></script>
+    <script src="@Url.Content("~/lib/waypoints/waypoints.min.js")"></script>
+    <script src="@Url.Content("~/lib/owlcarousel/owl.carousel.min.js")"></script>
+
+
+    <!-- Template Javascript -->
+    <script src="@Url.Content("~/js/main.js")"></script>
+
+
+    <span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span>
+
+    @RenderSection("Styles", required: false)
+    @RenderSection("Scripts", required: false)
+
+    <script>
+        function initMap() {
+            // Map center coordinates (bookstore location)
+            const bookstore = { lat: 10.802827080450372, lng: 106.6937992289081 };
+
+            // Create the map
+            const map = new google.maps.Map(document.getElementById("bookstore-map"), {
+                zoom: 20,
+                center: bookstore,
+            });
+
+            // Create the marker
+            const marker = new google.maps.Marker({
+                position: bookstore,
+                map: map,
+                title: "Van Lang Bookstore - VANLANGBOOKS"
+            });
+
+            // Initialize PlacesService
+            const service = new google.maps.places.PlacesService(map);
+
+            // Replace YOUR_PLACE_ID with the actual Place ID
+            const request = {
+                placeId: "ChIJ_TFc1sUodTERJ8HxNuzOMoQ",
+                fields: ["name", "formatted_address", "formatted_phone_number", "rating", "user_ratings_total"]
+            };
+
+            service.getDetails(request, (place, status) => {
+                if (status === google.maps.places.PlacesServiceStatus.OK) {
+                    // InfoWindow
+                    const infowindow = new google.maps.InfoWindow({
+                        content: `
+                                <div style="color:#000; font-family: Arial, sans-serif;">
+                                    <h6 style="margin:0;">${place.name}</h6>
+                                    <p style="margin:0;">Address: ${place.formatted_address}</p>
+                                    <p style="margin:0;">Hotline: ${place.formatted_phone_number || "No information available"}</p>
+                                    <p style="margin:0;">Rating: ${place.rating || "No rating yet"} (${place.user_ratings_total || 0} reviews)</p>
+                                </div>
+                            `
+                    });
+
+                    // Open InfoWindow when the map loads
+                    infowindow.open(map, marker);
+
+                    // Reopen InfoWindow when marker is clicked
+                    marker.addListener("click", () => {
+                        infowindow.open(map, marker);
+                    });
+
+                    // Display the rating line under the footer
+                    const reviewsDiv = document.getElementById("reviews");
+                    reviewsDiv.innerHTML = `
+                            ⭐ ${place.rating || "No rating yet"} / 5 (${place.user_ratings_total || 0} reviews)
+                        `;
+                } else {
+                    console.error("PlaceService failed: ", status);
+                }
+            });
+        }
+    </script>
+
+
+    <!--Google map-->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBKP9msXkaFzNL64GpdGACaigrSYPIHK9o&libraries=places&callback=initMap" async defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBKP9msXkaFzNL64GpdGACaigrSYPIHK9o&callback=initMap" async defer></script>
+
+</body>
+</html>

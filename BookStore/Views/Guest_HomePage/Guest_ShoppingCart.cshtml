@@ -1,0 +1,250 @@
+﻿
+@{
+    ViewBag.Title = "Guest ShoppingCart";
+    Layout = "~/Views/Shared/GuestLayout.cshtml";
+}
+
+<!-- Hero Start -->
+<div class="container-fluid pb-5 bg-primary hero-header text-center text-white">
+    <h1 class="display-5 fw-bold text-white animated slideInRight" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6); letter-spacing:0.5px;">
+        🛒Shopping Cart
+    </h1>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        Let's go shopping x2
+    </p>
+    <p class="lead text-white"
+       style="text-shadow: 1px 1px 4px rgba(0,0,0,0.4);">
+        You and me ^^
+    </p>
+</div>
+<!-- Hero End -->
+<!-- Alert Start -->
+@if (ViewBag.RequireLogin != null && ViewBag.RequireLogin == true)
+{
+    <script>
+        window.onload = function () {
+            if (confirm("You need to login to view Shopping Cart.\nDo you want to go to Login page?")) {
+                // Nếu Select OK → Login
+                window.location.href = '@Url.Action("Guest_Login", "Guest_HomePage")';
+            } else {
+                // Nếu Select Cancel → Home
+                window.location.href = '@Url.Action("Guest_Home", "Guest_HomePage")';
+            }
+        }
+    </script>
+}
+<!-- Alert End -->
+<<!-- Body Start -->
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <a href="@Url.Action("Guest_Search", "Guest_HomePage")" class="btn btn-outline-primary">
+            ⬅ Continue shopping
+        </a>
+        <h3 class="m-0">🛒 Shopping Cart (@ViewBag.CartCount items)</h3>
+    </div>
+    <hr />
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center my-5">
+            <i class="fas fa-box-open fa-5x text-muted"></i>
+            <p class="mt-3">There are no items in your cart.</p>
+            <a href="@Url.Action("Guest_Home", "Guest_HomePage")" class="btn btn-primary mt-3">Shop Now</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card p-3 shadow-sm">
+                    <!-- Cart header -->
+                    <div class="row fw-bold border-bottom pb-2 mb-2 text-primary">
+                        <div class="col-md-6">
+                            <input type="checkbox" id="selectAll" /> Select all (@Model.Count items)
+                        </div>
+                        <div class="col-md-3 text-center">Quantity</div>
+                        <div class="col-md-3 text-end">Total</div>
+                    </div>
+
+                    <!-- Product list -->
+                    @foreach (var item in Model)
+                    {
+                        <div class="row align-items-center border-bottom py-3 cart-item"
+                             data-isbn="@item.Book.ISBN"
+                             data-price="@item.Book.BookPrice">
+
+                            <div class="col-md-6 d-flex align-items-center">
+                                <input type="checkbox" class="item-checkbox me-2" checked />
+
+                                <img src="~/img/anhsach/@(item.Book.ISBN).jpg" alt="@item.Book.BookTitle"
+                                     class="me-3 border" style="width: 60px; height: 80px; object-fit: cover;" />
+
+                                <div class="text-truncate">
+                                    <span class="d-block fw-bold">@item.Book.BookTitle</span>
+                                    <span class="d-block text-muted small">
+                                        Unit price: <span class="price">@((item.Book.BookPrice ?? 0).ToString("N0")) đ</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Quantity controls -->
+                            <div class="col-md-3 text-center">
+                                <div class="d-inline-flex align-items-center">
+                                    <button class="btn btn-sm btn-outline-secondary decrease" data-isbn="@item.Book.ISBN" type="button">-</button>
+                                    <span class="mx-2 quantity fw-bold" data-quantity="@item.Quantity">@item.Quantity</span>
+                                    <button class="btn btn-sm btn-outline-secondary increase" data-isbn="@item.Book.ISBN" type="button">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Total & Remove -->
+                            <div class="col-md-3 text-end">
+                                <div class="fw-bold text-danger item-total d-block mb-2">
+                                    @(((item.Book.BookPrice ?? 0) * item.Quantity).ToString("N0"))
+                                </div>
+
+                                <a href="@Url.Action("Guest_RemoveFromCart", "Guest_HomePage", new { id = item.Book.ISBN })"
+                                   class="btn btn-sm btn-outline-danger btn-remove"
+                                   data-isbn="@item.Book.ISBN">
+                                    <i class="fas fa-trash-alt"></i> Remove
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm sticky-top" style="top: 20px;">
+                    <h5 class="fw-bold text-primary">Order Summary</h5>
+                    <hr />
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Subtotal:</span>
+                        <span class="fw-bold text-danger total-amount">0 đ</span>
+                    </div>
+
+                    <a href="@Url.Action("Guest_Checkout", "Guest_HomePage")" class="btn btn-danger btn-lg w-100 mt-3" id="checkoutButton">
+                        PROCEED TO CHECKOUT
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section scripts {
+    <script>
+// Format number with thousand separators
+function formatNumber(number) {
+    return number.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+// Calculate and update total price
+function updateCartSummary() {
+    let totalAmount = 0;
+
+    $('.cart-item').each(function () {
+        const $item = $(this);
+        const isChecked = $item.find('.item-checkbox').prop('checked');
+
+        if (isChecked) {
+            const price = parseFloat($item.data('price'));
+            const quantity = parseInt($item.find('.quantity').text());
+            const itemTotal = price * quantity;
+
+            totalAmount += itemTotal;
+            $item.find('.item-total').text(formatNumber(itemTotal) + ' đ');
+        } else {
+            $item.find('.item-total').text('0 đ');
+        }
+    });
+
+    $('.total-amount').text(formatNumber(totalAmount) + ' đ');
+    $('#checkoutButton').prop('disabled', totalAmount === 0);
+}
+
+// Handle quantity changes (increase/decrease)
+function handleQuantityChange(isbn, changeType) {
+    $.ajax({
+        url: '@Url.Action("UpdateCart", "Guest_HomePage")',
+        type: 'POST',
+        data: {
+            isbn: isbn,
+            changeType: changeType
+        },
+        success: function (response) {
+            if (response.success) {
+                const $item = $(`.cart-item[data-isbn="${isbn}"]`);
+                const $quantitySpan = $item.find('.quantity');
+                let currentQuantity = parseInt($quantitySpan.text());
+
+                if (changeType === 'increase') currentQuantity++;
+                else if (changeType === 'decrease' && currentQuantity > 1) currentQuantity--;
+
+                $quantitySpan.text(currentQuantity);
+                $quantitySpan.data('quantity', currentQuantity);
+                updateCartSummary();
+            } else {
+                alert(response.message || 'Failed to update quantity.');
+            }
+        },
+        error: function () {
+            alert('An error occurred while sending the request.');
+        }
+    });
+}
+
+// Handle item removal
+function handleRemoveItem(isbn) {
+    if (confirm('Are you sure you want to remove this item from your cart?')) {
+        window.location.href = '@Url.Action("Guest_RemoveFromCart", "Guest_HomePage")' + '?id=' + isbn;
+    }
+}
+
+$(document).ready(function () {
+    updateCartSummary();
+
+    // Select all checkbox
+    $('#selectAll').on('change', function () {
+        $('.item-checkbox').prop('checked', $(this).prop('checked'));
+        updateCartSummary();
+    });
+
+    // Individual item checkbox
+    $('.item-checkbox').on('change', function () {
+        if (!$(this).prop('checked')) $('#selectAll').prop('checked', false);
+        if ($('.item-checkbox:checked').length === $('.item-checkbox').length) {
+            $('#selectAll').prop('checked', true);
+        }
+        updateCartSummary();
+    });
+
+    // Increase/Decrease buttons
+    $('.increase').on('click', function () {
+        const isbn = $(this).data('isbn');
+        handleQuantityChange(isbn, 'increase');
+    });
+
+    $('.decrease').on('click', function () {
+        const isbn = $(this).data('isbn');
+        if (parseInt($(this).siblings('.quantity').text()) > 1) {
+            handleQuantityChange(isbn, 'decrease');
+        } else {
+            handleRemoveItem(isbn);
+        }
+    });
+
+    // Remove button
+    $('.btn-remove').on('click', function (e) {
+        e.preventDefault();
+        handleRemoveItem($(this).data('isbn'));
+    });
+});
+    </script>
+}
+
+<!-- Body End -->
+<!-- Back to Top -->
+<a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top" style="display: none;"><i class="bi bi-arrow-up"></i></a>
